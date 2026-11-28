@@ -299,7 +299,7 @@ struct ZoomPanGestureView: UIViewRepresentable {
     ///   - uiView: 生成済みホストビュー
     ///   - coordinator: 生成済みコーディネータ
     /// - Returns: なし
-    static func dismantleUIView(_ uiView: ZoomPanGestureHostingView, coordinator: Coordinator) {
+    static func dismantleUIView(_: ZoomPanGestureHostingView, coordinator: Coordinator) {
         coordinator.attachGestures(to: nil)
     }
 
@@ -459,8 +459,8 @@ struct ZoomPanGestureView: UIViewRepresentable {
         ///   - otherGestureRecognizer: 同時認識対象のジェスチャー
         /// - Returns: 同時認識を許可するかどうか
         func gestureRecognizer(
-            _ gestureRecognizer: UIGestureRecognizer,
-            shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer
+            _: UIGestureRecognizer,
+            shouldRecognizeSimultaneouslyWith _: UIGestureRecognizer
         ) -> Bool {
             true
         }

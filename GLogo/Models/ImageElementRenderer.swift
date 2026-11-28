@@ -19,7 +19,7 @@ import UIKit
 /// 透明度は画像本体にかからない（`UIImage.draw(in:)` は描画先の透明度によらず不透明度 1 で描く。今の挙動）。
 ///
 /// 保存の合成が、メインスレッドの外（保存のタスク）から同期に呼ぶため、隔離なしのまま保つ（MainActor にしない）。
-struct ImageElementRenderer {
+enum ImageElementRenderer {
     private struct FrameLayout {
         let imageRect: CGRect
         let imageCornerRadius: CGFloat

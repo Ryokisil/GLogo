@@ -962,9 +962,9 @@ struct TextPropertyPanelView: View {
     }
 
     /// Effects タブ内のサブセクションを描画
-    private func effectSubsection<Content: View>(
+    private func effectSubsection(
         _ title: LocalizedStringKey,
-        @ViewBuilder content: () -> Content
+        @ViewBuilder content: () -> some View
     ) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)

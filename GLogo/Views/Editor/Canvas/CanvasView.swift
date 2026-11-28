@@ -87,7 +87,7 @@ class CanvasView: UIView {
 
     // MARK: - 描画
 
-    override func draw(_ rect: CGRect) {
+    override func draw(_: CGRect) {
         guard let context = UIGraphicsGetCurrentContext() else { return }
 
         // 背景の描画
@@ -353,7 +353,7 @@ struct CanvasViewRepresentable: UIViewRepresentable {
     }
 
     /// UIViewの更新
-    func updateUIView(_ canvasView: CanvasView, context: Context) {
+    func updateUIView(_ canvasView: CanvasView, context _: Context) {
         // 同じプロジェクトでも毎回設定し直し、再描画を要求する（要素の変更を描画に反映するため）。
         // editingTextElementId は自身では再描画を要求せず、この要求で反映される。
         // 画像の受け取り先と背景画像の取得先も同じく、プロジェクトの設定し直しで求める再描画より前に設定する。

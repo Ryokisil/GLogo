@@ -118,8 +118,8 @@ private struct EditingResolutionResolver: ImageSourceResolving {
     }
 
     func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage?
+                             originalImageProvider: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage?
     {
         guard usesProxy else { return originalImageProvider() }
         return ImageSourceResolver().resolveEditingImage(

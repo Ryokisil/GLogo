@@ -144,9 +144,9 @@ private actor CancellationImageProcessor: BackgroundRemovalProcessing, ImageUpsc
         return snapshotImage(.green)
     }
 
-    func removeBackground(from image: UIImage) async throws -> UIImage { try await process() }
-    func generateMask(from image: UIImage) async throws -> UIImage { try await process() }
-    func upscale(_ request: ImageUpscaleRequest) async throws -> ImageUpscaleResult {
+    func removeBackground(from _: UIImage) async throws -> UIImage { try await process() }
+    func generateMask(from _: UIImage) async throws -> UIImage { try await process() }
+    func upscale(_: ImageUpscaleRequest) async throws -> ImageUpscaleResult {
         try await ImageUpscaleResult(image: process(), appliedMethod: .lanczos, scaleFactor: .x2, actualScaleMultiplier: 2)
     }
 }

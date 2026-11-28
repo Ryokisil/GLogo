@@ -11,7 +11,7 @@ import UIKit
 
 /// トーンカーブ適用のステージ。現行実装を使い回す薄いラッパー。
 struct ToneCurveStage {
-    func apply(to ciImage: CIImage, curveData: ToneCurveData, policy: RenderPolicy, context: RenderContext) -> CIImage? {
+    func apply(to ciImage: CIImage, curveData: ToneCurveData, policy: RenderPolicy, context _: RenderContext) -> CIImage? {
         // 既存のToneCurveFilterを利用しつつ、品質をpolicyに合わせる。
         // 既存コードとの互換を保つため、ToneCurveFilterのQualityをRenderPolicyからマッピング。
         let quality: ToneCurveFilter.Quality = (policy.quality == .preview) ? .preview : .full

@@ -259,18 +259,18 @@ private final class PreviewDependencySpy: ImagePreviewing, @unchecked Sendable {
         self.onReset = onReset
     }
 
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode _: ImageRenderMode) -> UIImage? {
         editingImage ?? originalImage
     }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams,
+    func instantPreview(baseImage _: UIImage?, params: ImageFilterParams,
                         quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
     {
         record(params: params, quality: quality, mode: mode)
         return output
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams,
+    func applyFilters(to _: UIImage, params: ImageFilterParams,
                       quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
     {
         lock.withLock { storage.syncCalls += 1 }
@@ -278,7 +278,7 @@ private final class PreviewDependencySpy: ImagePreviewing, @unchecked Sendable {
         return output
     }
 
-    func applyFiltersAsync(to image: UIImage, params: ImageFilterParams,
+    func applyFiltersAsync(to _: UIImage, params: ImageFilterParams,
                            quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage?
     {
         lock.withLock { storage.asyncCalls += 1 }

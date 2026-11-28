@@ -225,7 +225,7 @@ class ImageCropViewModel: ObservableObject {
 
         let renderer = UIGraphicsImageRenderer(size: size, format: format)
 
-        let renderedImage = renderer.image { context in
+        let renderedImage = renderer.image { _ in
             // CGContextで画像を描画（向きが自動的に考慮される）
             uiImage.draw(in: CGRect(origin: .zero, size: size))
         }

@@ -105,7 +105,7 @@ struct ToneCurveView: View {
                 .fill(Color.black.opacity(0.05))
 
             // グリッド線
-            Canvas { context, canvasSize in
+            Canvas { context, _ in
                 let gridCount = 4
                 let stepX = size.width / CGFloat(gridCount)
                 let stepY = size.height / CGFloat(gridCount)
@@ -139,7 +139,7 @@ struct ToneCurveView: View {
     private func curvePath(size: CGSize) -> some View {
         let points = curveData.points(for: selectedChannel)
 
-        return Canvas { context, canvasSize in
+        return Canvas { context, _ in
             var path = Path()
 
             // 曲線を描画（線形補間）

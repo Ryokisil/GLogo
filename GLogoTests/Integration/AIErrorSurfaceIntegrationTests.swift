@@ -101,6 +101,6 @@ private struct AIProcessingTestError: LocalizedError {
 }
 
 private struct FailingAIProcessor: BackgroundRemovalProcessing {
-    func removeBackground(from image: UIImage) async throws -> UIImage { throw AIProcessingTestError() }
-    func generateMask(from image: UIImage) async throws -> UIImage { throw AIProcessingTestError() }
+    func removeBackground(from _: UIImage) async throws -> UIImage { throw AIProcessingTestError() }
+    func generateMask(from _: UIImage) async throws -> UIImage { throw AIProcessingTestError() }
 }

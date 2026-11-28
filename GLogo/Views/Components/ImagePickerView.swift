@@ -88,7 +88,7 @@ struct PhotoPicker: UIViewControllerRepresentable {
         return picker
     }
 
-    func updateUIViewController(_ uiViewController: PHPickerViewController, context: Context) {}
+    func updateUIViewController(_: PHPickerViewController, context _: Context) {}
 
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
@@ -155,7 +155,7 @@ struct PhotoPicker: UIViewControllerRepresentable {
                 return
             }
 
-            provider.loadObject(ofClass: UIImage.self) { [weak self] image, error in
+            provider.loadObject(ofClass: UIImage.self) { [weak self] image, _ in
                 let sendableImage = SendableUIImageBox(value: image as? UIImage)
                 DispatchQueue.main.async {
                     guard let image = sendableImage.value else {
@@ -204,7 +204,7 @@ struct LegacyImagePicker: UIViewControllerRepresentable {
         return picker
     }
 
-    func updateUIViewController(_ uiViewController: UIImagePickerController, context: Context) {}
+    func updateUIViewController(_: UIImagePickerController, context _: Context) {}
 
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
@@ -217,7 +217,7 @@ struct LegacyImagePicker: UIViewControllerRepresentable {
             self.parent = parent
         }
 
-        func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
+        func imagePickerController(_: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
             // 編集された画像よりもオリジナルの画像を優先
             if let originalImage = info[.originalImage] as? UIImage {
                 parent.onSelect(SelectedImageInfo(image: originalImage))
@@ -226,7 +226,7 @@ struct LegacyImagePicker: UIViewControllerRepresentable {
             }
         }
 
-        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        func imagePickerControllerDidCancel(_: UIImagePickerController) {
             parent.onSelect(SelectedImageInfo(image: nil))
         }
     }

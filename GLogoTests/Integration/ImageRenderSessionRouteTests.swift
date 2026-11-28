@@ -366,13 +366,13 @@ private struct RecordedFailure: LocalizedError {
 
 /// 編集用画像として、渡された元画像（管理役から受け取った画像）をそのまま返す。
 private struct ProviderPassingResolver: ImageSourceResolving {
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         nil
     }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage?
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage?
     {
         originalImageProvider()
     }

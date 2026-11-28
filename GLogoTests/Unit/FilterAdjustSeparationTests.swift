@@ -56,7 +56,7 @@ final class FilterAdjustSeparationTests: XCTestCase {
             set { lock.withLock { state.asyncDelayNanoseconds = newValue } }
         }
 
-        func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+        func generatePreviewImage(editingImage _: UIImage?, originalImage _: UIImage?, mode: ImageRenderMode) -> UIImage? {
             lock.withLock {
                 state.generatePreviewImageCallCount += 1
                 state.lastMode = mode
@@ -64,8 +64,8 @@ final class FilterAdjustSeparationTests: XCTestCase {
             }
         }
 
-        func instantPreview(baseImage: UIImage?, params: ImageFilterParams,
-                            quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+        func instantPreview(baseImage _: UIImage?, params _: ImageFilterParams,
+                            quality _: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
         {
             lock.withLock {
                 state.instantPreviewCallCount += 1
@@ -74,8 +74,8 @@ final class FilterAdjustSeparationTests: XCTestCase {
             }
         }
 
-        func applyFilters(to image: UIImage, params: ImageFilterParams,
-                          quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+        func applyFilters(to _: UIImage, params _: ImageFilterParams,
+                          quality _: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
         {
             lock.withLock {
                 state.applyFiltersCallCount += 1
@@ -84,8 +84,8 @@ final class FilterAdjustSeparationTests: XCTestCase {
             }
         }
 
-        func applyFiltersAsync(to image: UIImage, params: ImageFilterParams,
-                               quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage?
+        func applyFiltersAsync(to _: UIImage, params _: ImageFilterParams,
+                               quality _: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage?
         {
             let delay = lock.withLock {
                 state.applyFiltersAsyncCallCount += 1

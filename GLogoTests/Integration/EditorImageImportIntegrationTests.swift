@@ -39,7 +39,7 @@ final class EditorImageImportIntegrationTests: XCTestCase {
     }
 
     @MainActor
-    func test_importSuccess_preservesSelectionHistoryAndCamera() throws {
+    func test_importSuccess_preservesSelectionHistoryAndCamera() {
         for cropped in [false, true] {
             let element = ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!)
             element.position = CGPoint(x: 20, y: 30)

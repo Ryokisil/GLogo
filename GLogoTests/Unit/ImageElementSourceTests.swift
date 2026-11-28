@@ -181,18 +181,18 @@ private final class CountingSource: ImageSourceResolving, @unchecked Sendable {
 
     private(set) var originalCalls = 0
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         originalCalls += 1
         return image
     }
 
     func resolveEditingImage(
-        identifier: String?,
-        fileName: String?,
-        originalPath: String?,
-        originalImageProvider: () -> UIImage?,
-        proxyTargetLongSide: CGFloat,
-        highResThresholdMP: CGFloat
+        identifier _: String?,
+        fileName _: String?,
+        originalPath _: String?,
+        originalImageProvider _: () -> UIImage?,
+        proxyTargetLongSide _: CGFloat,
+        highResThresholdMP _: CGFloat
     ) -> UIImage? {
         nil
     }

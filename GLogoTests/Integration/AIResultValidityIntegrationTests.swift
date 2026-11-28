@@ -9,7 +9,7 @@ final class AIResultValidityIntegrationTests: XCTestCase {
     private enum Operation: CaseIterable { case removal, blur, upscale }
 
     @MainActor
-    func test_staleResults_preserveCurrentState() async throws {
+    func test_staleResults_preserveCurrentState() async {
         for operation in Operation.allCases {
             for change in 0 ..< 7 {
                 let started = expectation(description: "処理開始 \(operation) / \(change)")
@@ -230,9 +230,9 @@ private actor DeferredImageProcessor: BackgroundRemovalProcessing, ImageUpscalin
     private var continuations: [String: CheckedContinuation<UIImage, Error>] = [:]
     init(started: XCTestExpectation) { self.started = started }
     func setStarted(_ expectation: XCTestExpectation) { started = expectation }
-    func removeBackground(from image: UIImage) async throws -> UIImage { try await suspend("ai") }
-    func generateMask(from image: UIImage) async throws -> UIImage { try await suspend("ai") }
-    func upscale(_ request: ImageUpscaleRequest) async throws -> ImageUpscaleResult {
+    func removeBackground(from _: UIImage) async throws -> UIImage { try await suspend("ai") }
+    func generateMask(from _: UIImage) async throws -> UIImage { try await suspend("ai") }
+    func upscale(_: ImageUpscaleRequest) async throws -> ImageUpscaleResult {
         let image = try await suspend("upscale")
         return ImageUpscaleResult(image: image, appliedMethod: .lanczos, scaleFactor: .x2, actualScaleMultiplier: 2)
     }

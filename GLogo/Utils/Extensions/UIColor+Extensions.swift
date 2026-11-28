@@ -215,7 +215,7 @@ extension UIColor {
     }
 
     /// UIColorからCGColorに安全に変換（nil対応）
-    func cgColor(default defaultColor: UIColor = .black) -> CGColor {
+    func cgColor(default _: UIColor = .black) -> CGColor {
         self.cgColor
     }
 }

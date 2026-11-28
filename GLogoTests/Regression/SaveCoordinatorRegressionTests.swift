@@ -18,12 +18,12 @@ import XCTest
 /// 合成結果を nil で返すモック（異常系再現用）
 private struct StubImageProcessing_CompositeNil: ImageProcessing {
     /// applyFilters は有効な画像を返す（合成前段階を通過させるため）
-    func applyFilters(to imageElement: ImageElement, images: any SaveImageReading) -> UIImage? {
+    func applyFilters(to _: ImageElement, images _: any SaveImageReading) -> UIImage? {
         makeSolidImage(color: .white)
     }
 
     /// 合成処理が失敗するケースを再現
-    func makeCompositeImage(baseElement: ImageElement, project: LogoProject, images: any SaveImageReading) -> UIImage? {
+    func makeCompositeImage(baseElement: ImageElement, project: LogoProject, images _: any SaveImageReading) -> UIImage? {
         _ = baseElement; _ = project
         return nil
     }
@@ -31,26 +31,26 @@ private struct StubImageProcessing_CompositeNil: ImageProcessing {
 
 /// 常に最初の要素をベースとして返すモック
 private struct StubImageSelecting: ImageSelecting {
-    func selectBaseImageElement(from elements: [ImageElement], images: any SaveImageReading) -> ImageElement? {
+    func selectBaseImageElement(from elements: [ImageElement], images _: any SaveImageReading) -> ImageElement? {
         elements.first
     }
 
-    func selectHighestResolutionImageElement(from elements: [ImageElement], images: any SaveImageReading) -> ImageElement? {
+    func selectHighestResolutionImageElement(from elements: [ImageElement], images _: any SaveImageReading) -> ImageElement? {
         elements.first
     }
 }
 
 /// 権限を常に authorized として返し、保存は常に成功するモック
 private struct StubPhotoLibraryWriter: PhotoLibraryWriting {
-    func authorizationStatus(for accessLevel: PHAccessLevel) -> PHAuthorizationStatus {
+    func authorizationStatus(for _: PHAccessLevel) -> PHAuthorizationStatus {
         .authorized
     }
 
-    func requestAuthorization(for accessLevel: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
+    func requestAuthorization(for _: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
         handler(.authorized)
     }
 
-    func performSave(of image: UIImage, format: SaveImageFormat) async throws {
+    func performSave(of _: UIImage, format _: SaveImageFormat) async throws {
         // 何もしない（テスト用）
     }
 }

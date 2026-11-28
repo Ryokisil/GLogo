@@ -174,17 +174,17 @@ private struct DrawingSourceStub: ImageSourceResolving {
     let original: UIImage?
     let proxy: UIImage?
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         original
     }
 
     func resolveEditingImage(
-        identifier: String?,
-        fileName: String?,
-        originalPath: String?,
-        originalImageProvider: () -> UIImage?,
-        proxyTargetLongSide: CGFloat,
-        highResThresholdMP: CGFloat
+        identifier _: String?,
+        fileName _: String?,
+        originalPath _: String?,
+        originalImageProvider _: () -> UIImage?,
+        proxyTargetLongSide _: CGFloat,
+        highResThresholdMP _: CGFloat
     ) -> UIImage? {
         proxy
     }
@@ -205,20 +205,20 @@ private final class DrawingPreviewStub: ImagePreviewing {
     }
 
     // 実際のサービスと同じく、元になる画像がなければプレビュー元画像も即時プレビューも作れない。
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode _: ImageRenderMode) -> UIImage? {
         (editingImage ?? originalImage) == nil ? nil : previewBase
     }
 
     func instantPreview(
         baseImage: UIImage?,
-        params: ImageFilterParams,
-        quality: RenderQuality,
-        mode: ImageRenderMode
+        params _: ImageFilterParams,
+        quality _: RenderQuality,
+        mode _: ImageRenderMode
     ) -> UIImage? {
         baseImage == nil ? nil : instant
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func applyFilters(to _: UIImage, params _: ImageFilterParams, quality: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         quality == .full ? fullQuality : previewQuality
     }
 

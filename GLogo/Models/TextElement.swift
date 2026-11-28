@@ -53,7 +53,7 @@ class TextEffect: Codable {
     }
 
     /// 効果を適用するメソッド（サブクラスでオーバーライド）
-    func apply(to attributes: inout [NSAttributedString.Key: Any]) {
+    func apply(to _: inout [NSAttributedString.Key: Any]) {
         // サブクラスで実装
     }
 
@@ -65,7 +65,7 @@ class TextEffect: Codable {
     }
 
     /// スケール済みコピーを返す（サブクラスでオーバーライド）
-    func scaled(by scale: CGFloat) -> TextEffect {
+    func scaled(by _: CGFloat) -> TextEffect {
         assertionFailure("未対応の TextEffect サブクラス: \(Swift.type(of: self))")
         return deepCopy()
     }
@@ -266,7 +266,7 @@ class GlowEffect: TextEffect {
     }
 
     /// グローはマルチパス描画で直接処理するため apply は no-op
-    override func apply(to attributes: inout [NSAttributedString.Key: Any]) {
+    override func apply(to _: inout [NSAttributedString.Key: Any]) {
         // マルチパス描画で直接処理
     }
 
@@ -345,7 +345,7 @@ class GradientFillEffect: TextEffect {
     }
 
     /// グラデーションはマルチパス描画で直接処理するため apply は no-op
-    override func apply(to attributes: inout [NSAttributedString.Key: Any]) {
+    override func apply(to _: inout [NSAttributedString.Key: Any]) {
         // マルチパス描画で直接処理
     }
 
@@ -355,7 +355,7 @@ class GradientFillEffect: TextEffect {
         return copy
     }
 
-    override func scaled(by scale: CGFloat) -> TextEffect {
+    override func scaled(by _: CGFloat) -> TextEffect {
         // 角度はスケール不要
         let copy = GradientFillEffect(startColor: startColor, endColor: endColor, angle: angle, opacity: opacity)
         copy.isEnabled = isEnabled

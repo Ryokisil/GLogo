@@ -200,26 +200,26 @@ private final class FilterParamsSpy: ImagePreviewing, @unchecked Sendable {
 
     var lastParams: ImageFilterParams? { lock.withLock { params } }
 
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode _: ImageRenderMode) -> UIImage? {
         editingImage ?? originalImage
     }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams,
-                        quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+    func instantPreview(baseImage _: UIImage?, params: ImageFilterParams,
+                        quality _: ToneCurveFilter.Quality, mode _: ImageRenderMode) -> UIImage?
     {
         record(params)
         return output
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams,
-                      quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+    func applyFilters(to _: UIImage, params: ImageFilterParams,
+                      quality _: ToneCurveFilter.Quality, mode _: ImageRenderMode) -> UIImage?
     {
         record(params)
         return output
     }
 
-    func applyFiltersAsync(to image: UIImage, params: ImageFilterParams,
-                           quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage?
+    func applyFiltersAsync(to _: UIImage, params: ImageFilterParams,
+                           quality _: ToneCurveFilter.Quality, mode _: ImageRenderMode) async -> UIImage?
     {
         record(params)
         return output

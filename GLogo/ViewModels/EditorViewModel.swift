@@ -600,7 +600,7 @@ class EditorViewModel: ObservableObject, ImageEditCommitting, ElementTransformAp
     //  - 生成後は ViewModel で追加・選択・カメラセンタリングを実行する。
 
     /// 画像要素をデータから追加
-    func addImageElement(imageData: Data, position: CGPoint, phAsset: PHAsset? = nil, assetIdentifier: String? = nil) {
+    func addImageElement(imageData: Data, position _: CGPoint, phAsset _: PHAsset? = nil, assetIdentifier: String? = nil) {
         guard let result = importImageElement(
             source: .imageData(imageData),
             canvasSize: nil,

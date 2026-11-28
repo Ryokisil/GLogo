@@ -169,14 +169,14 @@ private final class SourceResolverSpy: ImageSourceResolving, @unchecked Sendable
 
     init(image: UIImage) { self.image = image }
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData: Data?, fileName _: String?, url _: URL?, path: String?) -> UIImage? {
         originalCalls += 1
         lastPath = path
         lastData = imageData
         return image
     }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
+    func resolveEditingImage(identifier: String?, fileName _: String?, originalPath _: String?,
                              originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
                              highResThresholdMP: CGFloat) -> UIImage?
     {

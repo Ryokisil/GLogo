@@ -14,7 +14,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     // MARK: - アプリ起動時の処理
 
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+    func application(_: UIApplication, didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         // アプリの起動時に実行される処理
 
         // アプリのデータディレクトリを確保
@@ -27,18 +27,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     // MARK: - UISceneSessionのライフサイクル
 
-    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+    func application(_: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options _: UIScene.ConnectionOptions) -> UISceneConfiguration {
         UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
     }
 
-    func application(_ application: UIApplication, didDiscardSceneSessions sceneSessions: Set<UISceneSession>) {}
+    func application(_: UIApplication, didDiscardSceneSessions _: Set<UISceneSession>) {}
 
     /// アプリ全体でサポートする画面向きを返す
     /// - Parameters:
     ///   - application: 現在のアプリケーション
     ///   - window: 対象ウィンドウ
     /// - Returns: 縦向き固定の向きマスク
-    func application(_ application: UIApplication, supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+    func application(_: UIApplication, supportedInterfaceOrientationsFor _: UIWindow?) -> UIInterfaceOrientationMask {
         .portrait
     }
 

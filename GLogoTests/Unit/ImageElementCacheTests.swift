@@ -232,14 +232,14 @@ private final class CacheSourceSpy: ImageSourceResolving, @unchecked Sendable {
     var originalCalls = 0
     var proxyCalls = 0
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         originalCalls += 1
         return original
     }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage?
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider _: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage?
     {
         proxyCalls += 1
         return proxy
@@ -255,19 +255,19 @@ private final class CachePreviewSpy: ImagePreviewing, @unchecked Sendable {
     var renderCalls: Int { lock.withLock { counts.render } }
     var resetCalls: Int { lock.withLock { counts.reset } }
 
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode _: ImageRenderMode) -> UIImage? {
         lock.withLock { counts.base += 1 }
         return editingImage ?? originalImage
     }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams,
-                        quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+    func instantPreview(baseImage: UIImage?, params _: ImageFilterParams,
+                        quality _: ToneCurveFilter.Quality, mode _: ImageRenderMode) -> UIImage?
     {
         baseImage
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams,
-                      quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+    func applyFilters(to _: UIImage, params _: ImageFilterParams,
+                      quality _: ToneCurveFilter.Quality, mode _: ImageRenderMode) -> UIImage?
     {
         lock.withLock { counts.render += 1 }
         return rendered

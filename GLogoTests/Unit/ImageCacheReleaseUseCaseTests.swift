@@ -186,17 +186,17 @@ private final class FixedSource: ImageSourceResolving, @unchecked Sendable {
         self.resolvesOriginal = resolvesOriginal
     }
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         resolvesOriginal ? original : nil
     }
 
     func resolveEditingImage(
-        identifier: String?,
-        fileName: String?,
-        originalPath: String?,
-        originalImageProvider: () -> UIImage?,
-        proxyTargetLongSide: CGFloat,
-        highResThresholdMP: CGFloat
+        identifier _: String?,
+        fileName _: String?,
+        originalPath _: String?,
+        originalImageProvider _: () -> UIImage?,
+        proxyTargetLongSide _: CGFloat,
+        highResThresholdMP _: CGFloat
     ) -> UIImage? {
         proxy
     }
@@ -208,19 +208,19 @@ private final class CountingPreview: ImagePreviewing, @unchecked Sendable {
     let rendered = snapshotImage(.green)
     private(set) var releases = 0
 
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+    func generatePreviewImage(editingImage _: UIImage?, originalImage _: UIImage?, mode _: ImageRenderMode) -> UIImage? {
         previewBase
     }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func instantPreview(baseImage _: UIImage?, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         snapshotImage(.magenta)
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func applyFilters(to _: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         rendered
     }
 
-    func applyFiltersAsync(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) async -> UIImage? {
+    func applyFiltersAsync(to _: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) async -> UIImage? {
         rendered
     }
 

@@ -148,7 +148,7 @@ final class PhotoLibrarySaveTests: XCTestCase {
     /// - 保存処理が無限ループに陥る
     /// - 適切なエラーが返されない
     @MainActor
-    func testHandlesCorruptedImageData() async {
+    func testHandlesCorruptedImageData() {
         let viewModel = EditorViewModel()
 
         // 破損した画像データを作成（無効なPNGデータ）
@@ -258,14 +258,14 @@ final class PhotoLibrarySaveTests: XCTestCase {
 
 /// 画像なしの検証では権限要求も書き込みも発生しないことを保証する。
 private struct NoImagePhotoWriter: PhotoLibraryWriting {
-    func authorizationStatus(for accessLevel: PHAccessLevel) -> PHAuthorizationStatus { .authorized }
+    func authorizationStatus(for _: PHAccessLevel) -> PHAuthorizationStatus { .authorized }
 
-    func requestAuthorization(for accessLevel: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
+    func requestAuthorization(for _: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
         XCTFail("許可済みのWriterに権限要求を行わない")
         handler(.authorized)
     }
 
-    func performSave(of image: UIImage, format: SaveImageFormat) async throws {
+    func performSave(of _: UIImage, format _: SaveImageFormat) async throws {
         XCTFail("画像がない場合は書き込みを行わない")
     }
 }

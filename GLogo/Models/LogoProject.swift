@@ -260,7 +260,7 @@ class LogoProject: Codable {
     ///   - id: 要素ID
     ///   - type: 取得したい要素の型
     /// - Returns: 型変換に成功した要素（存在しない場合はnil）
-    func element<T: LogoElement>(for id: UUID, as type: T.Type) -> T? {
+    func element<T: LogoElement>(for id: UUID, as _: T.Type) -> T? {
         element(for: id) as? T
     }
 

@@ -199,7 +199,7 @@ final class SaveProjectSnapshotTests: XCTestCase {
 
     /// 受付では、画像要素ごとに要素の順で1回ずつ、エディタの管理役から元画像だけを受け取って固定する。
     @MainActor
-    func test_snapshot_readsOriginalsThroughStore() throws {
+    func test_snapshot_readsOriginalsThroughStore() {
         let first = ImageElementFactory().makeElement(imageData: snapshotImage(.red).pngData()!)
         let second = ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!)
         let project = LogoProject()
@@ -455,10 +455,10 @@ final class SaveProjectSnapshotTests: XCTestCase {
 /// UIImage の向きや scale をエンコードで失わず、そのまま保存入力へ渡すための代替解決器。
 private struct SnapshotSourceResolver: ImageSourceResolving {
     let image: UIImage
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? { image }
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? { image }
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? { image }
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider _: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage? { image }
 }
 
 /// 画像データを持つ要素にだけ画像を返し、元画像の取得の回数を数える取得先。
@@ -472,14 +472,14 @@ private final class DataOnlySourceResolver: ImageSourceResolving, @unchecked Sen
         self.image = image
     }
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         originalCalls += 1
         return imageData == nil ? nil : image
     }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? { nil }
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider _: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage? { nil }
 }
 
 /// 品質ごとに別の画像を返し、フル品質の加工の回数を数える描画サービス。テストのスレッドから同期にだけ呼ばれる。
@@ -488,20 +488,20 @@ private final class QualityPreviewService: ImagePreviewing, @unchecked Sendable 
     let instant = snapshotImage(.magenta)
     private(set) var fullCalls = 0
 
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode _: ImageRenderMode) -> UIImage? {
         editingImage ?? originalImage
     }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func instantPreview(baseImage _: UIImage?, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         instant
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func applyFilters(to _: UIImage, params _: ImageFilterParams, quality: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         if quality == .full { fullCalls += 1 }
         return fullQuality
     }
 
-    func applyFiltersAsync(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) async -> UIImage? {
+    func applyFiltersAsync(to _: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) async -> UIImage? {
         fullQuality
     }
 

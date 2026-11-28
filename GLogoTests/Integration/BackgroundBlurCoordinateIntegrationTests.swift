@@ -129,7 +129,7 @@ private struct BlurEditingResolver: ImageSourceResolving {
         ImageSourceResolver().resolveOriginalImage(imageData: imageData, fileName: fileName, url: url, path: path)
     }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?, originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat, highResThresholdMP: CGFloat) -> UIImage? {
+    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?, originalImageProvider: () -> UIImage?, proxyTargetLongSide _: CGFloat, highResThresholdMP _: CGFloat) -> UIImage? {
         guard proxy else { return originalImageProvider() }
         return ImageSourceResolver().resolveEditingImage(identifier: identifier, fileName: fileName, originalPath: originalPath, originalImageProvider: originalImageProvider, proxyTargetLongSide: 80, highResThresholdMP: 0)
     }

@@ -523,12 +523,12 @@ private final class SaveResultBox {
 
 /// 写真ライブラリの権限が拒否されている書き込み先。権限を求めず、書き込みも呼ばれない。
 private struct DeniedWriter: PhotoLibraryWriting {
-    func authorizationStatus(for accessLevel: PHAccessLevel) -> PHAuthorizationStatus { .denied }
-    func requestAuthorization(for accessLevel: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
+    func authorizationStatus(for _: PHAccessLevel) -> PHAuthorizationStatus { .denied }
+    func requestAuthorization(for _: PHAccessLevel, handler _: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
         XCTFail("拒否されているときは、権限を求めない")
     }
 
-    func performSave(of image: UIImage, format: SaveImageFormat) async throws {
+    func performSave(of _: UIImage, format _: SaveImageFormat) async throws {
         XCTFail("拒否されているときは、書き込まない")
     }
 }
@@ -540,25 +540,25 @@ private final class UnresolvedSourceResolver: ImageSourceResolving, @unchecked S
 
     var originalCalls: Int { lock.withLock { count } }
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         lock.withLock { count += 1 }
         return nil
     }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? { nil }
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider _: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage? { nil }
 }
 
 /// 常に同じ画像を返す取得先。不変の値だけを持つ。
 private struct FixedImageResolver: ImageSourceResolving {
     let image: UIImage
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? { image }
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? { image }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? { image }
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider _: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage? { image }
 }
 
 /// 返す元画像を途中で差し替えられる取得先。保存のタスクからも呼ばれうるため、ロックで守る。
@@ -575,28 +575,28 @@ private final class SwitchableResolver: ImageSourceResolving, @unchecked Sendabl
         set { lock.withLock { current = newValue } }
     }
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? { image }
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? { image }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? { image }
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider _: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage? { image }
 }
 
 /// 入力の画像をそのまま返す描画サービス。不変の値だけを持つ。
 private final class PassThroughPreview: ImagePreviewing, @unchecked Sendable {
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode _: ImageRenderMode) -> UIImage? {
         editingImage ?? originalImage
     }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func instantPreview(baseImage: UIImage?, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         baseImage
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func applyFilters(to image: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         image
     }
 
-    func applyFiltersAsync(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) async -> UIImage? {
+    func applyFiltersAsync(to image: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) async -> UIImage? {
         image
     }
 
@@ -611,17 +611,17 @@ private final class ReleaseSignalingPreview: ImagePreviewing, @unchecked Sendabl
         self.onRelease = onRelease
     }
 
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? { nil }
+    func generatePreviewImage(editingImage _: UIImage?, originalImage _: UIImage?, mode _: ImageRenderMode) -> UIImage? { nil }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func instantPreview(baseImage _: UIImage?, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         nil
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func applyFilters(to _: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         nil
     }
 
-    func applyFiltersAsync(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) async -> UIImage? {
+    func applyFiltersAsync(to _: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) async -> UIImage? {
         nil
     }
 
@@ -639,8 +639,8 @@ private final class SnapshotWriter: PhotoLibraryWriting, @unchecked Sendable {
 
     var savedImage: UIImage? { lock.withLock { image } }
     var writeCount: Int { lock.withLock { count } }
-    func authorizationStatus(for accessLevel: PHAccessLevel) -> PHAuthorizationStatus { .notDetermined }
-    func requestAuthorization(for accessLevel: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
+    func authorizationStatus(for _: PHAccessLevel) -> PHAuthorizationStatus { .notDetermined }
+    func requestAuthorization(for _: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
         lock.withLock { authorization = handler }
     }
 
@@ -654,7 +654,7 @@ private final class SnapshotWriter: PhotoLibraryWriting, @unchecked Sendable {
         handler?(.authorized)
     }
 
-    func performSave(of image: UIImage, format: SaveImageFormat) async throws {
+    func performSave(of image: UIImage, format _: SaveImageFormat) async throws {
         lock.withLock {
             self.image = image
             count += 1
@@ -698,7 +698,7 @@ private final class PausedSnapshotProcessing: ImageProcessing, @unchecked Sendab
     private let started: XCTestExpectation
     init(started: XCTestExpectation) { self.started = started }
     func resume() { gate.signal() }
-    func applyFilters(to imageElement: ImageElement, images: any SaveImageReading) -> UIImage? {
+    func applyFilters(to _: ImageElement, images _: any SaveImageReading) -> UIImage? {
         XCTFail("合成モードを維持するべき")
         return nil
     }
@@ -718,7 +718,7 @@ private actor SaveBoundaryAIProcessor: BackgroundRemovalProcessing {
     let started: XCTestExpectation
     private var continuation: CheckedContinuation<UIImage, Never>?
     init(started: XCTestExpectation) { self.started = started }
-    func removeBackground(from image: UIImage) async throws -> UIImage {
+    func removeBackground(from _: UIImage) async throws -> UIImage {
         await withCheckedContinuation { continuation in
             self.continuation = continuation
             started.fulfill()

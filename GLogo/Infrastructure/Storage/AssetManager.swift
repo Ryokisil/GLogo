@@ -278,7 +278,7 @@ final class AssetManager: @unchecked Sendable {
         completion: @escaping @Sendable (Bool, String?) -> Void
     ) {
         // URLSessionを使用してダウンロード
-        URLSession.shared.dataTask(with: url) { [weak self] data, response, error in
+        URLSession.shared.dataTask(with: url) { [weak self] data, _, error in
             guard let self, let data, error == nil else {
                 DispatchQueue.main.async {
                     completion(false, nil)
