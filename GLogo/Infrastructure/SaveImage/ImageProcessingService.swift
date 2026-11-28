@@ -3,13 +3,13 @@
 // ベース画像の範囲を基準に、editor と同じキャンバス座標系で可視要素を再描画する。
 // 保存解像度はベース画像の実ピクセルサイズを使用し、はみ出した要素はクリップする。
 
-import UIKit
 import OSLog
+import UIKit
 
 struct ImageProcessingService: ImageProcessing {
     private static let logger = Logger(subsystem: "com.silvia.GLogo", category: "Save")
     private static let maxCompositePixelCount: CGFloat = 24_000_000
-    private static let maxCompositeLongSide: CGFloat = 6_144
+    private static let maxCompositeLongSide: CGFloat = 6144
 
     private struct CompositeRenderMetrics {
         let renderScale: CGSize

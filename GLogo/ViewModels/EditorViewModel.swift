@@ -9,10 +9,10 @@
 //  エディタの中核となる機能を提供します。ユーザー操作とモデルの間の橋渡し役を担います。
 //
 
-import Foundation
 import Combine
-import UIKit
+import Foundation
 import Photos
+import UIKit
 
 /// エディタモード
 enum EditorMode {
@@ -294,7 +294,7 @@ class EditorViewModel: ObservableObject, ImageEditCommitting, ElementTransformAp
 
     /// 選択中の要素を削除
     func deleteSelectedElement() {
-        guard let selectedElement = selectedElement else { return }
+        guard let selectedElement else { return }
 
         // 要素のインデックスを取得
         guard let index = project.elements.firstIndex(where: { $0.id == selectedElement.id }) else { return }
@@ -358,7 +358,7 @@ class EditorViewModel: ObservableObject, ImageEditCommitting, ElementTransformAp
 
     /// 選択中の要素をコピー
     func duplicateSelectedElement() {
-        guard let selectedElement = selectedElement else { return }
+        guard let selectedElement else { return }
 
         // 要素のコピーを作成
         let copy = selectedElement.copy()
@@ -491,7 +491,7 @@ class EditorViewModel: ObservableObject, ImageEditCommitting, ElementTransformAp
             endEditingSelectedImage()
 
             // 選択要素の状態を適切に更新
-            if let selectedElement = selectedElement {
+            if let selectedElement {
                 // 現在選択中の要素がまだ存在するか確認
                 if let updatedElement = project.elements.first(where: { $0.id == selectedElement.id }) {
                     self.selectedElement = updatedElement
@@ -513,7 +513,7 @@ class EditorViewModel: ObservableObject, ImageEditCommitting, ElementTransformAp
             endEditingSelectedImage()
 
             // リドゥ後、選択要素の状態を適切に更新
-            if let selectedElement = selectedElement {
+            if let selectedElement {
                 // 現在選択中の要素がまだ存在するか確認
                 if let updatedElement = project.elements.first(where: { $0.id == selectedElement.id }) {
                     self.selectedElement = updatedElement

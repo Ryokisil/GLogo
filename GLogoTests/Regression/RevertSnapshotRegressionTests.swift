@@ -6,8 +6,8 @@
 //  ImageElementの調整値リセットとRevert可否判定が履歴依存で不安定化しないことを検証する回帰テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// 調整値リセットとRevert可否判定の初期スナップショット運用を検証する回帰テスト
@@ -192,7 +192,7 @@ final class RevertSnapshotRegressionTests: XCTestCase {
             JSONSerialization.jsonObject(with: Data(Self.storedSnapshotJSON.utf8)) as? [String: Any]
         )
         XCTAssertEqual(Set(stored.keys), Self.snapshotKeys)
-        var json = try encodedObject(try makeImageElement())
+        var json = try encodedObject(makeImageElement())
         json["initialAdjustmentSnapshot"] = stored
         let decoded = try JSONDecoder.live().decode(
             ImageElement.self,

@@ -18,7 +18,7 @@ actor CoreMLUpscaler {
     private let configuration: RealESRGANPipelineConfiguration
     private let context = CIContext()
     private let memoryPolicy = UpscaleMemoryPolicy()
-    private let highResolutionLongSideThreshold: CGFloat = 2_000
+    private let highResolutionLongSideThreshold: CGFloat = 2000
     private var cachedModel: MLModel?
     private var cachedInterface: CoreMLImageModelInterface?
 

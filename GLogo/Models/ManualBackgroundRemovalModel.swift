@@ -41,7 +41,7 @@ struct ManualBackgroundRemovalState {
     var baseMaskImage: UIImage?
 
     /// SwiftUI更新トリガー用のID
-    var maskUpdateId: UUID = UUID()
+    var maskUpdateId: UUID = .init()
 
     /// 編集済みの画像（マスク適用後）
     var editedImage: UIImage?
@@ -75,8 +75,8 @@ struct ManualBackgroundRemovalState {
     var isSourceImageAvailable: Bool = true
 
     /// 元画像の取得に失敗した場合のメッセージ
-    var sourceImageErrorMessage: String? = nil
+    var sourceImageErrorMessage: String?
 
     /// AI マスク生成失敗時のメッセージ（再試行時に nil クリア）
-    var aiMaskErrorMessage: String? = nil
+    var aiMaskErrorMessage: String?
 }

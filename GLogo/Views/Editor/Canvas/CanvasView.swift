@@ -8,8 +8,8 @@
 //  ズーム/パンは撤廃し、描画専用サーフェスとして動作します。
 //  UIViewRepresentable を通じて SwiftUI と統合しています。
 
-import UIKit
 import SwiftUI
+import UIKit
 
 /// キャンバスビュー - ロゴ要素を描画・編集するためのUIKitビュー
 @MainActor
@@ -64,7 +64,7 @@ class CanvasView: UIView {
     var snapToGrid: Bool = false
 
     /// グリッドの色
-    private let gridColor: UIColor = UIColor.gray.withAlphaComponent(0.3)
+    private let gridColor: UIColor = .gray.withAlphaComponent(0.3)
 
     // MARK: - イニシャライザ
 
@@ -99,7 +99,7 @@ class CanvasView: UIView {
         }
 
         // プロジェクトと画像の受け取り先が設定されていない場合は終了
-        guard let project = project, let renderSessions = renderSessions else { return }
+        guard let project, let renderSessions else { return }
 
         // キャンバスの境界を描画
         drawCanvasBoundary(in: context, size: project.canvasSize)
@@ -117,7 +117,7 @@ class CanvasView: UIView {
         // すべての要素を描画（編集中のテキスト要素は除く）
         // zIndexでソートしてから描画（小さい値から大きい値へ、奥から手前へ）
         let sortedElements = project.elements
-            .filter { $0.isVisible }
+            .filter(\.isVisible)
             .sorted { $0.zIndex < $1.zIndex }
 
         for element in sortedElements {
@@ -140,7 +140,7 @@ class CanvasView: UIView {
 
     /// グリッドの描画
     private func drawGrid(in context: CGContext) {
-        guard let project = project else { return }
+        guard let project else { return }
 
         context.saveGState()
 
@@ -249,7 +249,7 @@ class CanvasView: UIView {
 
     /// 指定された位置にある要素を検索
     private func hitTestElement(at point: CGPoint) -> LogoElement? {
-        guard let project = project else { return nil }
+        guard let project else { return nil }
 
         // グリッドスナップが有効な場合は座標を補正
         let testPoint = snapToGrid ? snapPointToGrid(point) : point
@@ -302,7 +302,7 @@ struct CanvasViewRepresentable: UIViewRepresentable {
             // 要素選択時のコールバック
             canvasView.onElementSelected = { [viewModel = parent.viewModel] element in
                 // 要素が選択された場合は明示的に設定
-                if let element = element {
+                if let element {
                     viewModel.selectElement(element)
                 } else {
                     viewModel.clearSelection()

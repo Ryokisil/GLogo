@@ -6,8 +6,8 @@
 //  UIColor の RGBA Hex 文字列表現と復元処理の往復整合性を検証する単体テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// UIColor の RGBA Hex 往復変換を検証するテスト

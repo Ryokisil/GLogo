@@ -114,8 +114,8 @@ class ShapeElement: LogoElement, ContextDrawable {
 
         // カスタムポイントのエンコード
         if !customPoints.isEmpty {
-            let xValues = customPoints.map { $0.x }
-            let yValues = customPoints.map { $0.y }
+            let xValues = customPoints.map(\.x)
+            let yValues = customPoints.map(\.y)
             try container.encode(xValues, forKey: .customPointsX)
             try container.encode(yValues, forKey: .customPointsY)
         }

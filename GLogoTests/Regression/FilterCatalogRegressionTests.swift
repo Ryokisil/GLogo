@@ -84,7 +84,7 @@ final class FilterCatalogRegressionTests: XCTestCase {
 
     /// portrait / mood カテゴリの新規SDRプリセットが存在し、IDが一意であることを検証する
     func testNewStandardPresetsExist() {
-        let expectedIds: Set<String> = [
+        let expectedIds: Set = [
             "soft_portrait", "clean_portrait", "warm_portrait",
             "glow_portrait", "studio_portrait", "peach_portrait",
             "pastel_air", "rose_haze", "cool_calm",
@@ -98,7 +98,7 @@ final class FilterCatalogRegressionTests: XCTestCase {
 
     /// portrait / mood カテゴリの新規HDRプリセットが存在し、hdr_接頭辞を持つことを検証する
     func testNewHDRPresetsExist() {
-        let expectedIds: Set<String> = [
+        let expectedIds: Set = [
             "hdr_soft_portrait", "hdr_clean_portrait", "hdr_warm_portrait",
             "hdr_glow_portrait", "hdr_studio_portrait", "hdr_peach_portrait",
             "hdr_pastel_air", "hdr_rose_haze", "hdr_cool_calm",

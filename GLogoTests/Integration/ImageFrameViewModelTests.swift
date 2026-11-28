@@ -14,7 +14,7 @@ final class ImageFrameViewModelTests: XCTestCase {
             UIColor.white.setFill()
             context.fill(CGRect(x: 0, y: 0, width: 24, height: 24))
         }
-        return ImageElementFactory().makeElement(imageData: try XCTUnwrap(image.pngData()))
+        return try ImageElementFactory().makeElement(imageData: XCTUnwrap(image.pngData()))
     }
 
     @MainActor

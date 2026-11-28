@@ -207,7 +207,7 @@ final class ImageRenderSessionRouteTests: XCTestCase {
 
     /// 要素の元画像は赤（偽物の管理役を通らない経路で描くと赤になる）。キャンバスの (10, 10) から 20×20 に置く。
     private func makeImageElement() throws -> ImageElement {
-        let element = ImageElementFactory().makeElement(imageData: try XCTUnwrap(snapshotImage(.red).pngData()))
+        let element = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()))
         element.position = CGPoint(x: 10, y: 10)
         element.size = CGSize(width: 20, height: 20)
         return element

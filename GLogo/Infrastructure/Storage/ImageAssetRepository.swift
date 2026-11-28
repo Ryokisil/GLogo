@@ -39,7 +39,7 @@ final class ImageAssetRepository: EditingImageLoading, Sendable {
         }
 
         // 2. オリジナルが取得できない場合のみ既存プロキシへフォールバック
-        let candidates: [String] = [fileName, identifier].compactMap { $0 }
+        let candidates: [String] = [fileName, identifier].compactMap(\.self)
         for key in candidates {
             if let proxy = AssetManager.shared.loadProxyImage(named: key) {
                 return proxy

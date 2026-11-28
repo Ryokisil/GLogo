@@ -6,8 +6,8 @@
 //  起動時の初期化（データディレクトリ・既定設定）と、シーン構成・画面の向きを扱います。
 //
 
-import UIKit
 import OSLog
+import UIKit
 
 class AppDelegate: UIResponder, UIApplicationDelegate {
     private let logger = Logger(subsystem: "com.silvia.GLogo", category: "AppLifecycle")

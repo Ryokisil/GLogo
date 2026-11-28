@@ -21,8 +21,8 @@ final class EditorImageImportIntegrationTests: XCTestCase {
         XCTAssertEqual(importer.calls.count, 2)
         let first = try XCTUnwrap(importer.calls.first)
         let second = try XCTUnwrap(importer.calls.last)
-        guard case .imageData(let receivedData) = first.source,
-              case .uiImage(let receivedImage) = second.source
+        guard case let .imageData(receivedData) = first.source,
+              case let .uiImage(receivedImage) = second.source
         else {
             return XCTFail("元データとクロップ済み画像の入力形式を保つ")
         }
@@ -111,7 +111,7 @@ final class EditorImageImportIntegrationTests: XCTestCase {
         let viewport = CGSize(width: 320, height: 640)
         let editor = EditorViewModel(project: project, viewportSizeProvider: { viewport })
         let image = snapshotImage(.red)
-        editor.addImageElement(imageData: try XCTUnwrap(image.pngData()), position: .zero, assetIdentifier: "first")
+        try editor.addImageElement(imageData: XCTUnwrap(image.pngData()), position: .zero, assetIdentifier: "first")
         let first = try XCTUnwrap(editor.selectedImageElement)
         editor.addCroppedImageElement(image: image, assetIdentifier: "second")
         let second = try XCTUnwrap(editor.selectedImageElement)

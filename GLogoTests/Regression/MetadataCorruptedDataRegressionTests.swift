@@ -7,8 +7,8 @@
 //  空メタデータが返ることを検証する回帰テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// ImageMetadataManager の壊れたデータ耐性を検証する回帰テスト

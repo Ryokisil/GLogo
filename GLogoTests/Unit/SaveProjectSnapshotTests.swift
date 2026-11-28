@@ -144,7 +144,7 @@ final class SaveProjectSnapshotTests: XCTestCase {
     @MainActor
     func test_snapshot_preservesOrientationAndColorSpace() throws {
         let base = snapshotImage(.red)
-        let oriented = UIImage(cgImage: try XCTUnwrap(base.cgImage), scale: 2, orientation: .leftMirrored)
+        let oriented = try UIImage(cgImage: XCTUnwrap(base.cgImage), scale: 2, orientation: .leftMirrored)
         let image = ImageElementFactory(sourceResolver: SnapshotSourceResolver(image: oriented))
             .makeElement(imageData: Data(), importOrder: 1)
         let store = ImageRenderSessionStore()
@@ -335,7 +335,7 @@ final class SaveProjectSnapshotTests: XCTestCase {
 
         file.write(snapshotImage(.blue))
 
-        try assertRGBA(of: try compositeBackground(of: snapshot), at: CGPoint(x: 20, y: 20),
+        try assertRGBA(of: compositeBackground(of: snapshot), at: CGPoint(x: 20, y: 20),
                        equals: BackgroundPixel.red, "受付の時点の画像（赤）で合成する")
     }
 
@@ -350,9 +350,9 @@ final class SaveProjectSnapshotTests: XCTestCase {
         file.write(snapshotImage(.blue))
         let second = SaveProjectSnapshot(project: project, renderSessions: ImageRenderSessionStore())
 
-        try assertRGBA(of: try compositeBackground(of: second), at: CGPoint(x: 20, y: 20),
+        try assertRGBA(of: compositeBackground(of: second), at: CGPoint(x: 20, y: 20),
                        equals: BackgroundPixel.blue, "B は B の受付の時点の画像（青）")
-        try assertRGBA(of: try compositeBackground(of: first), at: CGPoint(x: 20, y: 20),
+        try assertRGBA(of: compositeBackground(of: first), at: CGPoint(x: 20, y: 20),
                        equals: BackgroundPixel.red, "A は A の受付の時点の画像（赤）。あとの受付の画像に替わらない")
     }
 
@@ -366,11 +366,11 @@ final class SaveProjectSnapshotTests: XCTestCase {
 
         file.write(snapshotImage(.red))
 
-        try assertRGBA(of: try compositeBackground(of: missing), at: CGPoint(x: 20, y: 20),
+        try assertRGBA(of: compositeBackground(of: missing), at: CGPoint(x: 20, y: 20),
                        equals: BackgroundPixel.clear, "受付のときになかった背景は描かない")
         // ファイルは読める状態になっている（あとの受付では描く）。
         let later = SaveProjectSnapshot(project: project, renderSessions: ImageRenderSessionStore())
-        try assertRGBA(of: try compositeBackground(of: later), at: CGPoint(x: 20, y: 20),
+        try assertRGBA(of: compositeBackground(of: later), at: CGPoint(x: 20, y: 20),
                        equals: BackgroundPixel.red, "あとの受付では、できたファイル（赤）で描く")
     }
 
@@ -409,7 +409,7 @@ final class SaveProjectSnapshotTests: XCTestCase {
             XCTAssertEqual(loader.calledOnMainThread, [true], label)
             XCTAssertTrue(snapshot.backgroundImage === image, "\(label)：取得先が返した画像を固定する")
             _ = snapshot.backgroundImage
-            try assertRGBA(of: try compositeBackground(of: snapshot), at: CGPoint(x: 20, y: 20),
+            try assertRGBA(of: compositeBackground(of: snapshot), at: CGPoint(x: 20, y: 20),
                            equals: image == nil ? BackgroundPixel.clear : BackgroundPixel.magenta,
                            "\(label)：固定した画像で合成する")
             XCTAssertEqual(loader.requestedNames, ["background_a"], "\(label)：読む・合成するときは取り直さない")

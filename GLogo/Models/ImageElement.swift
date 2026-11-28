@@ -1,9 +1,9 @@
 // 画像要素のデータ（画像ソースの参照・編集値・保存形式・複製）を表すモデル。
 // 描画・画像取得・キャッシュ保持は段階的に Model 外へ移行中（docs/architecture/Models/ImageElement.md）。
 
+import CoreImage
 import Foundation
 import UIKit
-import CoreImage
 
 /// 画像要素クラス
 class ImageElement: LogoElement {
@@ -138,13 +138,13 @@ class ImageElement: LogoElement {
 
         guard let source else { return }
         switch source {
-        case .data(let data):
+        case let .data(data):
             imageData = data
-        case .fileName(let fileName):
+        case let .fileName(fileName):
             imageFileName = fileName
-        case .url(let url):
+        case let .url(url):
             originalImageURL = url
-        case .path(let path):
+        case let .path(path):
             originalImagePath = path
         }
     }
@@ -162,16 +162,16 @@ class ImageElement: LogoElement {
         url: URL?,
         path: String?
     ) -> ImageSource? {
-        if let path = path {
+        if let path {
             return .path(path)
         }
-        if let url = url {
+        if let url {
             return .url(url)
         }
-        if let fileName = fileName {
+        if let fileName {
             return .fileName(fileName)
         }
-        if let imageData = imageData {
+        if let imageData {
             return .data(imageData)
         }
         return nil
@@ -254,7 +254,7 @@ class ImageElement: LogoElement {
     var backgroundBlurMaskData: Data? { didSet { editRevision &+= 1 } }
 
     /// トーンカーブデータ
-    var toneCurveData: ToneCurveData = ToneCurveData() { didSet { editRevision &+= 1 } }
+    var toneCurveData: ToneCurveData = .init() { didSet { editRevision &+= 1 } }
 
     /// カラーフィルター
     var tintColor: UIColor? { didSet { editRevision &+= 1 } }
@@ -367,7 +367,7 @@ class ImageElement: LogoElement {
         try container.encodeIfPresent(metadata, forKey: .metadata)
 
         // UIColorのエンコード
-        if let tintColor = tintColor {
+        if let tintColor {
             let tintColorData = try NSKeyedArchiver.archivedData(withRootObject: tintColor, requiringSecureCoding: false)
             try container.encode(tintColorData, forKey: .tintColorData)
         }

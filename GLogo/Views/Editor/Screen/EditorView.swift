@@ -222,7 +222,7 @@ struct EditorView: View {
                         }
                     }
 
-                case .imageCrop(let image, let assetIdentifier):
+                case let .imageCrop(image, assetIdentifier):
                     ImageCropView(image: image) { croppedImage in
                         viewModel.addCroppedImageElement(image: croppedImage, assetIdentifier: assetIdentifier)
                         viewModel.editorMode = .select

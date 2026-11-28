@@ -7,8 +7,8 @@
 //  SDR/HDRの両経路で検証する結合テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// 彩度境界値の挙動を検証する結合テスト

@@ -27,7 +27,7 @@ struct ShapeEditorPanel: View {
                 shapeTypeSection
 
                 // 図形固有のプロパティ
-                if let shapeElement = shapeElement {
+                if let shapeElement {
                     // 特定の図形タイプによって変わるプロパティ
                     Group {
                         switch shapeElement.shapeType {
@@ -151,7 +151,7 @@ struct ShapeEditorPanel: View {
             .pickerStyle(SegmentedPickerStyle())
 
             // 塗りつぶしモードによって変わる設定
-            if let shapeElement = shapeElement {
+            if let shapeElement {
                 switch shapeElement.fillMode {
                 case .none:
                     Text("shape.fill.noFill")
@@ -220,7 +220,7 @@ struct ShapeEditorPanel: View {
             .pickerStyle(SegmentedPickerStyle())
 
             // 枠線が有効な場合の設定
-            if let shapeElement = shapeElement, shapeElement.strokeMode == .solid {
+            if let shapeElement, shapeElement.strokeMode == .solid {
                 // 枠線色
                 ColorPicker("common.color", selection: Binding(
                     get: { Color(shapeElement.strokeColor) },

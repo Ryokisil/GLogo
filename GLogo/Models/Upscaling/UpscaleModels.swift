@@ -99,17 +99,17 @@ enum ImageUpscaleError: LocalizedError {
         switch self {
         case .missingCGImage:
             return "元画像の CGImage を取得できませんでした。"
-        case .filterUnavailable(let name):
+        case let .filterUnavailable(name):
             return "\(name) フィルターが利用できませんでした。"
         case .imageGenerationFailed:
             return "高画質化画像の生成に失敗しました。"
         case .pipelineUnavailable:
             return "AI高画質化を利用するためのモデルが見つかりませんでした。"
-        case .modelNotFound(let name):
+        case let .modelNotFound(name):
             return "\(name) の Core ML モデルが見つかりませんでした。"
         case .invalidModelInterface:
             return "Core ML モデルの入出力定義を解決できませんでした。"
-        case .predictionFailed(let reason):
+        case let .predictionFailed(reason):
             return "Core ML 推論に失敗しました: \(reason)"
         case .sourceImageTooLarge:
             return "画像が大きすぎるため、この設定では安全に高画質化できません。"

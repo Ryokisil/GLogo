@@ -7,10 +7,10 @@
 //  テスト画像生成・HEIC変換・P95算出・閾値チェック・端末クラス判定を提供する。
 //
 
-import XCTest
-import UIKit
 import ImageIO
+import UIKit
 import UniformTypeIdentifiers
+import XCTest
 
 // MARK: - 端末クラス定義
 

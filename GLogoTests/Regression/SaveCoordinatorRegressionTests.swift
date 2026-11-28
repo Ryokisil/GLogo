@@ -8,9 +8,9 @@
 //  `compositeGenerationFailed` で失敗することを検証し、以前の `?? baseImage` フォールバック復活を防止する。
 //
 
-import XCTest
 import Photos
 import UIKit
+import XCTest
 @testable import GLogo
 
 // MARK: - モック実装
@@ -154,7 +154,7 @@ final class SaveCoordinatorRegressionTests: XCTestCase {
         }
 
         waitForExpectations(timeout: 5)
-        guard case .failure(let failure)? = result else {
+        guard case let .failure(failure)? = result else {
             return XCTFail("合成失敗時は failure であるべき")
         }
         XCTAssertEqual(failure, .compositeGenerationFailed, "合成失敗時は compositeGenerationFailed であるべき")

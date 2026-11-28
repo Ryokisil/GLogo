@@ -42,7 +42,7 @@ struct FiltersPanelHDRView: View {
             return HDRFilterCatalog.allPresets.filter { favoriteIds.contains($0.id) }
         case .all:
             return HDRFilterCatalog.allPresets
-        case .category(let cat):
+        case let .category(cat):
             return HDRFilterCatalog.presets(for: cat)
         }
     }

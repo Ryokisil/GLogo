@@ -8,6 +8,9 @@
 # 版を上げるときは、lint の結果が変わらないかを確かめてから、この値も上げる。
 --min-version 0.64.7
 
+# import は並べ替えるが、@testable import は今までどおり最後に置く
+--import-grouping testable-last
+
 # このプロジェクトの書き方とぶつかるため止める
 # - wrapPropertyBodies・wrapFunctionBodies・wrapIfStatementBodies・wrapLoopBodies：1行の本体を複数行に広げる
 # - redundantSelf：init などで意図して書いている self を消す
@@ -16,6 +19,6 @@
 --disable wrapPropertyBodies,wrapFunctionBodies,wrapIfStatementBodies,wrapLoopBodies,redundantSelf,docComments,trailingCommas
 
 # コードに手を入れる規則。入れるかは規則ごとに、テストと一緒に別の変更で判断する（2026-11-28 時点で保留）
---disable andOperator,conditionalAssignment,contentBuilder,enumNamespaces,extensionAttributes,headerFileName,hoistPatternLet,hoistTry,nestedIf,numberFormatting,opaqueGenericParameters,preferKeyPath,redundantNilInit,redundantOptionalBinding,redundantRawValues,redundantReturn,redundantSwiftUIGroup,redundantType,redundantVariable,repeatedGuard,sortImports,sortTypealiases,unusedArguments
+--disable andOperator,conditionalAssignment,contentBuilder,enumNamespaces,nestedIf,opaqueGenericParameters,redundantReturn,redundantSwiftUIGroup,redundantVariable,repeatedGuard,unusedArguments
 # テストのコードに手を入れる規則（同じく保留）
---disable hoistAwait,noForceUnwrapInTests,redundantAsync,redundantGet,redundantThrows
+--disable noForceUnwrapInTests,redundantAsync,redundantThrows

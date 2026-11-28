@@ -7,8 +7,8 @@
 //  ユーザーがプロジェクトで使用するカスタムアセットの管理を容易にします。
 //
 
-import UIKit
 import OSLog
+import UIKit
 
 /// アセット管理ユーティリティ
 final class AssetManager: @unchecked Sendable {
@@ -279,7 +279,7 @@ final class AssetManager: @unchecked Sendable {
     ) {
         // URLSessionを使用してダウンロード
         URLSession.shared.dataTask(with: url) { [weak self] data, response, error in
-            guard let self = self, let data = data, error == nil else {
+            guard let self, let data, error == nil else {
                 DispatchQueue.main.async {
                     completion(false, nil)
                 }

@@ -642,7 +642,7 @@ final class ElementTransformViewModelTests: XCTestCase {
     }
 
     private func makeImageElement() throws -> ImageElement {
-        ImageElementFactory().makeElement(imageData: try XCTUnwrap(makeImage().pngData()))
+        try ImageElementFactory().makeElement(imageData: XCTUnwrap(makeImage().pngData()))
     }
 
     private func makeImage() -> UIImage {

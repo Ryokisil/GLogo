@@ -28,7 +28,7 @@ final class TextShapeDrawingTests: XCTestCase {
     func test_composite_drawsTextAndShape() throws {
         for (label, element) in makeElements() {
             let project = LogoProject(name: "Drawing", canvasSize: canvasSize)
-            let base = ImageElementFactory().makeElement(imageData: try whitePNG(), importOrder: 0)
+            let base = try ImageElementFactory().makeElement(imageData: whitePNG(), importOrder: 0)
             base.position = .zero
             base.size = canvasSize
             base.imageRole = .base

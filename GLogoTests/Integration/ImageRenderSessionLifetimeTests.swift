@@ -216,8 +216,8 @@ final class ImageRenderSessionLifetimeTests: XCTestCase {
     }
 
     private func makeImage(in editor: EditorViewModel) throws -> ImageElement {
-        ImageElementFactory().makeElement(
-            imageData: try XCTUnwrap(snapshotImage(.red).pngData()),
+        try ImageElementFactory().makeElement(
+            imageData: XCTUnwrap(snapshotImage(.red).pngData()),
             canvasSize: editor.project.canvasSize
         )
     }

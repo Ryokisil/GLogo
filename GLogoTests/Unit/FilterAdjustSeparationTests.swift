@@ -6,8 +6,8 @@
 //  Filter と Adjust の状態分離、およびフィルタープリセット履歴の整合性を検証するテスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// Filter と Adjust の分離仕様を検証するテスト
@@ -20,8 +20,8 @@ final class FilterAdjustSeparationTests: XCTestCase {
             var applyFiltersCallCount: Int = 0
             var applyFiltersAsyncCallCount: Int = 0
             var resetCacheCallCount: Int = 0
-            var lastMode: ImageRenderMode? = nil
-            var nextImage: UIImage? = nil
+            var lastMode: ImageRenderMode?
+            var nextImage: UIImage?
             var queuedAsyncImages: [UIImage] = []
             var asyncDelayNanoseconds: UInt64 = 0
         }
@@ -29,29 +29,17 @@ final class FilterAdjustSeparationTests: XCTestCase {
         private let lock = NSLock()
         private var state = State()
 
-        var generatePreviewImageCallCount: Int {
-            get { lock.withLock { state.generatePreviewImageCallCount } }
-        }
+        var generatePreviewImageCallCount: Int { lock.withLock { state.generatePreviewImageCallCount } }
 
-        var instantPreviewCallCount: Int {
-            get { lock.withLock { state.instantPreviewCallCount } }
-        }
+        var instantPreviewCallCount: Int { lock.withLock { state.instantPreviewCallCount } }
 
-        var applyFiltersCallCount: Int {
-            get { lock.withLock { state.applyFiltersCallCount } }
-        }
+        var applyFiltersCallCount: Int { lock.withLock { state.applyFiltersCallCount } }
 
-        var applyFiltersAsyncCallCount: Int {
-            get { lock.withLock { state.applyFiltersAsyncCallCount } }
-        }
+        var applyFiltersAsyncCallCount: Int { lock.withLock { state.applyFiltersAsyncCallCount } }
 
-        var resetCacheCallCount: Int {
-            get { lock.withLock { state.resetCacheCallCount } }
-        }
+        var resetCacheCallCount: Int { lock.withLock { state.resetCacheCallCount } }
 
-        var lastMode: ImageRenderMode? {
-            get { lock.withLock { state.lastMode } }
-        }
+        var lastMode: ImageRenderMode? { lock.withLock { state.lastMode } }
 
         var nextImage: UIImage? {
             get { lock.withLock { state.nextImage } }

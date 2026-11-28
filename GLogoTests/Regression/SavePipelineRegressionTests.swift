@@ -6,10 +6,10 @@
 //  保存時の合成処理でベース画像基準トリミング、重なり順、属性非破壊を検証する回帰テスト。
 //
 
-import XCTest
-import UIKit
 import ImageIO
+import UIKit
 import UniformTypeIdentifiers
+import XCTest
 @testable import GLogo
 
 /// 保存合成処理の不変条件を検証する回帰テスト

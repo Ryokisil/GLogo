@@ -77,7 +77,7 @@ class ShadowEffect: TextEffect {
     var color: UIColor = .black
 
     /// シャドウのオフセット
-    var offset: CGSize = CGSize(width: 2, height: 2)
+    var offset: CGSize = .init(width: 2, height: 2)
 
     /// シャドウのぼかし半径
     var blurRadius: CGFloat = 3.0
@@ -477,7 +477,7 @@ class TextElement: LogoElement, ContextDrawable {
         letterSpacing = try container.decode(CGFloat.self, forKey: .letterSpacing)
         // AnyTextEffect 経由でサブクラス情報を復元（後方互換: キーなし→空配列）
         let wrappedEffects = try container.decodeIfPresent([AnyTextEffect].self, forKey: .effects) ?? []
-        effects = wrappedEffects.map { $0.effect }
+        effects = wrappedEffects.map(\.effect)
     }
 
     /// 初期化メソッド

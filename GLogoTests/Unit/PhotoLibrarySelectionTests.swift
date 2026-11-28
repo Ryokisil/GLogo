@@ -6,8 +6,8 @@
 //  写真保存用の画像選択ロジック（最高解像度選択）の単体テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 final class PhotoLibrarySelectionTests: XCTestCase {

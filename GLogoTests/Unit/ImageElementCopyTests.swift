@@ -26,7 +26,7 @@ final class ImageElementCopyTests: XCTestCase {
 
     /// ファイルが読める・デコードできない・ないのどれでも、ファイルを読み直さず URL の参照だけを写す。
     func test_copy_urlSource_keepsReferenceOnly() throws {
-        let readable = try temporaryFile(data: try pngData(size: CGSize(width: 40, height: 20)))
+        let readable = try temporaryFile(data: pngData(size: CGSize(width: 40, height: 20)))
         let undecodable = try temporaryFile(data: Data([0, 1, 2, 3]))
         let missing = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         for (label, url) in [("読める", readable), ("デコードできない", undecodable), ("ない", missing)] {
@@ -54,7 +54,7 @@ final class ImageElementCopyTests: XCTestCase {
 
     /// 保存データのキーは変わらないが、URL の複製を書き出した内容には Data とメタデータが入らない（第25回の契約の変更）。
     func test_copy_urlSource_encodesReferenceOnly() throws {
-        let url = try temporaryFile(data: try pngData(size: CGSize(width: 40, height: 20)))
+        let url = try temporaryFile(data: pngData(size: CGSize(width: 40, height: 20)))
         let original = makeElement(url: url)
         original.imageData = try pngData(size: CGSize(width: 10, height: 10), color: .purple)
         original.metadata = ImageMetadata(title: "複製に引き継がない")
@@ -74,7 +74,7 @@ final class ImageElementCopyTests: XCTestCase {
     /// 複製は、複製の時点ではなく、初めて取得する時点のファイルを表示する（古い画像に戻らない）。
     @MainActor
     func test_copy_urlSource_showsCurrentFile() throws {
-        let url = try temporaryFile(data: try pngData(size: CGSize(width: 40, height: 20)))
+        let url = try temporaryFile(data: pngData(size: CGSize(width: 40, height: 20)))
         let original = makeElement(url: url)
         // 保存データの復元では URL と Data を両方持つことがある（表示は URL が優先される）。
         original.imageData = try pngData(size: CGSize(width: 10, height: 10), color: .purple)
@@ -115,7 +115,7 @@ final class ImageElementCopyTests: XCTestCase {
     }
 
     func test_copy_withoutSource_usesEmptyFileName() throws {
-        let original = makeDataElement(try pngData(size: CGSize(width: 40, height: 20)))
+        let original = try makeDataElement(pngData(size: CGSize(width: 40, height: 20)))
         original.restoreImageSource(imageData: nil, fileName: nil, url: nil, path: nil,
                                     originalIdentifier: "none", hasAppliedUpscale: false)
         decorate(original)

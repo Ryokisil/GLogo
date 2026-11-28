@@ -6,8 +6,8 @@
 //  タイル分割された高画質化画像の結合結果が崩れないことを確認するテストです。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 final class UpscaleTileProcessorTests: XCTestCase {

@@ -9,8 +9,8 @@
 //
 
 import Foundation
-import UIKit
 import OSLog
+import UIKit
 
 /// プロジェクト保存エラーの種類
 enum ProjectStorageError: Error {

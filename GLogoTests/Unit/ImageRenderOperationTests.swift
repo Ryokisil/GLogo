@@ -1,7 +1,7 @@
 // キャンセル済みの描画を計算せず、実行中の同期描画は終了を待って一度だけ復帰することを検証する。
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 final class ImageRenderOperationTests: XCTestCase {

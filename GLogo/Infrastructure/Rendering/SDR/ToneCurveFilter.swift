@@ -8,10 +8,10 @@
 //  MonotonicCubicInterpolatorで補間したカーブをLUT化して適用する。
 //
 
-import Foundation
-import UIKit
 import CoreImage
+import Foundation
 import OSLog
+import UIKit
 
 /// トーンカーブフィルター適用ユーティリティ
 class ToneCurveFilter {

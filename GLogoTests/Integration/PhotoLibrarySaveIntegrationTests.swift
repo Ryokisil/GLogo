@@ -6,10 +6,10 @@
 //  写真保存フロー全体（フィルター適用・最高解像度選択・破損データ・キャッシュ無視）を結合レベルで検証する。
 //
 
-import XCTest
 import Photos
-@testable import GLogo
 import UIKit
+import XCTest
+@testable import GLogo
 
 /// ViewModelのメモリリーク検証テストクラス 継承させるためにfinal
 final class PhotoLibrarySaveTests: XCTestCase {
@@ -34,7 +34,7 @@ final class PhotoLibrarySaveTests: XCTestCase {
         let completed = expectation(description: "画像なしの保存が終了")
         viewModel.saveToPhotoLibrary { result in
             defer { completed.fulfill() }
-            guard case .failure(let failure) = result else {
+            guard case let .failure(failure) = result else {
                 XCTFail("画像要素がない場合は保存が失敗すべき")
                 return
             }

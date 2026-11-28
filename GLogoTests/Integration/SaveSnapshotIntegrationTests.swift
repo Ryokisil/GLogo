@@ -18,7 +18,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
                 : ImageProcessingService().applyFilters(to: image))
             let completed = expectation(description: "保存完了")
             let completion: @MainActor @Sendable (PhotoLibrarySaveResult) -> Void = { result in
-                if case .failure(let error) = result { XCTFail("\(error)") }
+                if case let .failure(error) = result { XCTFail("\(error)") }
                 completed.fulfill()
             }
             if composite {
@@ -64,7 +64,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
         let expected = try XCTUnwrap(ImageProcessingService().makeCompositeImage(baseElement: base, project: project))
         let completed = expectation(description: "合成保存完了")
         coordinator.save(project: project) { result in
-            if case .failure(let error) = result { XCTFail("\(error)") }
+            if case let .failure(error) = result { XCTFail("\(error)") }
             completed.fulfill()
         }
         writer.authorize()
@@ -100,7 +100,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
         await fulfillment(of: [started], timeout: 3)
         let saved = expectation(description: "保存完了")
         editor.saveToPhotoLibrary { result in
-            if case .failure(let error) = result { XCTFail("\(error)") }
+            if case let .failure(error) = result { XCTFail("\(error)") }
             saved.fulfill()
         }
         XCTAssertTrue(editor.isSavingImage)
@@ -126,7 +126,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
         weak var source = project
         let completed = expectation(description: "画面解放後の保存完了")
         SaveImageCoordinator(processingService: ImageProcessingService(), writer: writer).save(project: project!) { result in
-            if case .failure(let error) = result { XCTFail("\(error)") }
+            if case let .failure(error) = result { XCTFail("\(error)") }
             completed.fulfill()
         }
         project = nil
@@ -149,7 +149,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
             let store = RenderSessionSpy(original: snapshotImage(.green))
             let completed = expectation(description: "保存完了")
             let completion: @MainActor @Sendable (PhotoLibrarySaveResult) -> Void = { result in
-                if case .failure(let error) = result { XCTFail("\(error)") }
+                if case let .failure(error) = result { XCTFail("\(error)") }
                 completed.fulfill()
             }
             if composite {
@@ -177,13 +177,13 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
             weak let weakStore = store
             let completed = expectation(description: "管理役の解放後の保存完了")
             let completion: @MainActor @Sendable (PhotoLibrarySaveResult) -> Void = { result in
-                if case .failure(let error) = result { XCTFail("\(error)") }
+                if case let .failure(error) = result { XCTFail("\(error)") }
                 completed.fulfill()
             }
             if composite {
-                coordinator.saveComposite(project: project, renderSessions: try XCTUnwrap(store), completion: completion)
+                try coordinator.saveComposite(project: project, renderSessions: XCTUnwrap(store), completion: completion)
             } else {
-                coordinator.save(project: project, renderSessions: try XCTUnwrap(store), completion: completion)
+                try coordinator.save(project: project, renderSessions: XCTUnwrap(store), completion: completion)
             }
             store = nil
             XCTAssertNil(weakStore, "権限待ちの間、保存の要求は管理役を持たない（合成: \(composite)）")
@@ -214,7 +214,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
         editor.addElement(image)
         let completed = expectation(description: "保存完了")
         editor.saveToPhotoLibrary { result in
-            if case .failure(let error) = result { XCTFail("\(error)") }
+            if case let .failure(error) = result { XCTFail("\(error)") }
             completed.fulfill()
         }
 
@@ -244,7 +244,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
 
         let result = try await save(project, composite: false, writer: writer)
 
-        guard case .failure(let failure) = result else { return XCTFail("失敗するべき") }
+        guard case let .failure(failure) = result else { return XCTFail("失敗するべき") }
         XCTAssertEqual(failure, .imageSelectionFailed)
         XCTAssertEqual(writer.writeCount, 0)
         XCTAssertEqual(broken.originalCalls, 2, "受付の1回と、選定での取得し直しの1回")
@@ -260,7 +260,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
 
         let result = try await save(project, composite: true, writer: writer)
 
-        guard case .failure(let failure) = result else { return XCTFail("失敗するべき") }
+        guard case let .failure(failure) = result else { return XCTFail("失敗するべき") }
         XCTAssertEqual(failure, .compositeGenerationFailed)
         XCTAssertEqual(writer.writeCount, 0)
         XCTAssertEqual(broken.originalCalls, 2, "受付の1回と、ベースの加工での取得し直しの1回")
@@ -313,7 +313,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
         let coordinator = SaveImageCoordinator(processingService: processing, writer: writer)
         let completed = expectation(description: "保存完了")
         let completion: @MainActor @Sendable (PhotoLibrarySaveResult) -> Void = { result in
-            if case .failure(let error) = result { XCTFail("\(error)") }
+            if case let .failure(error) = result { XCTFail("\(error)") }
             completed.fulfill()
         }
 
@@ -428,7 +428,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
             let coordinator = SaveImageCoordinator(processingService: ImageProcessingService(), writer: writer)
             let completed = expectation(description: "\(entry)の完了")
             let completion: @MainActor @Sendable (PhotoLibrarySaveResult) -> Void = { result in
-                if case .failure(let error) = result { XCTFail("\(entry)：\(error)") }
+                if case let .failure(error) = result { XCTFail("\(entry)：\(error)") }
                 completed.fulfill()
             }
             if composite {

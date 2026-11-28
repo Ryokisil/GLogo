@@ -12,8 +12,8 @@ final class ImageElementSourceTests: XCTestCase {
     /// 差し替えは、画像として読めるかによらず配置サイズを変えない。ソースはデータだけにし、識別子と高画質化済みの値は引数のとおり。
     /// 編集値は、戻す指定のときだけ初期状態へ戻し、戻さない指定では変更済みの30項目を残す。
     func test_replaceSource_keepsSizeAndEditValues() throws {
-        let replacements: [(String, Data)] = [
-            ("縦横比の違う画像", try pngData(size: CGSize(width: 20, height: 40))),
+        let replacements: [(String, Data)] = try [
+            ("縦横比の違う画像", pngData(size: CGSize(width: 20, height: 40))),
             ("デコードできないデータ", Data([0, 1, 2, 3])),
             ("空のデータ", Data())
         ]
@@ -49,7 +49,7 @@ final class ImageElementSourceTests: XCTestCase {
         element.originalImageIdentifier = "old"
         element.hasAppliedUpscale = true
 
-        element.replaceImageSource(with: try pngData(size: CGSize(width: 20, height: 40)), resetAdjustments: false)
+        try element.replaceImageSource(with: pngData(size: CGSize(width: 20, height: 40)), resetAdjustments: false)
 
         let identifier = try XCTUnwrap(element.originalImageIdentifier)
         XCTAssertNotEqual(identifier, "old")

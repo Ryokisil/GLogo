@@ -115,7 +115,7 @@ final class ImageFrameViewModel: ObservableObject {
 
     /// フレーム表示の更新
     func updateShowFrame(_ showFrame: Bool) {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
         if imageElement.showFrame == showFrame { return }
 
         let oldValue = imageElement.showFrame
@@ -134,7 +134,7 @@ final class ImageFrameViewModel: ObservableObject {
 
     /// フレームの色の更新
     func updateFrameColor(_ color: UIColor) {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
         if imageElement.frameColor.isEqual(color) { return }
 
         let oldColor = imageElement.frameColor
@@ -153,13 +153,13 @@ final class ImageFrameViewModel: ObservableObject {
 
     /// フレーム色編集の開始
     func beginFrameColorEditing() {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
         frameColorStartState = imageElement.frameColor
     }
 
     /// フレーム色編集のプレビュー
     func previewFrameColor(_ color: UIColor) {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
         if imageElement.frameColor.isEqual(color) { return }
 
         imageElement.frameColor = color
@@ -168,7 +168,7 @@ final class ImageFrameViewModel: ObservableObject {
 
     /// フレーム色編集の確定
     func commitFrameColorEditing() {
-        guard let imageElement = imageElement,
+        guard let imageElement,
               let startColor = frameColorStartState else { return }
         defer { frameColorStartState = nil }
 
@@ -191,7 +191,7 @@ final class ImageFrameViewModel: ObservableObject {
 
     /// 角丸の設定の更新
     func updateRoundedCorners(_ rounded: Bool, radius: CGFloat) {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
         if imageElement.roundedCorners == rounded && imageElement.cornerRadius == radius { return }
 
         let wasRounded = imageElement.roundedCorners
@@ -219,7 +219,7 @@ final class ImageFrameViewModel: ObservableObject {
 
     /// フレームスタイルの更新
     func updateFrameStyle(_ style: ImageFrameStyle) {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
         if imageElement.frameStyle == style && imageElement.showFrame { return }
 
         let oldStyle = imageElement.frameStyle

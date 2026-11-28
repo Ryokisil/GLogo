@@ -4,8 +4,8 @@ import Foundation
 
 /// 画像の役割定義
 enum ImageRole: String, Codable, CaseIterable {
-    case base = "base" // ベース画像（保存時の基準画像）
-    case overlay = "overlay" // オーバーレイ画像（ベース画像の上に重ねる画像）
+    case base // ベース画像（保存時の基準画像）
+    case overlay // オーバーレイ画像（ベース画像の上に重ねる画像）
 
     /// 表示用の名称
     var displayName: String {

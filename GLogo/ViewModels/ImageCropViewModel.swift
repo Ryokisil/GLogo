@@ -14,7 +14,7 @@ import UIKit
 class ImageCropViewModel: ObservableObject {
     // MARK: - プロパティ
 
-    @Published var cropRect: CGRect = CGRect(x: 0, y: 0, width: 100, height: 100) {
+    @Published var cropRect: CGRect = .init(x: 0, y: 0, width: 100, height: 100) {
         didSet {
             checkHasCropped()
         }
@@ -79,7 +79,7 @@ class ImageCropViewModel: ObservableObject {
     }
 
     func updateCropHandleDrag(at point: CGPoint) {
-        guard let activeHandle = activeHandle else { return }
+        guard let activeHandle else { return }
         cropRect = cropHandleUseCase.updatedCropRect(
             for: activeHandle,
             dragStart: dragStart,

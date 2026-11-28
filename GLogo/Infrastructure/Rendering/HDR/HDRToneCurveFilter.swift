@@ -7,10 +7,10 @@
 //  SDR版ToneCurveFilterと同構造だが、LUTのinputColorSpaceにP3を使用する。
 //  MonotonicCubicInterpolatorで補間したカーブをLUT化して適用する。
 
-import Foundation
-import UIKit
 import CoreImage
+import Foundation
 import OSLog
+import UIKit
 
 /// HDR用トーンカーブフィルター適用ユーティリティ（Display P3色空間）
 class HDRToneCurveFilter {

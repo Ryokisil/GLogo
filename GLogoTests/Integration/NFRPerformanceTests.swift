@@ -20,10 +20,10 @@
 //      PERF_DEVICE_CLASS=B xcodebuild ... test
 //
 
-import XCTest
-import UIKit
 import ImageIO
+import UIKit
 import UniformTypeIdentifiers
+import XCTest
 @testable import GLogo
 
 /// NFR向けパフォーマンス検証テスト（4K/8K Preview・Save・メモリ）

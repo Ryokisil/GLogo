@@ -69,7 +69,7 @@ final class CanvasViewTests: XCTestCase {
 
         XCTAssertEqual(Array(loader.requestedNames.dropFirst(shownCount)), ["background_canvas", "background_canvas"],
                        "描くたびに1回ずつ取得する")
-        XCTAssertTrue(loader.calledOnMainThread.allSatisfy { $0 }, "メインスレッドで取得する")
+        XCTAssertTrue(loader.calledOnMainThread.allSatisfy(\.self), "メインスレッドで取得する")
         try assertRGBA(of: first, at: CGPoint(x: 10, y: 10), equals: BackgroundPixel.magenta, "取得先が返した画像で描く")
     }
 

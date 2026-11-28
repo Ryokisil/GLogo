@@ -5,9 +5,9 @@
 // - デフォルトカーブが恒等変換になっているか（保存とプレビューの色ズレ防止）
 // - 補間器が単調性を保つか（オーバーシュート防止）
 
-import XCTest
 import CoreImage
 import UIKit
+import XCTest
 @testable import GLogo
 
 final class ToneCurveFilterTests: XCTestCase {

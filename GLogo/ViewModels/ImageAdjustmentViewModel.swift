@@ -53,7 +53,7 @@ final class ImageAdjustmentViewModel: ObservableObject {
         descriptor: ImageAdjustmentDescriptor
     ) {
         imageAdjustmentUseCase.beginAdjustment(key, currentValue: currentValue)
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
         imageEditingSessionUseCase.applyAdjustmentState(
             to: imageElement,
             descriptor: descriptor
@@ -66,7 +66,7 @@ final class ImageAdjustmentViewModel: ObservableObject {
         finalValue: CGFloat,
         descriptor: ImageAdjustmentDescriptor
     ) {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
 
         imageEditingSessionUseCase.endEditing(imageElement)
         let plan = imageAdjustmentUseCase.makeCommitPlan(
@@ -92,7 +92,7 @@ final class ImageAdjustmentViewModel: ObservableObject {
 
     /// 画像調整値のプレビュー更新（スライダー操作中に呼ばれる）
     func updateImageAdjustment(_ key: ImageAdjustmentKey, value: CGFloat) {
-        guard let imageElement = imageElement,
+        guard let imageElement,
               let descriptor = ImageAdjustmentDescriptor.all[key] else { return }
 
         imageEditingSessionUseCase.applyAdjustmentState(
@@ -116,7 +116,7 @@ final class ImageAdjustmentViewModel: ObservableObject {
 
     /// 画像調整の編集開始（onEditingChanged: true 時に呼ばれる）
     func beginImageAdjustmentEditing(_ key: ImageAdjustmentKey) {
-        guard let imageElement = imageElement,
+        guard let imageElement,
               let descriptor = ImageAdjustmentDescriptor.all[key] else { return }
         beginImageAdjustment(
             key,
@@ -127,7 +127,7 @@ final class ImageAdjustmentViewModel: ObservableObject {
 
     /// 画像調整の編集確定（onEditingChanged: false 時に呼ばれる）
     func commitImageAdjustmentEditing(_ key: ImageAdjustmentKey) {
-        guard let imageElement = imageElement,
+        guard let imageElement,
               let descriptor = ImageAdjustmentDescriptor.all[key] else { return }
         commitImageAdjustment(
             key,
@@ -145,7 +145,7 @@ final class ImageAdjustmentViewModel: ObservableObject {
 
     /// トーンカーブの更新（プレビュー + 最終品質の2段階処理, RenderSchedulerを利用）
     func updateToneCurveData(_ newData: ToneCurveData) {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
 
         guard imageRenderRefreshUseCase.applyToneCurvePreview(
             newData,
@@ -176,7 +176,7 @@ final class ImageAdjustmentViewModel: ObservableObject {
 
     /// ティントカラーの更新
     func updateTintColor(_ color: UIColor?, intensity: CGFloat) {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
 
         // 現在と同じ色および強度なら何もしない
         let colorEqual = (color == nil && imageElement.tintColor == nil) ||

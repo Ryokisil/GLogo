@@ -12,8 +12,8 @@
 //  SIAM Journal on Numerical Analysis 17.2 (1980): 238-246.
 //
 
-import Foundation
 import CoreGraphics
+import Foundation
 
 /// Fritsch-Carlson法による単調3次補間
 class MonotonicCubicInterpolator {

@@ -205,8 +205,8 @@ final class ImagePreviewDependencyTests: XCTestCase {
         let injected = PreviewDependencySpy(color: .red, onReset: { released.fulfill() })
         let separate = PreviewDependencySpy(color: .blue, onReset: { released.fulfill() })
         let project = LogoProject()
-        project.addElement(try element(service: injected))
-        project.addElement(try element(service: separate))
+        try project.addElement(element(service: injected))
+        try project.addElement(element(service: separate))
         let editor = EditorViewModel(project: project, dependencies: .live(previewService: injected))
 
         NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: nil)

@@ -7,8 +7,8 @@
 //  Swift 6 移行後の並行実行でも履歴欠落や読み取り不能が起きないことを確認する。
 //
 
-import XCTest
 import CryptoKit
+import XCTest
 @testable import GLogo
 
 /// ImageMetadataManager の整合性回帰テスト

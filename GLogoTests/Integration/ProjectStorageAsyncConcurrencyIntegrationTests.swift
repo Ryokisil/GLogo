@@ -7,8 +7,8 @@
 //  並行保存/読込/削除で整合性を保てることを検証する。
 //
 
-import XCTest
 import CoreGraphics
+import XCTest
 @testable import GLogo
 
 /// ProjectStorage の async I/O 整合性検証

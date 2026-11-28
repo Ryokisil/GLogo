@@ -1,12 +1,12 @@
 // ImageFilterUtility.swift
 
-import UIKit
 import CoreImage
+import UIKit
 
 /// 画像フィルター処理を提供するユーティリティクラス
 class ImageFilterUtility {
     /// 共有の作業カラースペース（sRGBで統一）
-    static let workingColorSpace: CGColorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
+    static let workingColorSpace: CGColorSpace = .init(name: CGColorSpace.sRGB)!
 
     // 共有CIContext（sRGBで色管理を揃える）
     private static let sharedContext: CIContext = {
@@ -810,7 +810,7 @@ extension ImageFilterUtility {
             ) ?? image
 
             // ティントカラーを適用
-            if let tintColor = tintColor, tintIntensity > 0,
+            if let tintColor, tintIntensity > 0,
                let tinted = ImageFilterUtility.applyTintOverlay(
                    to: filteredImage,
                    color: tintColor,

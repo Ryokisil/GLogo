@@ -7,10 +7,10 @@
 //  返却値の基本整合性を検証する単体テスト。
 //
 
-import XCTest
-import UIKit
 import PhotosUI
+import UIKit
 import UniformTypeIdentifiers
+import XCTest
 @testable import GLogo
 
 @available(iOS 15.0, *)

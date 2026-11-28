@@ -55,13 +55,13 @@ class LogoProject: Codable {
         /// - Returns: 復元された要素
         var element: LogoElement {
             switch self {
-            case .image(let image):
+            case let .image(image):
                 return image
-            case .text(let text):
+            case let .text(text):
                 return text
-            case .shape(let shape):
+            case let .shape(shape):
                 return shape
-            case .base(let base):
+            case let .base(base):
                 return base
             }
         }
@@ -74,16 +74,16 @@ class LogoProject: Codable {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             switch self {
-            case .image(let image):
+            case let .image(image):
                 try container.encode(ElementType.image, forKey: .type)
                 try container.encode(image, forKey: .payload)
-            case .text(let text):
+            case let .text(text):
                 try container.encode(ElementType.text, forKey: .type)
                 try container.encode(text, forKey: .payload)
-            case .shape(let shape):
+            case let .shape(shape):
                 try container.encode(ElementType.shape, forKey: .type)
                 try container.encode(shape, forKey: .payload)
-            case .base(let base):
+            case let .base(base):
                 try container.encode(ElementType.base, forKey: .type)
                 try container.encode(base, forKey: .payload)
             }
@@ -99,13 +99,13 @@ class LogoProject: Codable {
 
             switch type {
             case .image:
-                self = .image(try container.decode(ImageElement.self, forKey: .payload))
+                self = try .image(container.decode(ImageElement.self, forKey: .payload))
             case .text:
-                self = .text(try container.decode(TextElement.self, forKey: .payload))
+                self = try .text(container.decode(TextElement.self, forKey: .payload))
             case .shape:
-                self = .shape(try container.decode(ShapeElement.self, forKey: .payload))
+                self = try .shape(container.decode(ShapeElement.self, forKey: .payload))
             case .base:
-                self = .base(try container.decode(LogoElement.self, forKey: .payload))
+                self = try .base(container.decode(LogoElement.self, forKey: .payload))
             }
         }
     }
@@ -175,16 +175,16 @@ class LogoProject: Codable {
     var elements: [LogoElement] = []
 
     /// 背景設定
-    var backgroundSettings: BackgroundSettings = BackgroundSettings()
+    var backgroundSettings: BackgroundSettings = .init()
 
     /// キャンバスサイズ
-    var canvasSize: CGSize = CGSize(width: 3840, height: 2160)
+    var canvasSize: CGSize = .init(width: 3840, height: 2160)
 
     /// 作成日時
-    var createdAt: Date = Date()
+    var createdAt: Date = .init()
 
     /// 最終更新日時
-    var updatedAt: Date = Date()
+    var updatedAt: Date = .init()
 
     /// プロジェクトのユニークID
     var id = UUID()
@@ -219,7 +219,7 @@ class LogoProject: Codable {
         do {
             let wrappedElements = try container.decode([ElementEnvelope].self, forKey: .elements)
             elements = wrappedElements.map(\.element)
-        } catch DecodingError.keyNotFound(let missingKey, _) where missingKey.stringValue == "type" {
+        } catch let DecodingError.keyNotFound(missingKey, _) where missingKey.stringValue == "type" {
             let legacyElements = try container.decode([LegacyElementEnvelope].self, forKey: .elements)
             elements = legacyElements.map(\.element)
         } catch {

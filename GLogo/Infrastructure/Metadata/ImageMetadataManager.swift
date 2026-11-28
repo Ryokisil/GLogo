@@ -4,12 +4,12 @@
 // 永続化は MetadataFileStore に委譲する。
 //
 
-import Foundation
-import UIKit
-import Photos
 import CoreLocation
+import Foundation
 import ImageIO
 import OSLog
+import Photos
+import UIKit
 
 /// メタデータマネージャークラス
 final class ImageMetadataManager: @unchecked Sendable {

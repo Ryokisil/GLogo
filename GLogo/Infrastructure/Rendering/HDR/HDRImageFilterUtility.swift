@@ -7,8 +7,8 @@
 //  色空間非依存のCIFilter操作（applyBasicColorAdjustment等）はImageFilterUtilityを
 //  そのまま利用し、P3固有の変換のみをここで実装する。
 
-import UIKit
 import CoreImage
+import UIKit
 
 /// HDR（Display P3）用の画像フィルターユーティリティ
 class HDRImageFilterUtility {

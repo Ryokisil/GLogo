@@ -6,8 +6,8 @@
 //  フレーム色の begin/preview/commit フローが履歴を1件単位で記録することを検証する結合テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// フレーム色編集履歴の結合テスト

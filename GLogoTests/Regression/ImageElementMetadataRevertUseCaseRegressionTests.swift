@@ -6,9 +6,9 @@
 //  ImageElement の初期状態リバート時にメタデータ履歴が UseCase 経由で復元されることを検証します。
 //
 
-import XCTest
-import UIKit
 import CryptoKit
+import UIKit
+import XCTest
 @testable import GLogo
 
 /// 画像要素メタデータリバートユースケースの回帰テスト

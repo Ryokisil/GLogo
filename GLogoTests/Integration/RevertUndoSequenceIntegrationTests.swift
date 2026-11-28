@@ -6,8 +6,8 @@
 //  Revert後のUndo挙動が直感に沿うこと（1回目でRevert前の調整へ戻る）を検証する結合テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// RevertとUndoの連続操作を検証する結合テスト

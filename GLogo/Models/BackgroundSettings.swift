@@ -9,8 +9,8 @@
 //
 
 import Foundation
-import UIKit
 import OSLog
+import UIKit
 
 /// 背景種類の列挙型
 enum BackgroundType: String, Codable {
@@ -256,7 +256,7 @@ struct BackgroundSettings: Codable {
 
     /// 背景画像を描画
     private func drawBackgroundImage(_ image: UIImage?, in context: CGContext, rect: CGRect) {
-        guard let imageFileName = imageFileName else { return }
+        guard let imageFileName else { return }
 
         // 画像が見つからない場合は終了
         guard let cgImage = image?.cgImage else {

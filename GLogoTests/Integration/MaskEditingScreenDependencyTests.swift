@@ -91,7 +91,7 @@ final class MaskEditingScreenDependencyTests: XCTestCase {
     }
 
     private func makeElement() throws -> ImageElement {
-        ImageElementFactory().makeElement(imageData: try XCTUnwrap(snapshotImage(.red).pngData()))
+        try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()))
     }
 }
 

@@ -33,7 +33,7 @@ struct ImageElementRenderer {
     ///   - image: 描画する画像（事前にプレビューサービスで加工済み想定）
     /// - Returns: なし
     static func draw(_ element: ImageElement, in context: CGContext, image: UIImage?) {
-        guard element.isVisible, let image = image else { return }
+        guard element.isVisible, let image else { return }
 
         context.saveGState()
         context.setAlpha(element.opacity)

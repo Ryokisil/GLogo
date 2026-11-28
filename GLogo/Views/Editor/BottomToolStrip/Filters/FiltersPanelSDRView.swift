@@ -42,7 +42,7 @@ struct FiltersPanelSDRView: View {
             return FilterCatalog.allPresets.filter { favoriteIds.contains($0.id) }
         case .all:
             return FilterCatalog.allPresets
-        case .category(let cat):
+        case let .category(cat):
             return FilterCatalog.presets(for: cat)
         }
     }

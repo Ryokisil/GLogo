@@ -8,8 +8,8 @@
 //  入力輝度値から出力輝度値へのマッピングを提供します。
 //
 
-import Foundation
 import CoreGraphics
+import Foundation
 
 // MARK: - 制御点
 

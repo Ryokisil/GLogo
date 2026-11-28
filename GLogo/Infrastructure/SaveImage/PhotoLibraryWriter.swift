@@ -2,9 +2,9 @@
 // 概要：写真ライブラリへの権限確認と保存実行（PHPhotoLibrary のラッパー）。
 //
 
+import ImageIO
 import Photos
 import UIKit
-import ImageIO
 import UniformTypeIdentifiers
 
 struct PhotoLibraryWriter: PhotoLibraryWriting {

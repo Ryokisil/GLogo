@@ -7,8 +7,8 @@
 //  編集状態や変更フラグに副作用を与えないことを検証する。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// ゼロ移動ジェスチャーの副作用を検証する結合テスト

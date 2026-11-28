@@ -7,8 +7,8 @@
 //  復元されることを検証する回帰テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// LogoProject の多態 Codable 復元を検証する回帰テスト

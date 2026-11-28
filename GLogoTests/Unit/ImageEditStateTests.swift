@@ -25,6 +25,6 @@ final class ImageEditStateTests: XCTestCase {
             UIColor.white.setFill()
             context.fill(CGRect(x: 0, y: 0, width: 8, height: 8))
         }
-        return ImageElementFactory().makeElement(imageData: try XCTUnwrap(image.pngData()))
+        return try ImageElementFactory().makeElement(imageData: XCTUnwrap(image.pngData()))
     }
 }

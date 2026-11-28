@@ -84,15 +84,15 @@ struct ElementTransformedEvent: EditorEvent {
     func apply(to project: LogoProject) {
         guard let element = project.element(for: elementId) else { return }
 
-        if let newPosition = newPosition {
+        if let newPosition {
             element.position = newPosition
         }
 
-        if let newSize = newSize {
+        if let newSize {
             element.size = newSize
         }
 
-        if let newRotation = newRotation {
+        if let newRotation {
             element.rotation = newRotation
         }
     }
@@ -100,15 +100,15 @@ struct ElementTransformedEvent: EditorEvent {
     func revert(from project: LogoProject) {
         guard let element = project.element(for: elementId) else { return }
 
-        if let oldPosition = oldPosition {
+        if let oldPosition {
             element.position = oldPosition
         }
 
-        if let oldSize = oldSize {
+        if let oldSize {
             element.size = oldSize
         }
 
-        if let oldRotation = oldRotation {
+        if let oldRotation {
             element.rotation = oldRotation
         }
     }

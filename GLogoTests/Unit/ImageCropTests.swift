@@ -6,8 +6,8 @@
 //  画像クロップ機能のテストコード
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 @MainActor

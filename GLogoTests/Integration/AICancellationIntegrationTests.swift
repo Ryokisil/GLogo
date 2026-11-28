@@ -1,8 +1,8 @@
 // 編集失効と所有者解放で中止を伝え、終了前の二重要求とキャンセルエラーの表示を防ぐ。
 
 import Combine
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 final class AICancellationIntegrationTests: XCTestCase {
@@ -147,6 +147,6 @@ private actor CancellationImageProcessor: BackgroundRemovalProcessing, ImageUpsc
     func removeBackground(from image: UIImage) async throws -> UIImage { try await process() }
     func generateMask(from image: UIImage) async throws -> UIImage { try await process() }
     func upscale(_ request: ImageUpscaleRequest) async throws -> ImageUpscaleResult {
-        ImageUpscaleResult(image: try await process(), appliedMethod: .lanczos, scaleFactor: .x2, actualScaleMultiplier: 2)
+        try await ImageUpscaleResult(image: process(), appliedMethod: .lanczos, scaleFactor: .x2, actualScaleMultiplier: 2)
     }
 }

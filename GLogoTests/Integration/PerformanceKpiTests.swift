@@ -6,11 +6,11 @@
 //  パフォーマンスKPI（4Kインポート/保存処理）を計測する結合テスト。
 //
 
+import ImageIO
+import UIKit
+import UniformTypeIdentifiers
 import XCTest
 @testable import GLogo
-import UIKit
-import ImageIO
-import UniformTypeIdentifiers
 
 /// パフォーマンスKPI向けの計測テスト
 final class PerformanceKpiTests: XCTestCase {

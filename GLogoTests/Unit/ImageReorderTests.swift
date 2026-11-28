@@ -6,8 +6,8 @@
 //  画像一覧レールの並べ替えロジックとイベントソーシングのテスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 @MainActor

@@ -95,7 +95,7 @@ final class EditorDependenciesTests: XCTestCase {
         let recorder = DependencyRecorder()
         let editor = EditorViewModel(dependencies: recorder.makeDependencies())
 
-        editor.addImageElement(imageData: try XCTUnwrap(snapshotImage(.red).pngData()), position: .zero)
+        try editor.addImageElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()), position: .zero)
 
         XCTAssertEqual(recorder.importer.callCount, 1)
     }
@@ -120,7 +120,7 @@ final class EditorDependenciesTests: XCTestCase {
     func test_upscale_reusesEditorExecutor() async throws {
         let recorder = DependencyRecorder()
         let (editor, first) = try makeEditor(recorder: recorder)
-        let second = ImageElementFactory().makeElement(imageData: try XCTUnwrap(snapshotImage(.green).pngData()))
+        let second = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.green).pngData()))
         editor.addElement(second)
 
         // 同じエディタの2回の高画質化が、注入した1つの実行器へ届く（要求ごとに作り直さない）。
@@ -144,7 +144,7 @@ final class EditorDependenciesTests: XCTestCase {
 
     @MainActor
     private func makeEditor(recorder: DependencyRecorder) throws -> (EditorViewModel, ImageElement) {
-        let image = ImageElementFactory().makeElement(imageData: try XCTUnwrap(snapshotImage(.red).pngData()))
+        let image = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()))
         let project = LogoProject()
         project.addElement(image)
         let editor = EditorViewModel(project: project, dependencies: recorder.makeDependencies())

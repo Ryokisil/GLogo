@@ -7,8 +7,8 @@
 //  Swift 6 移行時の同期化退行を検知する。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// 画像プレビュー async 経路の応答性回帰テスト

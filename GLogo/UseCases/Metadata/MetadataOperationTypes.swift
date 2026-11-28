@@ -99,7 +99,7 @@ enum MetadataError: Error, LocalizedError {
             return "メタデータの適用に失敗しました。"
         case .readOnlyAsset:
             return "写真は読み取り専用です。アプリ内のみメタデータを保存しました。"
-        case .partialSuccess(let code):
+        case let .partialSuccess(code):
             return "元の写真への書き込みは失敗しましたが、アプリ内にメタデータは保存されました。(エラーコード: \(code))"
         }
     }

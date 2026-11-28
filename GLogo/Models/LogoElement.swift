@@ -49,7 +49,7 @@ enum ElementPriority: Int, CaseIterable {
             return self.rawValue
         }
 
-        let maxZIndex = samePriorityElements.map { $0.zIndex }.max() ?? self.rawValue
+        let maxZIndex = samePriorityElements.map(\.zIndex).max() ?? self.rawValue
         return maxZIndex + 1
     }
 
@@ -76,7 +76,7 @@ class LogoElement: Codable {
     var position: CGPoint = .zero
 
     /// 要素のサイズ
-    var size: CGSize = CGSize(width: 100, height: 100)
+    var size: CGSize = .init(width: 100, height: 100)
 
     /// 要素の回転角度（ラジアン）
     var rotation: CGFloat = 0

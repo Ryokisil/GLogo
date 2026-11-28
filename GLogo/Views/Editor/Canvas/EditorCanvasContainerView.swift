@@ -225,7 +225,7 @@ struct EditorCanvasContainerView: View {
         elements
             .sorted { $0.zIndex > $1.zIndex }
             .first { element in
-                if let excludeId = excludeId, element.id == excludeId { return false }
+                if let excludeId, element.id == excludeId { return false }
                 return element.hitTest(location)
             }
     }

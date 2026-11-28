@@ -36,7 +36,7 @@ struct GLogoApp: App {
         private func applyUITestLaunchArguments() {
             let args = ProcessInfo.processInfo.arguments
             // "-key" "value" 形式の引数を UserDefaults に反映
-            let boolKeys: Set<String> = ["hasSeenEditorIntro"]
+            let boolKeys: Set = ["hasSeenEditorIntro"]
             for (index, arg) in args.enumerated() where arg.hasPrefix("-") {
                 let key = String(arg.dropFirst())
                 guard boolKeys.contains(key),

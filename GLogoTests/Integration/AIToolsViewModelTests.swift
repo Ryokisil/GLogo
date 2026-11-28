@@ -198,7 +198,7 @@ final class AIToolsViewModelTests: XCTestCase {
     }
 
     private func makeElement() throws -> ImageElement {
-        ImageElementFactory().makeElement(imageData: try XCTUnwrap(makeImage(.white).pngData()))
+        try ImageElementFactory().makeElement(imageData: XCTUnwrap(makeImage(.white).pngData()))
     }
 
     private func makeImage(_ color: UIColor) -> UIImage {

@@ -1,5 +1,5 @@
 //
-//  MaskEditingViewModeling.swift
+//  MaskEditingViewModel.swift
 //  GLogo
 //
 //  概要:

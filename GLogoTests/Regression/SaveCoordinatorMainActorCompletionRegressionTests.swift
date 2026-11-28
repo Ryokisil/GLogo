@@ -7,9 +7,9 @@
 //  Swift 6 移行での actor 境界退行を防ぐ。
 //
 
-import XCTest
 import Photos
 import UIKit
+import XCTest
 @testable import GLogo
 
 // MARK: - Stubs
@@ -103,7 +103,7 @@ final class SaveCoordinatorMainActorCompletionRegressionTests: XCTestCase {
         }
 
         waitForExpectations(timeout: 2.0)
-        guard case .failure(let failure)? = result else {
+        guard case let .failure(failure)? = result else {
             return XCTFail("権限拒否時は failure であるべき")
         }
         XCTAssertEqual(failure, .permissionDenied)

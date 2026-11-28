@@ -6,8 +6,8 @@
 //  画像の高画質化を1回だけに制限する仕様が、履歴操作とガード条件で崩れないことを検証する結合テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// 高画質化の再実行制限を検証する結合テスト
