@@ -104,7 +104,7 @@ struct ImagePreviewView: View {
         let imageAspect = imageSize.width / imageSize.height
         let containerAspect = containerSize.width / containerSize.height
 
-        var displaySize = if imageAspect > containerAspect {
+        let displaySize = if imageAspect > containerAspect {
             CGSize(width: containerSize.width, height: containerSize.width / imageAspect)
         } else {
             CGSize(width: containerSize.height * imageAspect, height: containerSize.height)
