@@ -127,11 +127,10 @@ struct ManualRemovalTargetOverlay<ViewModel: MaskEditingViewModeling>: View {
         let imageAspect = imageSize.width / max(imageSize.height, 1)
         let containerAspect = containerSize.width / max(containerSize.height, 1)
 
-        let displaySize: CGSize
-        if imageAspect > containerAspect {
-            displaySize = CGSize(width: containerSize.width, height: containerSize.width / imageAspect)
+        let displaySize = if imageAspect > containerAspect {
+            CGSize(width: containerSize.width, height: containerSize.width / imageAspect)
         } else {
-            displaySize = CGSize(width: containerSize.height * imageAspect, height: containerSize.height)
+            CGSize(width: containerSize.height * imageAspect, height: containerSize.height)
         }
 
         let displayOrigin = CGPoint(
@@ -231,8 +230,7 @@ struct ManualRemovalTargetOverlay<ViewModel: MaskEditingViewModeling>: View {
             .onEnded { value in
                 let tapPoint = value.location
                 let distanceToHandle = hypot(tapPoint.x - handleScreen.x, tapPoint.y - handleScreen.y)
-                guard distanceToHandle > handleHitRadius else { return }
-                guard screenToImage(tapPoint, displayFrame: displayFrame, imageSize: imageSize) != nil else { return }
+                guard distanceToHandle > handleHitRadius, screenToImage(tapPoint, displayFrame: displayFrame, imageSize: imageSize) != nil else { return }
                 if let imagePoint = screenToImage(tapPoint, displayFrame: displayFrame, imageSize: imageSize) {
                     viewModel.setTargetPoint(imagePoint)
                     lastImagePoint = nil
@@ -255,8 +253,7 @@ struct ManualRemovalTargetOverlay<ViewModel: MaskEditingViewModeling>: View {
             .onEnded { value in
                 let tapPoint = value.location
                 let distanceToHandle = hypot(tapPoint.x - handleScreen.x, tapPoint.y - handleScreen.y)
-                guard distanceToHandle > handleHitRadius else { return }
-                guard screenToImage(tapPoint, displayFrame: displayFrame, imageSize: imageSize) != nil else { return }
+                guard distanceToHandle > handleHitRadius, screenToImage(tapPoint, displayFrame: displayFrame, imageSize: imageSize) != nil else { return }
                 NotificationCenter.default.post(name: .manualRemovalResetZoom, object: nil)
             }
     }

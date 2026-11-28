@@ -118,7 +118,7 @@ class ToneCurveFilter {
     ///   - curveData: トーンカーブデータ
     /// - Returns: フィルター適用済みCIImage（失敗時はnil）
     static func applyCurve(to ciImage: CIImage, curveData: ToneCurveData, quality: Quality = .full) -> CIImage? {
-        return applyCubeFilter(to: ciImage, curveData: curveData, quality: quality)
+        applyCubeFilter(to: ciImage, curveData: curveData, quality: quality)
     }
 
     // MARK: - プライベートメソッド
@@ -133,10 +133,10 @@ class ToneCurveFilter {
         let inputImage = ciImage
 
         // すべてのカーブがデフォルト状態かチェック
-        if isDefaultCurve(curveData.rgbPoints) &&
-            isDefaultCurve(curveData.redPoints) &&
-            isDefaultCurve(curveData.greenPoints) &&
-            isDefaultCurve(curveData.bluePoints)
+        if isDefaultCurve(curveData.rgbPoints),
+           isDefaultCurve(curveData.redPoints),
+           isDefaultCurve(curveData.greenPoints),
+           isDefaultCurve(curveData.bluePoints)
         {
             return ciImage
         }
@@ -299,9 +299,9 @@ class ToneCurveFilter {
     private static func cubeDimension(for quality: Quality) -> Int {
         switch quality {
         case .preview:
-            return previewCubeDimension
+            previewCubeDimension
         case .full:
-            return fullCubeDimension
+            fullCubeDimension
         }
     }
 }

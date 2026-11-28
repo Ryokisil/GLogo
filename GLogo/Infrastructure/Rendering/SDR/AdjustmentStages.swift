@@ -32,7 +32,7 @@ struct AdjustmentParams {
 /// 既存のフィルター適用順序を小さなステージとして提供
 enum AdjustmentStages {
     static func makeClosure(params: AdjustmentParams) -> (inout CIImage) -> Void {
-        return { ciImage in
+        { ciImage in
             // 彩度・明度・コントラスト
             if let adjusted = ImageFilterUtility.applyBasicColorAdjustment(
                 to: ciImage,

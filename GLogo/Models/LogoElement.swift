@@ -30,11 +30,11 @@ enum ElementPriority: Int, CaseIterable {
     static func defaultPriority(for elementType: LogoElementType) -> ElementPriority {
         switch elementType {
         case .text:
-            return .text
+            .text
         case .shape:
-            return .shape
+            .shape
         case .image:
-            return .image
+            .image
         }
     }
 
@@ -56,13 +56,13 @@ enum ElementPriority: Int, CaseIterable {
     /// zIndexから対応する優先度を取得
     static func priority(for zIndex: Int) -> ElementPriority {
         if zIndex >= ElementPriority.text.rawValue {
-            return .text
+            .text
         } else if zIndex >= ElementPriority.shape.rawValue {
-            return .shape
+            .shape
         } else if zIndex >= ElementPriority.image.rawValue {
-            return .image
+            .image
         } else {
-            return .background
+            .background
         }
     }
 }

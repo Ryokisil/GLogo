@@ -170,11 +170,11 @@ struct SaveImageCoordinator: PhotoLibrarySaving, Sendable {
     private static func resolveFormat(for image: UIImage, mode: SaveImageMode) -> SaveImageFormat {
         switch mode {
         case .individual:
-            return imageHasAlpha(image) ? .png : .heic
+            imageHasAlpha(image) ? .png : .heic
         case .composite:
-            return imageHasAlpha(image) ? .png : .heic
+            imageHasAlpha(image) ? .png : .heic
         case .failure:
-            return .heic
+            .heic
         }
     }
 

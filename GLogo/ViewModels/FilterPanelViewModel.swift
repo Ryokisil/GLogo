@@ -49,8 +49,7 @@ final class FilterPanelViewModel: ObservableObject {
     /// フィルタープリセットを適用（レシピを ImageElement に直接設定）
     /// - Parameter preset: 適用するフィルタープリセット
     func applyFilterPreset(_ preset: FilterPreset) {
-        guard let imageElement else { return }
-        guard let plan = filterPresetUseCase.makeApplyPlan(
+        guard let imageElement, let plan = filterPresetUseCase.makeApplyPlan(
             preset: preset,
             for: imageElement
         ) else { return }
@@ -61,8 +60,7 @@ final class FilterPanelViewModel: ObservableObject {
 
     /// フィルタープリセットを解除（manual 調整値は維持）
     func resetFilterPresets() {
-        guard let imageElement else { return }
-        guard let plan = filterPresetUseCase.makeResetPlan(for: imageElement) else { return }
+        guard let imageElement, let plan = filterPresetUseCase.makeResetPlan(for: imageElement) else { return }
 
         edits.applyEvent(plan.event)
         refreshImageAfterFilterPresetChange(imageElement)

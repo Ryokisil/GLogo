@@ -14,9 +14,9 @@ enum ImageImportSource {
     func resolveImageData() -> Data? {
         switch self {
         case let .imageData(data):
-            return data
+            data
         case let .uiImage(image):
-            return image.pngData()
+            image.pngData()
         }
     }
 }

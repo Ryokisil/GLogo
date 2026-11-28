@@ -56,13 +56,13 @@ class LogoProject: Codable {
         var element: LogoElement {
             switch self {
             case let .image(image):
-                return image
+                image
             case let .text(text):
-                return text
+                text
             case let .shape(shape):
-                return shape
+                shape
             case let .base(base):
-                return base
+                base
             }
         }
 

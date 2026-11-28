@@ -15,12 +15,12 @@ import UIKit
 extension CGPoint {
     /// 他の点との距離を計算
     func distance(to point: CGPoint) -> CGFloat {
-        return sqrt(pow(x - point.x, 2) + pow(y - point.y, 2))
+        sqrt(pow(x - point.x, 2) + pow(y - point.y, 2))
     }
 
     /// 指定された角度と距離だけ移動した新しい点を返す
     func point(atAngle angle: CGFloat, distance: CGFloat) -> CGPoint {
-        return CGPoint(
+        CGPoint(
             x: x + distance * cos(angle),
             y: y + distance * sin(angle)
         )
@@ -28,12 +28,12 @@ extension CGPoint {
 
     /// 指定された点を中心とした角度を計算（ラジアン）
     func angle(to center: CGPoint) -> CGFloat {
-        return atan2(y - center.y, x - center.x)
+        atan2(y - center.y, x - center.x)
     }
 
     /// 2つの点を線形補間
     static func linearInterpolation(start: CGPoint, end: CGPoint, t: CGFloat) -> CGPoint {
-        return CGPoint(
+        CGPoint(
             x: start.x + (end.x - start.x) * t,
             y: start.y + (end.y - start.y) * t
         )
@@ -52,22 +52,22 @@ extension CGPoint {
 
     /// 加算演算子のオーバーロード
     static func + (left: CGPoint, right: CGPoint) -> CGPoint {
-        return CGPoint(x: left.x + right.x, y: left.y + right.y)
+        CGPoint(x: left.x + right.x, y: left.y + right.y)
     }
 
     /// 減算演算子のオーバーロード
     static func - (left: CGPoint, right: CGPoint) -> CGPoint {
-        return CGPoint(x: left.x - right.x, y: left.y - right.y)
+        CGPoint(x: left.x - right.x, y: left.y - right.y)
     }
 
     /// スカラー乗算演算子のオーバーロード
     static func * (point: CGPoint, scalar: CGFloat) -> CGPoint {
-        return CGPoint(x: point.x * scalar, y: point.y * scalar)
+        CGPoint(x: point.x * scalar, y: point.y * scalar)
     }
 
     /// スナップ：指定されたグリッドサイズに合わせる
     func snapped(toGrid gridSize: CGFloat) -> CGPoint {
-        return CGPoint(
+        CGPoint(
             x: round(x / gridSize) * gridSize,
             y: round(y / gridSize) * gridSize
         )
@@ -79,17 +79,17 @@ extension CGPoint {
 extension CGSize {
     /// 幅と高さの最大値
     var maxDimension: CGFloat {
-        return max(width, height)
+        max(width, height)
     }
 
     /// 幅と高さの最小値
     var minDimension: CGFloat {
-        return min(width, height)
+        min(width, height)
     }
 
     /// サイズの面積
     var area: CGFloat {
-        return width * height
+        width * height
     }
 
     /// アスペクト比（幅÷高さ）
@@ -124,22 +124,22 @@ extension CGSize {
 
     /// 加算演算子のオーバーロード
     static func + (left: CGSize, right: CGSize) -> CGSize {
-        return CGSize(width: left.width + right.width, height: left.height + right.height)
+        CGSize(width: left.width + right.width, height: left.height + right.height)
     }
 
     /// 減算演算子のオーバーロード
     static func - (left: CGSize, right: CGSize) -> CGSize {
-        return CGSize(width: left.width - right.width, height: left.height - right.height)
+        CGSize(width: left.width - right.width, height: left.height - right.height)
     }
 
     /// スカラー乗算演算子のオーバーロード
     static func * (size: CGSize, scalar: CGFloat) -> CGSize {
-        return CGSize(width: size.width * scalar, height: size.height * scalar)
+        CGSize(width: size.width * scalar, height: size.height * scalar)
     }
 
     /// スナップ：指定されたグリッドサイズに合わせる
     func snapped(toGrid gridSize: CGFloat) -> CGSize {
-        return CGSize(
+        CGSize(
             width: round(width / gridSize) * gridSize,
             height: round(height / gridSize) * gridSize
         )
@@ -151,7 +151,7 @@ extension CGSize {
 extension CGRect {
     /// 中心点
     var center: CGPoint {
-        return CGPoint(x: midX, y: midY)
+        CGPoint(x: midX, y: midY)
     }
 
     /// 指定された中心点と同じサイズの矩形を作成
@@ -166,7 +166,7 @@ extension CGRect {
 
     /// 矩形の頂点を配列として取得
     var corners: [CGPoint] {
-        return [
+        [
             CGPoint(x: minX, y: minY), // 左上
             CGPoint(x: maxX, y: minY), // 右上
             CGPoint(x: maxX, y: maxY), // 右下
@@ -203,7 +203,7 @@ extension CGRect {
 
     /// 矩形を指定されたオフセットだけ拡大/縮小
     func insetBy(top: CGFloat = 0, left: CGFloat = 0, bottom: CGFloat = 0, right: CGFloat = 0) -> CGRect {
-        return CGRect(
+        CGRect(
             x: minX + left,
             y: minY + top,
             width: width - left - right,
@@ -221,7 +221,7 @@ extension CGRect {
 
     /// 中心を維持したままサイズを変更
     func withSize(_ size: CGSize) -> CGRect {
-        return CGRect(center: center, size: size)
+        CGRect(center: center, size: size)
     }
 
     /// 交差部分の面積を計算

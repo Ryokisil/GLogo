@@ -45,7 +45,7 @@ final class ShapeEditingViewModel: ObservableObject {
     /// グラデーション色の更新
     func updateGradientColors(startColor: UIColor, endColor: UIColor) {
         guard let shapeElement else { return }
-        if shapeElement.gradientStartColor.isEqual(startColor) && shapeElement.gradientEndColor.isEqual(endColor) { return }
+        if shapeElement.gradientStartColor.isEqual(startColor), shapeElement.gradientEndColor.isEqual(endColor) { return }
         edits.updateShapeGradientColors(
             shapeElement,
             oldStartColor: shapeElement.gradientStartColor,

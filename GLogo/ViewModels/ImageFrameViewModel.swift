@@ -13,8 +13,8 @@ final class ImageFrameViewModel: ObservableObject {
 
         fileprivate var key: ImageAdjustmentKey {
             switch self {
-            case .frameWidth: return .frameWidth
-            case .cornerRadius: return .cornerRadius
+            case .frameWidth: .frameWidth
+            case .cornerRadius: .cornerRadius
             }
         }
     }
@@ -192,7 +192,7 @@ final class ImageFrameViewModel: ObservableObject {
     /// 角丸の設定の更新
     func updateRoundedCorners(_ rounded: Bool, radius: CGFloat) {
         guard let imageElement else { return }
-        if imageElement.roundedCorners == rounded && imageElement.cornerRadius == radius { return }
+        if imageElement.roundedCorners == rounded, imageElement.cornerRadius == radius { return }
 
         let wasRounded = imageElement.roundedCorners
         let oldRadius = imageElement.cornerRadius
@@ -220,7 +220,7 @@ final class ImageFrameViewModel: ObservableObject {
     /// フレームスタイルの更新
     func updateFrameStyle(_ style: ImageFrameStyle) {
         guard let imageElement else { return }
-        if imageElement.frameStyle == style && imageElement.showFrame { return }
+        if imageElement.frameStyle == style, imageElement.showFrame { return }
 
         let oldStyle = imageElement.frameStyle
         let oldShowFrame = imageElement.showFrame

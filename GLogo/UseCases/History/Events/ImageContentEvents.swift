@@ -81,7 +81,7 @@ struct ImageContentReplacedEvent: EditorEvent {
     let newHasAppliedUpscale: Bool
 
     var description: String {
-        return "画像内容を差し替えました"
+        "画像内容を差し替えました"
     }
 
     /// 適用では画像ソースが変わるため、要素の4つのキャッシュと、描画サービスの共有のキャッシュを消す。
@@ -163,7 +163,7 @@ struct ImageOrderChangedEvent: EditorEvent {
     let changes: [(elementId: UUID, oldZIndex: Int, newZIndex: Int)]
 
     var description: String {
-        return "画像の並び順を変更しました"
+        "画像の並び順を変更しました"
     }
 
     func apply(to project: LogoProject) {

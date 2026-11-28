@@ -233,9 +233,7 @@ class ImageFilterUtility {
         // 暗部優先マスク（ルミナンス反転）
         guard let invertFilter = CIFilter(name: "CIColorInvert") else { return image }
         invertFilter.setValue(luminanceImage, forKey: kCIInputImageKey)
-        guard let inverted = invertFilter.outputImage else { return image }
-
-        guard let gammaFilter = CIFilter(name: "CIGammaAdjust") else { return image }
+        guard let inverted = invertFilter.outputImage, let gammaFilter = CIFilter(name: "CIGammaAdjust") else { return image }
         gammaFilter.setValue(inverted, forKey: kCIInputImageKey)
         gammaFilter.setValue(1.8, forKey: "inputPower")
         guard let darkMask = gammaFilter.outputImage else { return image }
@@ -674,12 +672,9 @@ class ImageFilterUtility {
         // マスクは表示座標で保存されるため、画像の向きを合成前に反映する。
         guard let ciImage = DisplayImageCoordinates.ciImage(from: image),
               let maskUIImage = UIImage(data: maskData),
-              let maskCIImage = DisplayImageCoordinates.ciImage(from: maskUIImage)
+              let maskCIImage = DisplayImageCoordinates.ciImage(from: maskUIImage),
+              let resultCIImage = applyBackgroundBlur(to: ciImage, mask: maskCIImage, radius: radius)
         else {
-            return image
-        }
-
-        guard let resultCIImage = applyBackgroundBlur(to: ciImage, mask: maskCIImage, radius: radius) else {
             return image
         }
 
@@ -726,7 +721,7 @@ extension ImageFilterUtility {
                                   tintColor: UIColor?,
                                   tintIntensity: CGFloat) async -> UIImage?
     {
-        return await Task.detached(priority: .userInitiated) {
+        await Task.detached(priority: .userInitiated) {
             guard let cgImage = image.cgImage else { return image }
 
             // 元のCIImageを作成

@@ -112,9 +112,9 @@ final class NFRLaunchPerformanceTests: XCTestCase {
     private func launchThreshold() -> TimeInterval {
         switch currentDeviceClass() {
         case "B":
-            return 3.500 // ClassB端末: 3.5秒
+            3.500 // ClassB端末: 3.5秒
         default:
-            return 2.500 // ClassA端末: 2.5秒
+            2.500 // ClassA端末: 2.5秒
         }
     }
 

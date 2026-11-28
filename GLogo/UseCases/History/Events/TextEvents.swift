@@ -9,7 +9,7 @@ struct TextContentChangedEvent: EditorEvent {
     let newText: String
 
     var description: String {
-        return "テキストを編集しました"
+        "テキストを編集しました"
     }
 
     func apply(to project: LogoProject) {
@@ -32,7 +32,7 @@ struct TextColorChangedEvent: EditorEvent {
     let newColor: UIColor
 
     var description: String {
-        return "テキストの色を変更しました"
+        "テキストの色を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -57,7 +57,7 @@ struct FontChangedEvent: EditorEvent {
     let newFontSize: CGFloat
 
     var description: String {
-        return "フォントを変更しました"
+        "フォントを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -82,7 +82,7 @@ struct TextLineSpacingChangedEvent: EditorEvent {
     let newSpacing: CGFloat
 
     var description: String {
-        return "テキストの行間を変更しました"
+        "テキストの行間を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -105,7 +105,7 @@ struct TextLetterSpacingChangedEvent: EditorEvent {
     let newSpacing: CGFloat
 
     var description: String {
-        return "テキストの文字間隔を変更しました"
+        "テキストの文字間隔を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -131,7 +131,7 @@ struct TextShadowEffectChangedEvent: EditorEvent {
     let newBlurRadius: CGFloat
 
     var description: String {
-        return "テキストのシャドウを調整しました"
+        "テキストのシャドウを調整しました"
     }
 
     func apply(to project: LogoProject) {
@@ -161,7 +161,7 @@ struct TextStrokeEffectChangedEvent: EditorEvent {
     let newWidth: CGFloat
 
     var description: String {
-        return "テキストのストロークを調整しました"
+        "テキストのストロークを調整しました"
     }
 
     func apply(to project: LogoProject) {
@@ -189,7 +189,7 @@ struct TextGlowEffectChangedEvent: EditorEvent {
     let newRadius: CGFloat
 
     var description: String {
-        return "テキストのグローを調整しました"
+        "テキストのグローを調整しました"
     }
 
     func apply(to project: LogoProject) {
@@ -219,7 +219,7 @@ struct TextGradientFillColorChangedEvent: EditorEvent {
     let newEndColor: UIColor
 
     var description: String {
-        return "テキストのグラデーション色を変更しました"
+        "テキストのグラデーション色を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -249,7 +249,7 @@ struct TextGradientFillEffectChangedEvent: EditorEvent {
     let newAngle: CGFloat
 
     var description: String {
-        return "テキストのグラデーション角度を調整しました"
+        "テキストのグラデーション角度を調整しました"
     }
 
     func apply(to project: LogoProject) {
@@ -277,7 +277,7 @@ struct TextGradientFillOpacityChangedEvent: EditorEvent {
     let newOpacity: CGFloat
 
     var description: String {
-        return "テキストのグラデーション不透明度を調整しました"
+        "テキストのグラデーション不透明度を調整しました"
     }
 
     func apply(to project: LogoProject) {

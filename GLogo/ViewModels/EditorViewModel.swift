@@ -394,10 +394,8 @@ class EditorViewModel: ObservableObject, ImageEditCommitting, ElementTransformAp
     func applyEventAndRefreshSelection(_ event: EditorEvent, elementId: UUID) {
         history.recordAndApply(event)
 
-        if selectedElement?.id == elementId {
-            if let updatedElement = project.elements.first(where: { $0.id == elementId }) {
-                selectedElement = updatedElement
-            }
+        if selectedElement?.id == elementId, let updatedElement = project.elements.first(where: { $0.id == elementId }) {
+            selectedElement = updatedElement
         }
 
         isProjectModified = true
@@ -452,10 +450,8 @@ class EditorViewModel: ObservableObject, ImageEditCommitting, ElementTransformAp
         if let image = project.element(for: elementId, as: ImageElement.self) {
             managedRenderSessions.endEditing(image)
         }
-        if selectsResult || selectedElement?.id == elementId {
-            if let updatedElement = project.elements.first(where: { $0.id == elementId }) {
-                selectedElement = updatedElement
-            }
+        if selectsResult || selectedElement?.id == elementId, let updatedElement = project.elements.first(where: { $0.id == elementId }) {
+            selectedElement = updatedElement
         }
         isProjectModified = true
         objectWillChange.send()
@@ -530,12 +526,12 @@ class EditorViewModel: ObservableObject, ImageEditCommitting, ElementTransformAp
 
     /// アンドゥが可能かどうか。ジェスチャーの変形が未確定のあいだは、履歴を動かすと開始値と食い違うため不可とする。
     var canUndo: Bool {
-        return history.canUndo && !transform.hasPendingGestureTransform
+        history.canUndo && !transform.hasPendingGestureTransform
     }
 
     /// リドゥが可能かどうか。未確定の変形があるあいだは不可とする（`canUndo` と同じ理由）。
     var canRedo: Bool {
-        return history.canRedo && !transform.hasPendingGestureTransform
+        history.canRedo && !transform.hasPendingGestureTransform
     }
 
     // MARK: - イベント適用
@@ -550,7 +546,7 @@ class EditorViewModel: ObservableObject, ImageEditCommitting, ElementTransformAp
 
     /// 操作履歴の説明を取得
     func getHistoryDescriptions() -> [String] {
-        return history.getHistoryDescriptions()
+        history.getHistoryDescriptions()
     }
 
     // MARK: - 写真ライブラリ保存

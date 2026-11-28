@@ -11,9 +11,9 @@ enum ImageRole: String, Codable, CaseIterable {
     var displayName: String {
         switch self {
         case .base:
-            return "ベース画像"
+            "ベース画像"
         case .overlay:
-            return "オーバーレイ画像"
+            "オーバーレイ画像"
         }
     }
 }

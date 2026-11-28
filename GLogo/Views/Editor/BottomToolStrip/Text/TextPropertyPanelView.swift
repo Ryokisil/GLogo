@@ -29,16 +29,16 @@ private enum TextPropertyTab: String, CaseIterable, Identifiable {
 
     var title: LocalizedStringKey {
         switch self {
-        case .content: return "textPanel.tab.content"
-        case .font: return "textPanel.tab.font"
-        case .size: return "textPanel.tab.size"
-        case .color: return "textPanel.tab.color"
-        case .align: return "textPanel.tab.align"
-        case .spacing: return "textPanel.tab.spacing"
-        case .shadow: return "textPanel.tab.shadow"
-        case .stroke: return "textPanel.tab.stroke"
-        case .glow: return "textPanel.tab.glow"
-        case .gradient: return "textPanel.tab.gradient"
+        case .content: "textPanel.tab.content"
+        case .font: "textPanel.tab.font"
+        case .size: "textPanel.tab.size"
+        case .color: "textPanel.tab.color"
+        case .align: "textPanel.tab.align"
+        case .spacing: "textPanel.tab.spacing"
+        case .shadow: "textPanel.tab.shadow"
+        case .stroke: "textPanel.tab.stroke"
+        case .glow: "textPanel.tab.glow"
+        case .gradient: "textPanel.tab.gradient"
         }
     }
 }

@@ -135,24 +135,24 @@ extension UIColor {
 
     /// 色が明るいか暗いかを判定
     var isDark: Bool {
-        return brightness < 0.5
+        brightness < 0.5
     }
 
     /// 色が明るいか暗いかに基づいて、白または黒を返す（テキストの色に最適）
     var contrastingColor: UIColor {
-        return isDark ? .white : .black
+        isDark ? .white : .black
     }
 
     // MARK: - メソッド
 
     /// 色を指定された量だけ明るくする
     func lighter(by amount: CGFloat = 0.2) -> UIColor {
-        return adjustBrightness(by: amount)
+        adjustBrightness(by: amount)
     }
 
     /// 色を指定された量だけ暗くする
     func darker(by amount: CGFloat = 0.2) -> UIColor {
-        return adjustBrightness(by: -amount)
+        adjustBrightness(by: -amount)
     }
 
     /// 明度を調整する内部メソッド
@@ -194,7 +194,7 @@ extension UIColor {
 
     /// ランダムな色を生成
     static func random(alpha: CGFloat = 1.0) -> UIColor {
-        return UIColor(
+        UIColor(
             red: CGFloat.random(in: 0 ... 1),
             green: CGFloat.random(in: 0 ... 1),
             blue: CGFloat.random(in: 0 ... 1),
@@ -216,7 +216,7 @@ extension UIColor {
 
     /// UIColorからCGColorに安全に変換（nil対応）
     func cgColor(default defaultColor: UIColor = .black) -> CGColor {
-        return self.cgColor
+        self.cgColor
     }
 }
 

@@ -20,22 +20,22 @@ private enum FrameStyleCategory: String, CaseIterable, Identifiable {
     var title: LocalizedStringKey {
         switch self {
         case .classic:
-            return "frame.category.classic"
+            "frame.category.classic"
         case .print:
-            return "frame.category.print"
+            "frame.category.print"
         case .expressive:
-            return "frame.category.expressive"
+            "frame.category.expressive"
         }
     }
 
     var styles: [ImageFrameStyle] {
         switch self {
         case .classic:
-            return [.simple, .double, .cornerAccent]
+            [.simple, .double, .cornerAccent]
         case .print:
-            return [.polaroid, .film, .stamp]
+            [.polaroid, .film, .stamp]
         case .expressive:
-            return [.neon, .badge]
+            [.neon, .badge]
         }
     }
 }
@@ -44,23 +44,23 @@ private extension ImageFrameStyle {
     var titleKey: LocalizedStringKey {
         switch self {
         case .simple:
-            return "frame.style.simple"
+            "frame.style.simple"
         case .double:
-            return "frame.style.double"
+            "frame.style.double"
         case .cornerAccent:
-            return "frame.style.cornerAccent"
+            "frame.style.cornerAccent"
         case .polaroid:
-            return "frame.style.polaroid"
+            "frame.style.polaroid"
         case .film:
-            return "frame.style.film"
+            "frame.style.film"
         case .neon:
-            return "frame.style.neon"
+            "frame.style.neon"
         case .badge:
-            return "frame.style.badge"
+            "frame.style.badge"
         case .stamp:
-            return "frame.style.stamp"
+            "frame.style.stamp"
         case .softWhite, .glassWhite, .editorialWhite:
-            return "frame.style.softOverlay"
+            "frame.style.softOverlay"
         }
     }
 }

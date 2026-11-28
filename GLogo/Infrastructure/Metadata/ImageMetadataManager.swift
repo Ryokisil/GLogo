@@ -287,41 +287,41 @@ final class ImageMetadataManager: @unchecked Sendable {
     private func getFieldValue(from metadata: ImageMetadata, for fieldKey: String) -> String? {
         switch fieldKey {
         case "title":
-            return metadata.title
+            metadata.title
         case "description":
-            return metadata.description
+            metadata.description
         case "author":
-            return metadata.author
+            metadata.author
         case "copyright":
-            return metadata.copyright
+            metadata.copyright
         case "cameraMake":
-            return metadata.cameraMake
+            metadata.cameraMake
         case "cameraModel":
-            return metadata.cameraModel
+            metadata.cameraModel
         case "creationDate":
-            return metadata.creationDate?.description
+            metadata.creationDate?.description
         case "modificationDate":
-            return metadata.modificationDate?.description
+            metadata.modificationDate?.description
         case "latitude":
-            return metadata.latitude?.description
+            metadata.latitude?.description
         case "longitude":
-            return metadata.longitude?.description
+            metadata.longitude?.description
         case "altitude":
-            return metadata.altitude?.description
+            metadata.altitude?.description
         case "focalLength":
-            return metadata.focalLength?.description
+            metadata.focalLength?.description
         case "aperture":
-            return metadata.aperture?.description
+            metadata.aperture?.description
         case "shutterSpeed":
-            return metadata.shutterSpeed?.description
+            metadata.shutterSpeed?.description
         case "iso":
-            return metadata.iso?.description
+            metadata.iso?.description
         case "flash":
-            return metadata.flash?.description
+            metadata.flash?.description
         case "keywords":
-            return metadata.keywords.joined(separator: ", ")
+            metadata.keywords.joined(separator: ", ")
         default:
-            return metadata.additionalMetadata[fieldKey]
+            metadata.additionalMetadata[fieldKey]
         }
     }
 

@@ -28,13 +28,13 @@ enum ToneCurveChannel: String, CaseIterable, Codable {
     var displayName: String {
         switch self {
         case .rgb:
-            return "RGB"
+            "RGB"
         case .red:
-            return "Red"
+            "Red"
         case .green:
-            return "Green"
+            "Green"
         case .blue:
-            return "Blue"
+            "Blue"
         }
     }
 }

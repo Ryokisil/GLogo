@@ -109,7 +109,7 @@ class HDRToneCurveFilter {
     ///   - quality: レンダリング品質
     /// - Returns: フィルター適用済みCIImage（失敗時はnil）
     static func applyCurve(to ciImage: CIImage, curveData: ToneCurveData, quality: ToneCurveFilter.Quality = .full) -> CIImage? {
-        return applyCubeFilter(to: ciImage, curveData: curveData, quality: quality)
+        applyCubeFilter(to: ciImage, curveData: curveData, quality: quality)
     }
 
     // MARK: - プライベートメソッド
@@ -117,10 +117,10 @@ class HDRToneCurveFilter {
     /// CIColorCubeWithColorSpaceフィルターを適用（P3色空間）
     private static func applyCubeFilter(to ciImage: CIImage, curveData: ToneCurveData, quality: ToneCurveFilter.Quality) -> CIImage? {
         // すべてのカーブがデフォルト状態かチェック
-        if isDefaultCurve(curveData.rgbPoints) &&
-            isDefaultCurve(curveData.redPoints) &&
-            isDefaultCurve(curveData.greenPoints) &&
-            isDefaultCurve(curveData.bluePoints)
+        if isDefaultCurve(curveData.rgbPoints),
+           isDefaultCurve(curveData.redPoints),
+           isDefaultCurve(curveData.greenPoints),
+           isDefaultCurve(curveData.bluePoints)
         {
             return ciImage
         }
@@ -266,9 +266,9 @@ class HDRToneCurveFilter {
     private static func cubeDimension(for quality: ToneCurveFilter.Quality) -> Int {
         switch quality {
         case .preview:
-            return previewCubeDimension
+            previewCubeDimension
         case .full:
-            return fullCubeDimension
+            fullCubeDimension
         }
     }
 }

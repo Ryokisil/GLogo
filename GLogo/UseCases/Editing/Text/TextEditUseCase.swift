@@ -50,7 +50,7 @@ final class TextEditUseCase: TextEditApplying {
 
     /// フォントの更新
     func updateFont(_ textElement: TextElement, fontName: String, fontSize: CGFloat) {
-        if textElement.fontName == fontName && textElement.fontSize == fontSize {
+        if textElement.fontName == fontName, textElement.fontSize == fontSize {
             return
         }
 
@@ -78,7 +78,7 @@ final class TextEditUseCase: TextEditApplying {
         oldFontSize: CGFloat,
         newFontSize: CGFloat
     ) {
-        if oldFontName == newFontName && oldFontSize == newFontSize {
+        if oldFontName == newFontName, oldFontSize == newFontSize {
             return
         }
 
@@ -150,7 +150,7 @@ final class TextEditUseCase: TextEditApplying {
         oldBlurRadius: CGFloat,
         newBlurRadius: CGFloat
     ) {
-        if oldOffset == newOffset && oldBlurRadius == newBlurRadius {
+        if oldOffset == newOffset, oldBlurRadius == newBlurRadius {
             return
         }
 

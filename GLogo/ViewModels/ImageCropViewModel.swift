@@ -165,7 +165,7 @@ class ImageCropViewModel: ObservableObject {
 
     private func cropImage(from sourceImage: UIImage? = nil) -> UIImage? {
         let imageToProcess = sourceImage ?? originalImage
-        guard imageViewFrame.width > 0 && imageViewFrame.height > 0 else {
+        guard imageViewFrame.width > 0, imageViewFrame.height > 0 else {
             return nil
         }
 
@@ -211,9 +211,7 @@ class ImageCropViewModel: ObservableObject {
             return nil
         }
 
-        let resultImage = UIImage(cgImage: croppedCGImage)
-
-        return resultImage
+        return UIImage(cgImage: croppedCGImage)
     }
 
     // MARK: - 画像の向きを考慮したCGImageを作成

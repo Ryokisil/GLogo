@@ -14,12 +14,12 @@ extension UIFont {
 
     /// フォントをボールドに変更
     func bold() -> UIFont {
-        return withTraits(traits: .traitBold)
+        withTraits(traits: .traitBold)
     }
 
     /// フォントをイタリックに変更
     func italic() -> UIFont {
-        return withTraits(traits: .traitItalic)
+        withTraits(traits: .traitItalic)
     }
 
     /// 指定された特性を適用したフォントを返す
@@ -32,7 +32,7 @@ extension UIFont {
 
     /// フォントサイズを調整
     func withSize(_ size: CGFloat) -> UIFont {
-        return UIFont(descriptor: fontDescriptor, size: size)
+        UIFont(descriptor: fontDescriptor, size: size)
     }
 
     /// フォントウェイトを変更
@@ -47,17 +47,17 @@ extension UIFont {
 
     /// フォントがボールドかどうかを判定
     var isBold: Bool {
-        return fontDescriptor.symbolicTraits.contains(.traitBold)
+        fontDescriptor.symbolicTraits.contains(.traitBold)
     }
 
     /// フォントがイタリックかどうかを判定
     var isItalic: Bool {
-        return fontDescriptor.symbolicTraits.contains(.traitItalic)
+        fontDescriptor.symbolicTraits.contains(.traitItalic)
     }
 
     /// フォントファミリー名を取得
     var familyName: String {
-        return fontDescriptor.object(forKey: .family) as? String ?? ""
+        fontDescriptor.object(forKey: .family) as? String ?? ""
     }
 
     // MARK: - システムフォント
@@ -65,41 +65,41 @@ extension UIFont {
     /// ヘッドラインフォント
     static func headline(size: CGFloat = 17) -> UIFont {
         if #available(iOS 13.0, *) {
-            return UIFont.systemFont(ofSize: size, weight: .semibold).withTraits(traits: [])
+            UIFont.systemFont(ofSize: size, weight: .semibold).withTraits(traits: [])
         } else {
-            return UIFont.systemFont(ofSize: size, weight: .semibold)
+            UIFont.systemFont(ofSize: size, weight: .semibold)
         }
     }
 
     /// サブヘッドラインフォント
     static func subheadline(size: CGFloat = 15) -> UIFont {
         if #available(iOS 13.0, *) {
-            return UIFont.systemFont(ofSize: size, weight: .medium).withTraits(traits: [])
+            UIFont.systemFont(ofSize: size, weight: .medium).withTraits(traits: [])
         } else {
-            return UIFont.systemFont(ofSize: size, weight: .medium)
+            UIFont.systemFont(ofSize: size, weight: .medium)
         }
     }
 
     /// ボディテキストフォント
     static func body(size: CGFloat = 17) -> UIFont {
-        return UIFont.systemFont(ofSize: size)
+        UIFont.systemFont(ofSize: size)
     }
 
     /// キャプションフォント
     static func caption(size: CGFloat = 12) -> UIFont {
-        return UIFont.systemFont(ofSize: size, weight: .light)
+        UIFont.systemFont(ofSize: size, weight: .light)
     }
 
     // MARK: - フォント管理
 
     /// フォントファミリーに属するすべてのフォント名を取得
     static func fontNames(forFamily family: String) -> [String] {
-        return UIFont.fontNames(forFamilyName: family)
+        UIFont.fontNames(forFamilyName: family)
     }
 
     /// 指定されたフォント名が有効かどうかを判定
     static func isValidFont(name: String) -> Bool {
-        return UIFont(name: name, size: 12) != nil
+        UIFont(name: name, size: 12) != nil
     }
 
     /// システムで利用可能なすべてのフォントファミリーを取得し、辞書形式で返す
@@ -133,27 +133,27 @@ extension UIFont {
     struct AppFonts {
         // タイトル用
         func title(size: CGFloat = 24) -> UIFont {
-            return UIFont.boldSystemFont(ofSize: size)
+            UIFont.boldSystemFont(ofSize: size)
         }
 
         // 見出し用
         func heading(size: CGFloat = 18) -> UIFont {
-            return UIFont.boldSystemFont(ofSize: size)
+            UIFont.boldSystemFont(ofSize: size)
         }
 
         // 本文用
         func body(size: CGFloat = 16) -> UIFont {
-            return UIFont.systemFont(ofSize: size)
+            UIFont.systemFont(ofSize: size)
         }
 
         // 強調用
         func emphasis(size: CGFloat = 16) -> UIFont {
-            return UIFont.italicSystemFont(ofSize: size)
+            UIFont.italicSystemFont(ofSize: size)
         }
 
         // 小さいテキスト用
         func small(size: CGFloat = 12) -> UIFont {
-            return UIFont.systemFont(ofSize: size, weight: .light)
+            UIFont.systemFont(ofSize: size, weight: .light)
         }
 
         // ロゴフォント - デフォルトはヘルベチカ

@@ -145,9 +145,7 @@ final class ImageAdjustmentViewModel: ObservableObject {
 
     /// トーンカーブの更新（プレビュー + 最終品質の2段階処理, RenderSchedulerを利用）
     func updateToneCurveData(_ newData: ToneCurveData) {
-        guard let imageElement else { return }
-
-        guard imageRenderRefreshUseCase.applyToneCurvePreview(
+        guard let imageElement, imageRenderRefreshUseCase.applyToneCurvePreview(
             newData,
             to: imageElement,
             renderSessions: renderSessions
@@ -183,7 +181,7 @@ final class ImageAdjustmentViewModel: ObservableObject {
             (color != nil && imageElement.tintColor != nil && imageElement.tintColor!.isEqual(color!))
         let intensityEqual = imageElement.tintIntensity == intensity
 
-        if colorEqual && intensityEqual { return }
+        if colorEqual, intensityEqual { return }
 
         let oldColor = imageElement.tintColor
         let oldIntensity = imageElement.tintIntensity

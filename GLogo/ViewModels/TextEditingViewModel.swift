@@ -79,7 +79,7 @@ final class TextEditingViewModel: ObservableObject {
     /// フォントの更新
     func updateFont(name: String, size: CGFloat) {
         guard let textElement else { return }
-        if textElement.fontName == name && textElement.fontSize == size { return }
+        if textElement.fontName == name, textElement.fontSize == size { return }
         editor.updateFont(textElement, fontName: name, fontSize: size)
     }
 
@@ -112,7 +112,7 @@ final class TextEditingViewModel: ObservableObject {
         let startState = textFontStartState ?? (name: textElement.fontName, size: textElement.fontSize)
         textFontStartState = nil
 
-        if startState.name == textElement.fontName && startState.size == textElement.fontSize { return }
+        if startState.name == textElement.fontName, startState.size == textElement.fontSize { return }
         editor.updateFont(
             textElement,
             oldFontName: startState.name,
@@ -296,15 +296,14 @@ final class TextEditingViewModel: ObservableObject {
             return
         }
 
-        let startState: (offset: CGSize, blurRadius: CGFloat)
-        if let cachedState = textShadowStartState, cachedState.index == index {
-            startState = (offset: cachedState.offset, blurRadius: cachedState.blurRadius)
+        let startState: (offset: CGSize, blurRadius: CGFloat) = if let cachedState = textShadowStartState, cachedState.index == index {
+            (offset: cachedState.offset, blurRadius: cachedState.blurRadius)
         } else {
-            startState = (offset: shadowEffect.offset, blurRadius: shadowEffect.blurRadius)
+            (offset: shadowEffect.offset, blurRadius: shadowEffect.blurRadius)
         }
         textShadowStartState = nil
 
-        if startState.offset == shadowEffect.offset && startState.blurRadius == shadowEffect.blurRadius {
+        if startState.offset == shadowEffect.offset, startState.blurRadius == shadowEffect.blurRadius {
             return
         }
 
@@ -433,7 +432,7 @@ final class TextEditingViewModel: ObservableObject {
         let oldEndColor = gradientEffect.endColor
 
         // 変更がなければスキップ
-        if oldStartColor.isEqual(startColor) && oldEndColor.isEqual(endColor) { return }
+        if oldStartColor.isEqual(startColor), oldEndColor.isEqual(endColor) { return }
 
         gradientEffect.startColor = startColor
         gradientEffect.endColor = endColor

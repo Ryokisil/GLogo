@@ -187,7 +187,7 @@ class ImageElement: LogoElement {
 
     /// ベース画像かどうか
     var isBaseImage: Bool {
-        return imageRole == .base
+        imageRole == .base
     }
 
     /// 編集履歴
@@ -291,7 +291,7 @@ class ImageElement: LogoElement {
 
     /// 要素の種類
     override var type: LogoElementType {
-        return .image
+        .image
     }
 
     /// ローカル保存用Imageのエンコードキー

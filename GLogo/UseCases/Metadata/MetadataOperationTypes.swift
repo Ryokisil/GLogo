@@ -78,29 +78,29 @@ enum MetadataError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidData:
-            return "メタデータが無効です。"
+            "メタデータが無効です。"
         case .extractionFailed:
-            return "メタデータの抽出に失敗しました。"
+            "メタデータの抽出に失敗しました。"
         case .saveFailed:
-            return "メタデータの保存に失敗しました。"
+            "メタデータの保存に失敗しました。"
         case .operationNotFound:
-            return "指定された操作が見つかりません。"
+            "指定された操作が見つかりません。"
         case .historyCorrupted:
-            return "編集履歴が破損しています。"
+            "編集履歴が破損しています。"
         case .unsupportedField:
-            return "サポートされていないフィールドです。"
+            "サポートされていないフィールドです。"
         case .assetNotFound:
-            return "対応する写真アセットが見つかりません。"
+            "対応する写真アセットが見つかりません。"
         case .authorizationDenied:
-            return "写真ライブラリへのアクセス権限がありません。"
+            "写真ライブラリへのアクセス権限がありません。"
         case .imageDataNotAvailable:
-            return "画像データを取得できません。"
+            "画像データを取得できません。"
         case .metadataApplicationFailed:
-            return "メタデータの適用に失敗しました。"
+            "メタデータの適用に失敗しました。"
         case .readOnlyAsset:
-            return "写真は読み取り専用です。アプリ内のみメタデータを保存しました。"
+            "写真は読み取り専用です。アプリ内のみメタデータを保存しました。"
         case let .partialSuccess(code):
-            return "元の写真への書き込みは失敗しましたが、アプリ内にメタデータは保存されました。(エラーコード: \(code))"
+            "元の写真への書き込みは失敗しましたが、アプリ内にメタデータは保存されました。(エラーコード: \(code))"
         }
     }
 }

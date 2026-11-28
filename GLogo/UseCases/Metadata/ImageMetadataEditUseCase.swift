@@ -35,13 +35,12 @@ struct ImageMetadataEditUseCase {
         guard let identifier = imageElement.originalImageIdentifier else { return }
 
         // 値の有無の変化から操作種別を決める。履歴の巻き戻しはこの種別に従う。
-        let operationType: MetadataEditOperationType
-        if oldValue == nil && newValue != nil {
-            operationType = .restore
-        } else if oldValue != nil && newValue == nil {
-            operationType = .delete
+        let operationType: MetadataEditOperationType = if oldValue == nil, newValue != nil {
+            .restore
+        } else if oldValue != nil, newValue == nil {
+            .delete
         } else {
-            operationType = .edit
+            .edit
         }
 
         var metadata = imageElement.metadata ?? ImageMetadata()

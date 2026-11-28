@@ -107,11 +107,10 @@ class BackgroundBlurMaskEditViewModel: ObservableObject, MaskEditingViewModeling
         self.state = initialState
 
         // 初期マスクの設定
-        let initialMask: UIImage
-        if let maskData = initialMaskData, let mask = UIImage(data: maskData) {
-            initialMask = manualBackgroundBlurUseCase.makeEditingMask(from: mask, for: originalImage)
+        let initialMask: UIImage = if let maskData = initialMaskData, let mask = UIImage(data: maskData) {
+            manualBackgroundBlurUseCase.makeEditingMask(from: mask, for: originalImage)
         } else {
-            initialMask = useCase.createInitialMask(for: originalImage)
+            useCase.createInitialMask(for: originalImage)
         }
         self.state.maskImage = initialMask
         self.state.baseMaskImage = initialMask

@@ -141,10 +141,8 @@ struct EditorCanvasContainerView: View {
                         DispatchQueue.main.async {
                             // まず最前面をヒットテスト
                             if let primary = hitTestElement(at: globalPoint, in: viewModel.project.elements) {
-                                if let selected = viewModel.selectedElement {
-                                    if primary.id == selected.id {
-                                        return // 同じ要素なら切り替えない
-                                    }
+                                if let selected = viewModel.selectedElement, primary.id == selected.id {
+                                    return // 同じ要素なら切り替えない
                                 }
                                 viewModel.selectElement(primary)
                             } else {

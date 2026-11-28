@@ -19,31 +19,31 @@ private enum EffectsControl: String, CaseIterable, Identifiable {
     /// ローカライズ済みの表示タイトル
     var title: LocalizedStringKey {
         switch self {
-        case .vignette: return "effects.control.vignette"
-        case .bloom: return "effects.control.bloom"
-        case .grain: return "effects.control.grain"
-        case .fade: return "effects.control.fade"
-        case .chromaticAberration: return "effects.control.aberration"
+        case .vignette: "effects.control.vignette"
+        case .bloom: "effects.control.bloom"
+        case .grain: "effects.control.grain"
+        case .fade: "effects.control.fade"
+        case .chromaticAberration: "effects.control.aberration"
         }
     }
 
     var systemImageName: String {
         switch self {
-        case .vignette: return "circle.dashed.inset.filled"
-        case .bloom: return "sparkles"
-        case .grain: return "square.grid.3x3.fill"
-        case .fade: return "camera.aperture"
-        case .chromaticAberration: return "camera.macro"
+        case .vignette: "circle.dashed.inset.filled"
+        case .bloom: "sparkles"
+        case .grain: "square.grid.3x3.fill"
+        case .fade: "camera.aperture"
+        case .chromaticAberration: "camera.macro"
         }
     }
 
     var key: ImageAdjustmentKey {
         switch self {
-        case .vignette: return .vignette
-        case .bloom: return .bloom
-        case .grain: return .grain
-        case .fade: return .fade
-        case .chromaticAberration: return .chromaticAberration
+        case .vignette: .vignette
+        case .bloom: .bloom
+        case .grain: .grain
+        case .fade: .fade
+        case .chromaticAberration: .chromaticAberration
         }
     }
 
@@ -61,17 +61,17 @@ private enum EffectsCategory: String, CaseIterable, Identifiable {
 
     var title: LocalizedStringKey {
         switch self {
-        case .light: return "effects.category.light"
-        case .film: return "effects.category.film"
-        case .lens: return "effects.category.lens"
+        case .light: "effects.category.light"
+        case .film: "effects.category.film"
+        case .lens: "effects.category.lens"
         }
     }
 
     var controls: [EffectsControl] {
         switch self {
-        case .light: return [.vignette, .bloom]
-        case .film: return [.grain, .fade]
-        case .lens: return [.chromaticAberration]
+        case .light: [.vignette, .bloom]
+        case .film: [.grain, .fade]
+        case .lens: [.chromaticAberration]
         }
     }
 }

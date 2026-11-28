@@ -181,7 +181,7 @@ final class FilterAdjustSeparationTests: XCTestCase {
     @discardableResult
     private func waitUntil(timeout: TimeInterval, condition: () -> Bool) -> Bool {
         let deadline = Date().addingTimeInterval(timeout)
-        while !condition() && Date() < deadline {
+        while !condition(), Date() < deadline {
             RunLoop.main.run(until: Date().addingTimeInterval(0.01))
         }
         return condition()

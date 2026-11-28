@@ -22,11 +22,11 @@ private enum AIToolsTab: String, CaseIterable, Identifiable {
     var title: LocalizedStringKey {
         switch self {
         case .backgroundRemoval:
-            return "aiTools.tab.backgroundRemove"
+            "aiTools.tab.backgroundRemove"
         case .backgroundBlur:
-            return "aiTools.tab.backgroundBlur"
+            "aiTools.tab.backgroundBlur"
         case .upscale:
-            return "aiTools.tab.enhance"
+            "aiTools.tab.enhance"
         }
     }
 }
@@ -306,7 +306,7 @@ struct AIToolsPanelView: View {
                     .font(.footnote)
                     .foregroundColor(.red)
                     .fixedSize(horizontal: false, vertical: true)
-            } else if hasSelectedImage && !viewModel.canRequestUpscale {
+            } else if hasSelectedImage, !viewModel.canRequestUpscale {
                 Text("aiTools.enhance.alreadyApplied")
                     .font(.footnote)
                     .foregroundColor(.secondary)

@@ -56,7 +56,7 @@ class MonotonicCubicInterpolator {
             let p0 = points[i]
             let p1 = points[i + 1]
 
-            if input >= p0.input && input <= p1.input {
+            if input >= p0.input, input <= p1.input {
                 // Hermite補間を実行
                 return hermiteInterpolate(
                     input: input,
@@ -177,8 +177,6 @@ class MonotonicCubicInterpolator {
         let h11 = t3 - t2 // (t³ - t²)
 
         // Hermite補間の式
-        let result = h00 * y0 + h10 * h * m0 + h01 * y1 + h11 * h * m1
-
-        return result
+        return h00 * y0 + h10 * h * m0 + h01 * y1 + h11 * h * m1
     }
 }

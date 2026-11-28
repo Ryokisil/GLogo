@@ -104,11 +104,10 @@ struct ImagePreviewView: View {
         let imageAspect = imageSize.width / imageSize.height
         let containerAspect = containerSize.width / containerSize.height
 
-        var displaySize: CGSize
-        if imageAspect > containerAspect {
-            displaySize = CGSize(width: containerSize.width, height: containerSize.width / imageAspect)
+        var displaySize = if imageAspect > containerAspect {
+            CGSize(width: containerSize.width, height: containerSize.width / imageAspect)
         } else {
-            displaySize = CGSize(width: containerSize.height * imageAspect, height: containerSize.height)
+            CGSize(width: containerSize.height * imageAspect, height: containerSize.height)
         }
 
         let displayOrigin = CGPoint(

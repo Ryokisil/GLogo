@@ -296,7 +296,7 @@ final class ProjectStorage: Sendable {
 
     /// プロジェクトIDからファイルURLを取得
     private func url(for projectId: UUID) -> URL {
-        return projectDirectoryURL.appendingPathComponent("\(projectId.uuidString).json")
+        projectDirectoryURL.appendingPathComponent("\(projectId.uuidString).json")
     }
 
     /// URLからプロジェクトを読み込み

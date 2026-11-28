@@ -70,7 +70,7 @@ actor CoreMLUpscaler {
                 // クロージャはローカルな processor が同期実行するため循環参照にならない。
                 // actor に隔離された self を維持して、各タイルも同じ実行領域で推論する。
                 renderer: { tileImage in
-                    return try self.runPrediction(
+                    try self.runPrediction(
                         tileImage,
                         model: model,
                         interface: interface
@@ -641,11 +641,7 @@ private struct CoreMLImageModelInterface {
     init?(model: MLModel) {
         guard let input = model.modelDescription.inputDescriptionsByName.first(where: {
             $0.value.type == .image
-        }) else {
-            return nil
-        }
-
-        guard let output = model.modelDescription.outputDescriptionsByName.first(where: {
+        }), let output = model.modelDescription.outputDescriptionsByName.first(where: {
             $0.value.type == .image || $0.value.type == .multiArray
         }) else {
             return nil

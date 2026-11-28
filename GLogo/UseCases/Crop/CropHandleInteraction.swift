@@ -13,14 +13,14 @@ struct CropHandleInteractionUseCase {
 
     func handlePosition(for type: CropHandleType, cropRect: CGRect) -> CGPoint {
         switch type {
-        case .topLeft: return CGPoint(x: cropRect.minX, y: cropRect.minY)
-        case .topCenter: return CGPoint(x: cropRect.midX, y: cropRect.minY)
-        case .topRight: return CGPoint(x: cropRect.maxX, y: cropRect.minY)
-        case .middleLeft: return CGPoint(x: cropRect.minX, y: cropRect.midY)
-        case .middleRight: return CGPoint(x: cropRect.maxX, y: cropRect.midY)
-        case .bottomLeft: return CGPoint(x: cropRect.minX, y: cropRect.maxY)
-        case .bottomCenter: return CGPoint(x: cropRect.midX, y: cropRect.maxY)
-        case .bottomRight: return CGPoint(x: cropRect.maxX, y: cropRect.maxY)
+        case .topLeft: CGPoint(x: cropRect.minX, y: cropRect.minY)
+        case .topCenter: CGPoint(x: cropRect.midX, y: cropRect.minY)
+        case .topRight: CGPoint(x: cropRect.maxX, y: cropRect.minY)
+        case .middleLeft: CGPoint(x: cropRect.minX, y: cropRect.midY)
+        case .middleRight: CGPoint(x: cropRect.maxX, y: cropRect.midY)
+        case .bottomLeft: CGPoint(x: cropRect.minX, y: cropRect.maxY)
+        case .bottomCenter: CGPoint(x: cropRect.midX, y: cropRect.maxY)
+        case .bottomRight: CGPoint(x: cropRect.maxX, y: cropRect.maxY)
         }
     }
 

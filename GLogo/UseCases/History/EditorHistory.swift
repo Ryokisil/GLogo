@@ -103,12 +103,12 @@ class EditorHistory {
 
     /// アンドゥ可能かどうか
     var canUndo: Bool {
-        return !eventStack.isEmpty
+        !eventStack.isEmpty
     }
 
     /// リドゥ可能かどうか
     var canRedo: Bool {
-        return !undoneEventStack.isEmpty
+        !undoneEventStack.isEmpty
     }
 
     /// 履歴をクリア
@@ -121,17 +121,17 @@ class EditorHistory {
 
     /// アンドゥスタックの深さ（履歴の数）
     var undoCount: Int {
-        return eventStack.count
+        eventStack.count
     }
 
     /// リドゥスタックの深さ
     var redoCount: Int {
-        return undoneEventStack.count
+        undoneEventStack.count
     }
 
     /// 履歴の説明を取得（UIに表示可能）
     func getHistoryDescriptions() -> [String] {
-        return eventStack.map(\.description)
+        eventStack.map(\.description)
     }
 
     /// イベントが示す失効を、適用したプロジェクトで要素のインスタンスへ解決して、管理役に求める。

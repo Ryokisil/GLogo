@@ -20,9 +20,9 @@ enum TextAlignment: Int, Codable {
     /// UIKitのNSTextAlignmentに変換
     var nsTextAlignment: NSTextAlignment {
         switch self {
-        case .left: return .left
-        case .center: return .center
-        case .right: return .right
+        case .left: .left
+        case .center: .center
+        case .right: .right
         }
     }
 }
@@ -423,12 +423,12 @@ class TextElement: LogoElement, ContextDrawable {
 
     /// 要素の種類
     override var type: LogoElementType {
-        return .text
+        .text
     }
 
     /// フォントの取得
     var font: UIFont {
-        return UIFont(name: fontName, size: fontSize) ?? UIFont.systemFont(ofSize: fontSize)
+        UIFont(name: fontName, size: fontSize) ?? UIFont.systemFont(ofSize: fontSize)
     }
 
     /// エンコード用のコーディングキー
@@ -702,9 +702,7 @@ class TextElement: LogoElement, ContextDrawable {
         let scale = max(scaleX, scaleY, 1.0)
         let maskWidth = Int(drawRect.width * scale)
         let maskHeight = Int(drawRect.height * scale)
-        guard maskWidth > 0, maskHeight > 0 else { return }
-
-        guard let maskContext = CGContext(
+        guard maskWidth > 0, maskHeight > 0, let maskContext = CGContext(
             data: nil,
             width: maskWidth,
             height: maskHeight,

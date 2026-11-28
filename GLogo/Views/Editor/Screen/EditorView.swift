@@ -16,8 +16,8 @@ enum ActiveSheet: Identifiable {
 
     var id: String {
         switch self {
-        case .imagePicker: return "imagePicker"
-        case .imageCrop: return "imageCrop"
+        case .imagePicker: "imagePicker"
+        case .imageCrop: "imageCrop"
         }
     }
 }

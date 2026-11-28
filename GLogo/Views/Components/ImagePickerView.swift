@@ -108,10 +108,8 @@ struct PhotoPicker: UIViewControllerRepresentable {
 
         func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
             var assetIdentifier: String?
-            if #available(iOS 15.0, *) {
-                if let identifier = results.first?.assetIdentifier {
-                    assetIdentifier = identifier
-                }
+            if #available(iOS 15.0, *), let identifier = results.first?.assetIdentifier {
+                assetIdentifier = identifier
             }
 
             handlePickedItemProvider(

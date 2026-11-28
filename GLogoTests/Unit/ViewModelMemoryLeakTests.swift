@@ -15,7 +15,7 @@ final class ViewModelMemoryLeakTests: XCTestCase {
     @MainActor
     func testEditorViewModelDoesNotLeak() {
         assertNoMemoryLeak {
-            return EditorViewModel()
+            EditorViewModel()
         }
     }
 

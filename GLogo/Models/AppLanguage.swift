@@ -30,9 +30,9 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     /// 個別言語は常にその言語の自称表記で返します。
     var displayName: String {
         switch self {
-        case .system: return String(localized: "settings.language.system")
-        case .english: return "English"
-        case .japanese: return "日本語"
+        case .system: String(localized: "settings.language.system")
+        case .english: "English"
+        case .japanese: "日本語"
         }
     }
 

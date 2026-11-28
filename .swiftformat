@@ -19,6 +19,6 @@
 --disable wrapPropertyBodies,wrapFunctionBodies,wrapIfStatementBodies,wrapLoopBodies,redundantSelf,docComments,trailingCommas
 
 # コードに手を入れる規則。入れるかは規則ごとに、テストと一緒に別の変更で判断する（2026-11-28 時点で保留）
---disable andOperator,conditionalAssignment,contentBuilder,enumNamespaces,nestedIf,opaqueGenericParameters,redundantReturn,redundantSwiftUIGroup,redundantVariable,repeatedGuard,unusedArguments
+--disable contentBuilder,enumNamespaces,opaqueGenericParameters,redundantSwiftUIGroup,unusedArguments
 # テストのコードに手を入れる規則（同じく保留）
 --disable noForceUnwrapInTests,redundantAsync,redundantThrows

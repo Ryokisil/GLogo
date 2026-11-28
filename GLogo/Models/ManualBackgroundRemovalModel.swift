@@ -19,9 +19,9 @@ enum RemovalMode: String, CaseIterable {
     var localizationKey: String {
         switch self {
         case .erase:
-            return "manualRemoval.mode.remove"
+            "manualRemoval.mode.remove"
         case .restore:
-            return "manualRemoval.mode.restore"
+            "manualRemoval.mode.restore"
         }
     }
 }
@@ -54,12 +54,12 @@ struct ManualBackgroundRemovalState {
 
     /// undoが可能かどうか
     var canUndo: Bool {
-        return historyIndex > 0
+        historyIndex > 0
     }
 
     /// redoが可能かどうか
     var canRedo: Bool {
-        return historyIndex < history.count - 1
+        historyIndex < history.count - 1
     }
 
     /// プレビューモード（true=編集結果、false=元画像）

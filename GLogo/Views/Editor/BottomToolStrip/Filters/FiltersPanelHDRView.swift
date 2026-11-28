@@ -39,11 +39,11 @@ struct FiltersPanelHDRView: View {
     private var filteredPresets: [FilterPreset] {
         switch selectedSection {
         case .favorites:
-            return HDRFilterCatalog.allPresets.filter { favoriteIds.contains($0.id) }
+            HDRFilterCatalog.allPresets.filter { favoriteIds.contains($0.id) }
         case .all:
-            return HDRFilterCatalog.allPresets
+            HDRFilterCatalog.allPresets
         case let .category(cat):
-            return HDRFilterCatalog.presets(for: cat)
+            HDRFilterCatalog.presets(for: cat)
         }
     }
 
@@ -113,7 +113,7 @@ struct FiltersPanelHDRView: View {
 
     private var presetCardsSection: some View {
         Group {
-            if filteredPresets.isEmpty && selectedSection == .favorites {
+            if filteredPresets.isEmpty, selectedSection == .favorites {
                 Text("filters.favorites.empty")
                     .font(.subheadline)
                     .foregroundColor(.secondary)

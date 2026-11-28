@@ -260,13 +260,13 @@ struct ToneCurveView: View {
     private func channelColor(for channel: ToneCurveChannel) -> Color {
         switch channel {
         case .rgb:
-            return Color.gray
+            Color.gray
         case .red:
-            return Color.red
+            Color.red
         case .green:
-            return Color.green
+            Color.green
         case .blue:
-            return Color.blue
+            Color.blue
         }
     }
 }

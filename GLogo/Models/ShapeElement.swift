@@ -76,7 +76,7 @@ class ShapeElement: LogoElement, ContextDrawable {
 
     /// 要素の種類
     override var type: LogoElementType {
-        return .shape
+        .shape
     }
 
     /// エンコード用のコーディングキー
@@ -271,7 +271,7 @@ class ShapeElement: LogoElement, ContextDrawable {
 
     /// カスタムポイントをサイズに合わせてスケーリング
     private func scalePoint(_ point: CGPoint) -> CGPoint {
-        return CGPoint(x: point.x * size.width, y: point.y * size.height)
+        CGPoint(x: point.x * size.width, y: point.y * size.height)
     }
 
     /// グラデーションを描画
@@ -361,7 +361,7 @@ class ShapeElement: LogoElement, ContextDrawable {
         }
 
         // 図形の枠線
-        if strokeMode != .none && strokeWidth > 0 {
+        if strokeMode != .none, strokeWidth > 0 {
             context.saveGState()
 
             strokeColor.setStroke()

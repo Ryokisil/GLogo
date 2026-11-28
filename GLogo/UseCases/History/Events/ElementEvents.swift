@@ -7,7 +7,7 @@ struct ElementAddedEvent: EditorEvent {
     let element: LogoElement
 
     var description: String {
-        return "\(element.name)を追加しました"
+        "\(element.name)を追加しました"
     }
 
     func apply(to project: LogoProject) {
@@ -25,7 +25,7 @@ struct ElementRemovedEvent: EditorEvent {
     let index: Int
 
     var description: String {
-        return "\(element.name)を削除しました"
+        "\(element.name)を削除しました"
     }
 
     func apply(to project: LogoProject) {
@@ -46,7 +46,7 @@ struct ElementRotatedEvent: EditorEvent {
     let newRotation: CGFloat
 
     var description: String {
-        return "要素を回転しました"
+        "要素を回転しました"
     }
 
     func apply(to project: LogoProject) {

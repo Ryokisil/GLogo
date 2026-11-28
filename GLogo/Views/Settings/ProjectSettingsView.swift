@@ -180,8 +180,8 @@ struct ProjectSettingsView: View {
     /// 入力が有効かどうかを検証
     private func hasValidInput() -> Bool {
         guard !projectName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-              let width = Int(canvasWidth), width >= 100 && width <= 5000,
-              let height = Int(canvasHeight), height >= 100 && height <= 5000
+              let width = Int(canvasWidth), width >= 100, width <= 5000,
+              let height = Int(canvasHeight), height >= 100, height <= 5000
         else {
             return false
         }

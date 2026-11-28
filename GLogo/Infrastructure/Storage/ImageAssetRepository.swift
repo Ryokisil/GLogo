@@ -32,8 +32,7 @@ final class ImageAssetRepository: EditingImageLoading, Sendable {
 
             let mp = (original.size.width * original.size.height) / 1_000_000.0
             if mp > highResThresholdMP {
-                let resized = resizeImage(original, targetLongSide: proxyTargetLongSide)
-                return resized
+                return resizeImage(original, targetLongSide: proxyTargetLongSide)
             }
             return original
         }

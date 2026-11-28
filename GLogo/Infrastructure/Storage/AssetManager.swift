@@ -234,7 +234,7 @@ final class AssetManager: @unchecked Sendable {
 
     /// キャッシュキーを生成
     private func cacheKey(for name: String, type: AssetType) -> String {
-        return "\(type.rawValue)_\(name)"
+        "\(type.rawValue)_\(name)"
     }
 
     /// メモリキャッシュをクリア

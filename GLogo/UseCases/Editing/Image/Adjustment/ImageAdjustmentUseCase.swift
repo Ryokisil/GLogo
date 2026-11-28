@@ -64,11 +64,10 @@ final class ImageAdjustmentUseCase {
         let startValue = startValues[key] ?? finalValue
         startValues[key] = nil
 
-        let event: EditorEvent?
-        if startValue != finalValue {
-            event = descriptor.eventFactory(imageElement, startValue, finalValue)
+        let event: EditorEvent? = if startValue != finalValue {
+            descriptor.eventFactory(imageElement, startValue, finalValue)
         } else {
-            event = nil
+            nil
         }
 
         return ImageAdjustmentCommitPlan(

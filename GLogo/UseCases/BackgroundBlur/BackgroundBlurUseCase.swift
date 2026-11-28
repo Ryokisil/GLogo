@@ -75,15 +75,14 @@ struct BackgroundBlurUseCase {
             newMaskData: nil
         )
 
-        let radiusEvent: ImageBackgroundBlurRadiusChangedEvent?
-        if oldRadius != 0 {
-            radiusEvent = ImageBackgroundBlurRadiusChangedEvent(
+        let radiusEvent: ImageBackgroundBlurRadiusChangedEvent? = if oldRadius != 0 {
+            ImageBackgroundBlurRadiusChangedEvent(
                 elementId: imageElement.id,
                 oldRadius: oldRadius,
                 newRadius: 0
             )
         } else {
-            radiusEvent = nil
+            nil
         }
 
         return BackgroundBlurUpdatePlan(maskEvent: maskEvent, radiusEvent: radiusEvent)
@@ -114,15 +113,14 @@ struct BackgroundBlurUseCase {
         )
 
         let shouldApplyDefaultRadius = maskData != nil && oldRadius == 0
-        let radiusEvent: ImageBackgroundBlurRadiusChangedEvent?
-        if shouldApplyDefaultRadius {
-            radiusEvent = ImageBackgroundBlurRadiusChangedEvent(
+        let radiusEvent: ImageBackgroundBlurRadiusChangedEvent? = if shouldApplyDefaultRadius {
+            ImageBackgroundBlurRadiusChangedEvent(
                 elementId: imageElement.id,
                 oldRadius: oldRadius,
                 newRadius: defaultRadiusWhenMissing
             )
         } else {
-            radiusEvent = nil
+            nil
         }
 
         return BackgroundBlurUpdatePlan(maskEvent: maskEvent, radiusEvent: radiusEvent)

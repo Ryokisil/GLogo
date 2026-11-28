@@ -88,7 +88,7 @@ struct EditorBottomPanelHostView: View {
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
 
-            if isTextPanelVisible && !viewModel.isEditingText {
+            if isTextPanelVisible, !viewModel.isEditingText {
                 TextPropertyPanelView(
                     viewModel: elementViewModel.textEditing,
                     onClose: {
