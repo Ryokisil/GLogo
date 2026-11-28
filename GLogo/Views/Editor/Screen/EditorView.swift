@@ -61,12 +61,12 @@ private struct EditorAlertState {
 /// エディタビュー - アプリのメインエディタ画面
 struct EditorView: View {
     // MARK: - プロパティ
-    
+
     @ObservedObject var viewModel: EditorViewModel
-    
+
     /// 選択要素の編集状態を保持するため、このビューが所有する。
     @StateObject private var elementViewModel: ElementViewModel
-    
+
     // MARK: - UI状態（グルーピング済み）
 
     @State private var uiState = EditorUIState()
@@ -92,9 +92,9 @@ struct EditorView: View {
     // MARK: - 永続化
 
     @AppStorage("hasSeenEditorIntro") private var hasSeenEditorIntro = false
-    
+
     // MARK: - イニシャライザ
-    
+
     init(viewModel: EditorViewModel) {
         self.viewModel = viewModel
         // 注入された EditorViewModel を使って要素編集用 StateObject を構築する。
@@ -106,37 +106,37 @@ struct EditorView: View {
             metadataStore: viewModel.dependencies.metadataStore
         ))
     }
-    
+
     // MARK: - ボディ
-    
+
     var body: some View {
         NavigationStack {
             GeometryReader { geometry in
                 // テキスト編集中（キーボード表示中）はサイズを固定して画像縮小を防止
                 let effectiveSize = viewModel.isEditingText ? stableCanvasSize : geometry.size
                 EditorCanvasContainerView(
-                        viewModel: viewModel,
-                        elementViewModel: elementViewModel,
-                        showGrid: uiState.showGrid,
-                        snapToGrid: uiState.snapToGrid,
-                        activeSheet: $activeSheet,
-                        onShowConfirmation: showConfirmation,
-                        onOpenAppSettings: openAppSettings
-                    )
-                    .frame(
-                        width: effectiveSize.width,
-                        height: effectiveSize.height
-                    )
-                    .onAppear {
-                        stableCanvasSize = geometry.size
-                        canvasViewportSize = geometry.size
+                    viewModel: viewModel,
+                    elementViewModel: elementViewModel,
+                    showGrid: uiState.showGrid,
+                    snapToGrid: uiState.snapToGrid,
+                    activeSheet: $activeSheet,
+                    onShowConfirmation: showConfirmation,
+                    onOpenAppSettings: openAppSettings
+                )
+                .frame(
+                    width: effectiveSize.width,
+                    height: effectiveSize.height
+                )
+                .onAppear {
+                    stableCanvasSize = geometry.size
+                    canvasViewportSize = geometry.size
+                }
+                .onChange(of: geometry.size) { oldSize, newSize in
+                    if !viewModel.isEditingText {
+                        stableCanvasSize = newSize
                     }
-                    .onChange(of: geometry.size) { oldSize, newSize in
-                        if !viewModel.isEditingText {
-                            stableCanvasSize = newSize
-                        }
-                        canvasViewportSize = newSize
-                    }
+                    canvasViewportSize = newSize
+                }
             }
             .toolbar(.hidden, for: .navigationBar)
             .safeAreaInset(edge: .top, spacing: 0) {
@@ -221,7 +221,7 @@ struct EditorView: View {
                             }
                         }
                     }
-                    
+
                 case .imageCrop(let image, let assetIdentifier):
                     ImageCropView(image: image) { croppedImage in
                         viewModel.addCroppedImageElement(image: croppedImage, assetIdentifier: assetIdentifier)
@@ -303,29 +303,29 @@ struct EditorView: View {
 
     private var isBottomToolStripHidden: Bool {
         uiState.selectedBottomTool == .adjust ||
-        uiState.selectedBottomTool == .frame ||
-        uiState.selectedBottomTool == .magicStudio ||
-        uiState.selectedBottomTool == .filters ||
-        uiState.selectedBottomTool == .effects ||
-        uiState.isTextPanelVisible ||
-        viewModel.isEditingText
+            uiState.selectedBottomTool == .frame ||
+            uiState.selectedBottomTool == .magicStudio ||
+            uiState.selectedBottomTool == .filters ||
+            uiState.selectedBottomTool == .effects ||
+            uiState.isTextPanelVisible ||
+            viewModel.isEditingText
     }
 
     private var isSystemOverlayHidden: Bool {
         uiState.selectedBottomTool == .adjust ||
-        uiState.selectedBottomTool == .frame ||
-        uiState.selectedBottomTool == .magicStudio ||
-        uiState.selectedBottomTool == .filters ||
-        uiState.selectedBottomTool == .effects ||
-        uiState.isTextPanelVisible
+            uiState.selectedBottomTool == .frame ||
+            uiState.selectedBottomTool == .magicStudio ||
+            uiState.selectedBottomTool == .filters ||
+            uiState.selectedBottomTool == .effects ||
+            uiState.isTextPanelVisible
     }
 
     private func isImagePropertyTool(_ tool: EditorBottomTool) -> Bool {
         tool == .adjust ||
-        tool == .frame ||
-        tool == .magicStudio ||
-        tool == .filters ||
-        tool == .effects
+            tool == .frame ||
+            tool == .magicStudio ||
+            tool == .filters ||
+            tool == .effects
     }
 
     private func shouldCollapseBottomTool(for selectedTool: EditorBottomTool) -> Bool {
@@ -392,9 +392,9 @@ struct EditorView: View {
             systemImageName: "square.and.arrow.down"
         )
     ]
-    
+
     // MARK: - アクション処理
-    
+
     /// 編集内容を自動判定で写真ライブラリへ保存
     private func saveToPhotoLibraryAuto() {
         viewModel.saveToPhotoLibrary { result in
@@ -405,7 +405,7 @@ struct EditorView: View {
             }
         }
     }
-    
+
     /// アラートを表示
     private func showAlert(title: LocalizedStringKey, message: LocalizedStringKey) {
         alertState.alertTitle = title
@@ -419,12 +419,12 @@ struct EditorView: View {
         alertState.confirmationAction = action
         alertState.isShowingConfirmation = true
     }
-    
+
     /// 選択された画像のリバートが可能かどうかを判断
     private func canRevert() -> Bool {
         viewModel.canRevertSelectedImageToInitialState()
     }
-    
+
     /// 選択された画像を初期状態に戻す
     private func revertSelectedImageToInitial() {
         viewModel.revertSelectedImageToInitialState()

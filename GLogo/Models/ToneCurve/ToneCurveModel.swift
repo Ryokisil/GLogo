@@ -23,7 +23,7 @@ struct CurvePoint: Codable, Equatable {
 
     /// イニシャライザ
     init(input: CGFloat, output: CGFloat) {
-        self.input = min(max(input, 0.0), 1.0)   // 0.0 〜 1.0 にクランプ
+        self.input = min(max(input, 0.0), 1.0) // 0.0 〜 1.0 にクランプ
         self.output = min(max(output, 0.0), 1.0) // 0.0 〜 1.0 にクランプ
     }
 
@@ -53,9 +53,9 @@ struct ToneCurveData: Codable, Equatable {
     init() {
         // 各チャンネルに3つの制御点を配置（シャドウ、中間、ハイライト）
         self.rgbPoints = [
-            CurvePoint.diagonal(at: 0.0),   // シャドウ（左下）
-            CurvePoint.diagonal(at: 0.5),   // 中間
-            CurvePoint.diagonal(at: 1.0)    // ハイライト（右上）
+            CurvePoint.diagonal(at: 0.0), // シャドウ（左下）
+            CurvePoint.diagonal(at: 0.5), // 中間
+            CurvePoint.diagonal(at: 1.0) // ハイライト（右上）
         ]
         self.redPoints = self.rgbPoints
         self.greenPoints = self.rgbPoints

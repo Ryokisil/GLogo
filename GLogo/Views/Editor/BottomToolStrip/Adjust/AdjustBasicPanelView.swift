@@ -35,102 +35,102 @@ private enum AdjustBasicControl: String, CaseIterable, Identifiable {
     /// ローカライズ済みの表示タイトル
     var title: LocalizedStringKey {
         switch self {
-        case .saturation:   return "adjust.control.saturation"
-        case .brightness:   return "adjust.control.brightness"
-        case .blur:         return "adjust.control.blur"
-        case .contrast:     return "adjust.control.contrast"
-        case .shadows:      return "adjust.control.shadows"
-        case .highlights:   return "adjust.control.highlights"
-        case .blacks:       return "adjust.control.blacks"
-        case .whites:       return "adjust.control.whites"
-        case .temperature:  return "adjust.control.temperature"
-        case .vibrance:     return "adjust.control.vibrance"
-        case .hue:          return "adjust.control.hue"
-        case .sharpness:    return "adjust.control.sharpness"
-        case .curve:        return "adjust.control.curve"
+        case .saturation: return "adjust.control.saturation"
+        case .brightness: return "adjust.control.brightness"
+        case .blur: return "adjust.control.blur"
+        case .contrast: return "adjust.control.contrast"
+        case .shadows: return "adjust.control.shadows"
+        case .highlights: return "adjust.control.highlights"
+        case .blacks: return "adjust.control.blacks"
+        case .whites: return "adjust.control.whites"
+        case .temperature: return "adjust.control.temperature"
+        case .vibrance: return "adjust.control.vibrance"
+        case .hue: return "adjust.control.hue"
+        case .sharpness: return "adjust.control.sharpness"
+        case .curve: return "adjust.control.curve"
         }
     }
 
     /// SF Symbol アイコン名
     var systemImageName: String {
         switch self {
-        case .saturation:  return "drop.fill"
-        case .brightness:  return "sun.max.fill"
-        case .blur:        return "aqi.medium"
-        case .contrast:    return "circle.lefthalf.filled"
-        case .shadows:     return "moon.fill"
-        case .highlights:  return "sun.min.fill"
-        case .blacks:      return "circle.bottomhalf.filled"
-        case .whites:      return "circle.tophalf.filled"
+        case .saturation: return "drop.fill"
+        case .brightness: return "sun.max.fill"
+        case .blur: return "aqi.medium"
+        case .contrast: return "circle.lefthalf.filled"
+        case .shadows: return "moon.fill"
+        case .highlights: return "sun.min.fill"
+        case .blacks: return "circle.bottomhalf.filled"
+        case .whites: return "circle.tophalf.filled"
         case .temperature: return "thermometer.medium"
-        case .vibrance:    return "sparkles"
-        case .hue:         return "paintpalette.fill"
-        case .sharpness:   return "scope"
-        case .curve:       return "chart.xyaxis.line"
+        case .vibrance: return "sparkles"
+        case .hue: return "paintpalette.fill"
+        case .sharpness: return "scope"
+        case .curve: return "chart.xyaxis.line"
         }
     }
 
     var key: ImageAdjustmentKey? {
         switch self {
-        case .saturation:   return .saturation
-        case .brightness:   return .brightness
-        case .blur:         return .gaussianBlur
-        case .contrast:     return .contrast
-        case .shadows:      return .shadows
-        case .highlights:   return .highlights
-        case .blacks:       return .blacks
-        case .whites:       return .whites
-        case .temperature:  return .temperature
-        case .vibrance:     return .vibrance
-        case .hue:          return .hue
-        case .sharpness:    return .sharpness
-        case .curve:        return nil
+        case .saturation: return .saturation
+        case .brightness: return .brightness
+        case .blur: return .gaussianBlur
+        case .contrast: return .contrast
+        case .shadows: return .shadows
+        case .highlights: return .highlights
+        case .blacks: return .blacks
+        case .whites: return .whites
+        case .temperature: return .temperature
+        case .vibrance: return .vibrance
+        case .hue: return .hue
+        case .sharpness: return .sharpness
+        case .curve: return nil
         }
     }
 
     var range: ClosedRange<CGFloat> {
         switch self {
-        case .saturation:   return 0...2
-        case .brightness:   return -0.5...0.5
-        case .blur:         return 0...10
-        case .contrast:     return 0.5...1.5
-        case .shadows:      return -1...1
-        case .highlights:   return -1...1
-        case .blacks:       return -1...1
-        case .whites:       return -1...1
-        case .temperature:  return -100...100
-        case .vibrance:     return -1...1
-        case .hue:          return -180...180
-        case .sharpness:    return 0...2
-        case .curve:        return 0...1
+        case .saturation: return 0 ... 2
+        case .brightness: return -0.5 ... 0.5
+        case .blur: return 0 ... 10
+        case .contrast: return 0.5 ... 1.5
+        case .shadows: return -1 ... 1
+        case .highlights: return -1 ... 1
+        case .blacks: return -1 ... 1
+        case .whites: return -1 ... 1
+        case .temperature: return -100 ... 100
+        case .vibrance: return -1 ... 1
+        case .hue: return -180 ... 180
+        case .sharpness: return 0 ... 2
+        case .curve: return 0 ... 1
         }
     }
 
     var step: CGFloat {
         switch self {
-        case .blur:         return 0.1
-        case .hue:          return 1
-        case .temperature:  return 1
-        case .curve:        return 0.01
-        default:            return 0.01
+        case .blur: return 0.1
+        case .hue: return 1
+        case .temperature: return 1
+        case .curve: return 0.01
+        default: return 0.01
         }
     }
 
     var defaultValue: CGFloat {
         switch self {
-        case .saturation:   return 1
-        case .brightness:   return 0
-        case .blur:         return 0
-        case .contrast:     return 1
-        case .shadows:      return 0
-        case .highlights:   return 0
-        case .blacks:       return 0
-        case .whites:       return 0
-        case .temperature:  return 0
-        case .vibrance:     return 0
-        case .hue:          return 0
-        case .sharpness:    return 0
-        case .curve:        return 0
+        case .saturation: return 1
+        case .brightness: return 0
+        case .blur: return 0
+        case .contrast: return 1
+        case .shadows: return 0
+        case .highlights: return 0
+        case .blacks: return 0
+        case .whites: return 0
+        case .temperature: return 0
+        case .vibrance: return 0
+        case .hue: return 0
+        case .sharpness: return 0
+        case .curve: return 0
         }
     }
 }
@@ -144,16 +144,16 @@ private enum AdjustControlCategory: String, CaseIterable, Identifiable {
 
     var title: LocalizedStringKey {
         switch self {
-        case .color:  return "adjust.category.color"
-        case .light:  return "adjust.category.light"
+        case .color: return "adjust.category.color"
+        case .light: return "adjust.category.light"
         case .detail: return "adjust.category.detail"
         }
     }
 
     var controls: [AdjustBasicControl] {
         switch self {
-        case .color:  return [.saturation, .vibrance, .temperature, .hue]
-        case .light:  return [.brightness, .contrast, .highlights, .shadows, .blacks, .whites]
+        case .color: return [.saturation, .vibrance, .temperature, .hue]
+        case .light: return [.brightness, .contrast, .highlights, .shadows, .blacks, .whites]
         case .detail: return [.sharpness, .blur, .curve]
         }
     }
@@ -386,7 +386,8 @@ struct AdjustBasicPanelView: View {
     private func valueForSelectedControl() -> CGFloat {
         guard let imageElement = viewModel.imageElement,
               let key = selectedControl.key,
-              let descriptor = ImageAdjustmentDescriptor.all[key] else {
+              let descriptor = ImageAdjustmentDescriptor.all[key]
+        else {
             return selectedControl.defaultValue
         }
         return imageElement[keyPath: descriptor.keyPath]
@@ -419,7 +420,8 @@ struct AdjustBasicPanelView: View {
     private func valueFor(_ control: AdjustBasicControl) -> CGFloat {
         guard let imageElement = viewModel.imageElement,
               let key = control.key,
-              let descriptor = ImageAdjustmentDescriptor.all[key] else {
+              let descriptor = ImageAdjustmentDescriptor.all[key]
+        else {
             return control.defaultValue
         }
         return imageElement[keyPath: descriptor.keyPath]

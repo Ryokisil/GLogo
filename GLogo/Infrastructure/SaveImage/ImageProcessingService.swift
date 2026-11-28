@@ -35,7 +35,8 @@ struct ImageProcessingService: ImageProcessing {
 
         let basePixelSize = baseImage.orientedPixelSize
         guard basePixelSize.width > 0, basePixelSize.height > 0,
-              baseElement.size.width > 0, baseElement.size.height > 0 else {
+              baseElement.size.width > 0, baseElement.size.height > 0
+        else {
             Self.logger.warning("合成保存に失敗: ベース画像サイズが無効")
             return nil
         }
@@ -104,7 +105,8 @@ struct ImageProcessingService: ImageProcessing {
         Dictionary(
             uniqueKeysWithValues: elements.compactMap { element in
                 guard let imageElement = element as? ImageElement,
-                      let highResImage = images.filteredImage(of: imageElement) else {
+                      let highResImage = images.filteredImage(of: imageElement)
+                else {
                     return nil
                 }
 
@@ -144,5 +146,4 @@ struct ImageProcessingService: ImageProcessing {
             renderSize: renderSize
         )
     }
-
 }

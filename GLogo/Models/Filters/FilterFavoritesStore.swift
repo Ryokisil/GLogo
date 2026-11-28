@@ -11,7 +11,6 @@ import Foundation
 
 /// フィルターお気に入りの永続管理
 struct FilterFavoritesStore {
-
     /// UserDefaults に保存する際のキー
     private static let defaultsKey = "filterFavoritePresetIds"
 

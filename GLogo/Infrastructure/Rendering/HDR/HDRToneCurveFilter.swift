@@ -118,9 +118,10 @@ class HDRToneCurveFilter {
     private static func applyCubeFilter(to ciImage: CIImage, curveData: ToneCurveData, quality: ToneCurveFilter.Quality) -> CIImage? {
         // すべてのカーブがデフォルト状態かチェック
         if isDefaultCurve(curveData.rgbPoints) &&
-           isDefaultCurve(curveData.redPoints) &&
-           isDefaultCurve(curveData.greenPoints) &&
-           isDefaultCurve(curveData.bluePoints) {
+            isDefaultCurve(curveData.redPoints) &&
+            isDefaultCurve(curveData.greenPoints) &&
+            isDefaultCurve(curveData.bluePoints)
+        {
             return ciImage
         }
 
@@ -175,9 +176,9 @@ class HDRToneCurveFilter {
         let blueIsDefault = isDefaultCurve(curveData.bluePoints)
 
         // 3D LUTを構築（Blue → Green → Red の順）
-        for blueIndex in 0..<dimension {
-            for greenIndex in 0..<dimension {
-                for redIndex in 0..<dimension {
+        for blueIndex in 0 ..< dimension {
+            for greenIndex in 0 ..< dimension {
+                for redIndex in 0 ..< dimension {
                     let r = Float(redIndex) / Float(dimension - 1)
                     let g = Float(greenIndex) / Float(dimension - 1)
                     let b = Float(blueIndex) / Float(dimension - 1)
@@ -237,7 +238,8 @@ class HDRToneCurveFilter {
         encoder.outputFormatting = .sortedKeys
 
         if let jsonData = try? encoder.encode(curveData),
-           let jsonString = String(data: jsonData, encoding: .utf8) {
+           let jsonString = String(data: jsonData, encoding: .utf8)
+        {
             return "hdr_\(jsonString.hashValue)_\(cubeDimension(for: quality))"
         }
 

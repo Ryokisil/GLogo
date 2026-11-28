@@ -66,7 +66,6 @@ class EditorHistory {
     /// - Returns: 巻き戻し対象が存在した場合は `true`。
     @discardableResult
     func undo() -> Bool {
-
         guard let project = project, let lastEvent = eventStack.popLast() else {
             return false
         }

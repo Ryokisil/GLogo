@@ -5,6 +5,7 @@
 import UIKit
 
 // MARK: - Image Element Builder
+
 struct ImageImportElementBuilder {
     private let elementFactory: ImageElementFactory
 

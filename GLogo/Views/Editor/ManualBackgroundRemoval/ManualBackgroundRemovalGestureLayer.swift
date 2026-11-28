@@ -19,7 +19,6 @@ struct ManualRemovalTargetOverlay<ViewModel: MaskEditingViewModeling>: View {
     let zoomScale: CGFloat
     /// 現在のパンオフセット
     let panOffset: CGSize
-    
 
     // 操作ポイント（ハンドル）の見た目と当たり判定
     private let handleOffset: CGFloat = 50

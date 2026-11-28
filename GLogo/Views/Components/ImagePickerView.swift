@@ -26,7 +26,7 @@ struct SelectedImageInfo {
     let url: URL?
     let phAsset: PHAsset?
     let metadata: ImageMetadata?
-    
+
     init(image: UIImage?, assetIdentifier: String? = nil, url: URL? = nil, phAsset: PHAsset? = nil, metadata: ImageMetadata? = nil) {
         self.image = image
         self.assetIdentifier = assetIdentifier
@@ -40,13 +40,13 @@ struct SelectedImageInfo {
 struct ImagePickerView: View {
     /// 選択終了時のコールバック
     var onSelect: (SelectedImageInfo) -> Void
-    
+
     /// ソースタイプ（デフォルトはフォトライブラリ）
     var source: ImagePickerSource = .photoLibrary
-    
+
     /// 表示制御フラグ
     @Environment(\.presentationMode) var presentationMode
-    
+
     var body: some View {
         Group {
             if source == .photoLibrary {
@@ -72,28 +72,28 @@ struct ImagePickerView: View {
 @available(iOS 14, *)
 struct PhotoPicker: UIViewControllerRepresentable {
     var onSelect: (SelectedImageInfo) -> Void
-    
+
     /// ソースタイプ（デフォルトはフォトライブラリ）
     var source: ImagePickerSource = .photoLibrary
-    
+
     func makeUIViewController(context: Context) -> PHPickerViewController {
         var config = PHPickerConfiguration(photoLibrary: PHPhotoLibrary.shared())
         config.filter = .images
         config.selectionLimit = 1
-        
+
         config.preferredAssetRepresentationMode = .current
-        
+
         let picker = PHPickerViewController(configuration: config)
         picker.delegate = context.coordinator
         return picker
     }
-    
+
     func updateUIViewController(_ uiViewController: PHPickerViewController, context: Context) {}
-    
+
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
     }
-    
+
     class Coordinator: NSObject, PHPickerViewControllerDelegate {
         /// `UIImage` をスレッド境界で受け渡すための軽量ラッパー
         private struct SendableUIImageBox: @unchecked Sendable {
@@ -101,11 +101,11 @@ struct PhotoPicker: UIViewControllerRepresentable {
         }
 
         let parent: PhotoPicker
-        
+
         init(_ parent: PhotoPicker) {
             self.parent = parent
         }
-        
+
         func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
             var assetIdentifier: String?
             if #available(iOS 15.0, *) {
@@ -144,7 +144,7 @@ struct PhotoPicker: UIViewControllerRepresentable {
                 let assets = PHAsset.fetchAssets(withLocalIdentifiers: [identifier], options: nil)
                 return assets.firstObject
             }()
-            
+
             guard provider.canLoadObject(ofClass: UIImage.self) else {
                 parent.onSelect(
                     SelectedImageInfo(
@@ -190,36 +190,36 @@ struct PhotoPicker: UIViewControllerRepresentable {
 struct LegacyImagePicker: UIViewControllerRepresentable {
     var source: ImagePickerSource
     var onSelect: (SelectedImageInfo) -> Void
-    
+
     func makeUIViewController(context: Context) -> UIImagePickerController {
         let picker = UIImagePickerController()
         picker.delegate = context.coordinator
         picker.allowsEditing = false // 編集機能を無効化（独自のクロップ画面を使用するため）
-        
+
         switch source {
         case .photoLibrary:
             picker.sourceType = .photoLibrary
         case .camera:
             picker.sourceType = .camera
         }
-        
+
         return picker
     }
-    
+
     func updateUIViewController(_ uiViewController: UIImagePickerController, context: Context) {}
-    
+
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
     }
-    
+
     class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
         let parent: LegacyImagePicker
-        
+
         init(_ parent: LegacyImagePicker) {
             self.parent = parent
         }
-        
-        func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+
+        func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
             // 編集された画像よりもオリジナルの画像を優先
             if let originalImage = info[.originalImage] as? UIImage {
                 parent.onSelect(SelectedImageInfo(image: originalImage))
@@ -227,7 +227,7 @@ struct LegacyImagePicker: UIViewControllerRepresentable {
                 parent.onSelect(SelectedImageInfo(image: nil))
             }
         }
-        
+
         func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
             parent.onSelect(SelectedImageInfo(image: nil))
         }

@@ -221,7 +221,7 @@ struct AIToolsPanelView: View {
             HStack(spacing: 12) {
                 Slider(
                     value: radiusBinding,
-                    in: 0...48,
+                    in: 0 ... 48,
                     step: 1,
                     onEditingChanged: { isEditing in
                         if isEditing {

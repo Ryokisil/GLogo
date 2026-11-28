@@ -505,7 +505,6 @@ final class ImageMetadataManager: @unchecked Sendable {
 
         return .success
     }
-
 }
 
 /// UseCase はメタデータ保存の境界だけに依存し、共有インスタンスや抽出処理には触れない。

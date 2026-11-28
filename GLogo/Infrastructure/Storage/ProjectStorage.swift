@@ -26,58 +26,58 @@ final class ProjectStorage: Sendable {
     /// シングルトンインスタンス
     static let shared = ProjectStorage()
     private let logger = Logger(subsystem: "com.silvia.GLogo", category: "ProjectStorage")
-    
+
     /// プロジェクトディレクトリ名
     private let projectDirectoryName = "Projects"
-    
+
     /// アセットディレクトリ名
     private let assetDirectoryName = "Assets"
-    
+
     /// 初期化
     private init() {
         // プロジェクトディレクトリとアセットディレクトリの作成
         createDirectoriesIfNeeded()
     }
-    
+
     // MARK: - ディレクトリ管理
-    
+
     /// 必要なディレクトリを作成
     private func createDirectoriesIfNeeded() {
         do {
             // プロジェクトディレクトリ
             try createDirectoryIfNeeded(at: projectDirectoryURL)
-            
+
             // アセットディレクトリ
             try createDirectoryIfNeeded(at: assetDirectoryURL)
         } catch {
             logger.error("保存ディレクトリ作成に失敗: \(error.localizedDescription, privacy: .public)")
         }
     }
-    
+
     /// 指定したURLにディレクトリがなければ作成
     private func createDirectoryIfNeeded(at url: URL) throws {
         if !FileManager.default.fileExists(atPath: url.path) {
             try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true, attributes: nil)
         }
     }
-    
+
     /// ドキュメントディレクトリのURL
     private var documentDirectoryURL: URL {
         FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
     }
-    
+
     /// プロジェクトディレクトリのURL
     private var projectDirectoryURL: URL {
         documentDirectoryURL.appendingPathComponent(projectDirectoryName)
     }
-    
+
     /// アセットディレクトリのURL
     private var assetDirectoryURL: URL {
         documentDirectoryURL.appendingPathComponent(assetDirectoryName)
     }
-    
+
     // MARK: - プロジェクト保存
-    
+
     /// プロジェクトを保存
     func saveProject(_ project: LogoProject, completion: @escaping @Sendable (Bool) -> Void) {
         do {
@@ -98,7 +98,7 @@ final class ProjectStorage: Sendable {
             DispatchQueue.main.async { completion(false) }
         }
     }
-    
+
     /// プロジェクトを非同期で保存（Promise風）
     func saveProject(_ project: LogoProject) async throws {
         let jsonData = try Self.makeEncoder().encode(project)
@@ -114,9 +114,9 @@ final class ProjectStorage: Sendable {
             }
         }
     }
-    
+
     // MARK: - プロジェクト読み込み
-    
+
     /// プロジェクトを読み込み。画像要素には `dependencies` の取得先と描画サービスを渡す。
     func loadProject(
         withId id: UUID,
@@ -135,7 +135,7 @@ final class ProjectStorage: Sendable {
             }
         }
     }
-    
+
     /// プロジェクトを非同期で読み込み（Promise風）。画像要素には `dependencies` の取得先と描画サービスを渡す。
     func loadProject(withId id: UUID, dependencies: ProjectDecodingDependencies) async throws -> LogoProject {
         let projectURL = url(for: id)
@@ -151,9 +151,9 @@ final class ProjectStorage: Sendable {
             }
         }
     }
-    
+
     // MARK: - プロジェクト一覧
-    
+
     /// 保存されているプロジェクト一覧を取得。画像要素には `dependencies` を渡し、読み込めないファイルは飛ばす。
     func getProjects(
         dependencies: ProjectDecodingDependencies,
@@ -162,21 +162,21 @@ final class ProjectStorage: Sendable {
         let projectDirectoryURL = self.projectDirectoryURL
         DispatchQueue.global(qos: .background).async {
             var projects: [LogoProject] = []
-            
+
             do {
                 let fileURLs = try FileManager.default.contentsOfDirectory(
                     at: projectDirectoryURL,
                     includingPropertiesForKeys: nil
                 )
-                
+
                 for fileURL in fileURLs where fileURL.pathExtension == "json" {
                     if let project = try? Self.loadProjectFromURL(fileURL, dependencies: dependencies) {
                         projects.append(project)
                     }
                 }
-                
+
                 projects.sort { $0.updatedAt > $1.updatedAt }
-                
+
                 DispatchQueue.main.async { completion(projects) }
             } catch {
                 self.logger.error("プロジェクト一覧取得に失敗: \(error.localizedDescription, privacy: .public)")
@@ -184,7 +184,7 @@ final class ProjectStorage: Sendable {
             }
         }
     }
-    
+
     /// プロジェクトを非同期で一覧取得（Promise風）。画像要素には `dependencies` を渡し、読み込めないファイルは飛ばす。
     func getProjects(dependencies: ProjectDecodingDependencies) async -> [LogoProject] {
         let projectDirectoryURL = self.projectDirectoryURL
@@ -210,9 +210,9 @@ final class ProjectStorage: Sendable {
             }
         }
     }
-    
+
     // MARK: - プロジェクト削除
-    
+
     /// プロジェクトを削除
     func deleteProject(withId id: UUID, completion: @escaping @Sendable (Bool) -> Void) {
         let projectURL = url(for: id)
@@ -230,7 +230,7 @@ final class ProjectStorage: Sendable {
             }
         }
     }
-    
+
     /// プロジェクトを非同期で削除（Promise風）
     func deleteProject(withId id: UUID) async throws {
         let projectURL = url(for: id)
@@ -248,38 +248,38 @@ final class ProjectStorage: Sendable {
             }
         }
     }
-    
+
     // MARK: - アセット管理
-    
+
     /// 画像アセットを保存
     func saveImageAsset(_ image: UIImage, name: String? = nil) -> String? {
         let assetName = name ?? "img_\(UUID().uuidString)"
         let assetURL = assetDirectoryURL.appendingPathComponent("\(assetName).png")
-        
+
         do {
             // 画像をPNGデータに変換
             guard let imageData = image.pngData() else { return nil }
-            
+
             // ファイルに書き込み
             try imageData.write(to: assetURL)
-            
+
             return assetName
         } catch {
             logger.error("画像アセット保存に失敗: name=\(assetName, privacy: .public), error=\(error.localizedDescription, privacy: .public)")
             return nil
         }
     }
-    
+
     /// 画像アセットを読み込み
     func loadImageAsset(named name: String) -> UIImage? {
         let assetURL = assetDirectoryURL.appendingPathComponent("\(name).png")
         return UIImage(contentsOfFile: assetURL.path)
     }
-    
+
     /// 画像アセットを削除
     func deleteImageAsset(named name: String) -> Bool {
         let assetURL = assetDirectoryURL.appendingPathComponent("\(name).png")
-        
+
         do {
             if FileManager.default.fileExists(atPath: assetURL.path) {
                 try FileManager.default.removeItem(at: assetURL)
@@ -291,14 +291,14 @@ final class ProjectStorage: Sendable {
             return false
         }
     }
-    
+
     // MARK: - ヘルパーメソッド
-    
+
     /// プロジェクトIDからファイルURLを取得
     private func url(for projectId: UUID) -> URL {
         return projectDirectoryURL.appendingPathComponent("\(projectId.uuidString).json")
     }
-    
+
     /// URLからプロジェクトを読み込み
     private static func loadProjectFromURL(_ url: URL, dependencies: ProjectDecodingDependencies) throws -> LogoProject {
         let jsonData = try Data(contentsOf: url)

@@ -91,7 +91,8 @@ final class FilterPanelViewModel: ObservableObject {
     /// - Returns: 生成したプレビュー画像。生成失敗時は nil
     func generateFilterPreview(for preset: FilterPreset, targetSize: CGSize) async -> UIImage? {
         guard let imageElement = imageElement,
-              let sourceImage = renderSessions.originalImage(of: imageElement) else {
+              let sourceImage = renderSessions.originalImage(of: imageElement)
+        else {
             return nil
         }
 
@@ -103,5 +104,4 @@ final class FilterPanelViewModel: ObservableObject {
             previewService: renderSessions.previewService(of: imageElement)
         )
     }
-
 }

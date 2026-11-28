@@ -33,7 +33,7 @@ final class SDRImagePreviewService: ImagePreviewing, @unchecked Sendable {
     ///   - originalImage: オリジナル画像
     ///   - mode: レンダリング経路（SDRでは未使用）
     /// - Returns: プレビューで使う画像
-    func generatePreviewImage (
+    func generatePreviewImage(
         editingImage: UIImage?,
         originalImage: UIImage?,
         mode _: ImageRenderMode
@@ -49,7 +49,7 @@ final class SDRImagePreviewService: ImagePreviewing, @unchecked Sendable {
     ///   - quality: プレビュー品質
     ///   - mode: レンダリング経路（SDRでは未使用）
     /// - Returns: フィルタ適用済みプレビュー
-    func instantPreview (
+    func instantPreview(
         baseImage: UIImage?,
         params: ImageFilterParams,
         quality: ToneCurveFilter.Quality,
@@ -63,7 +63,7 @@ final class SDRImagePreviewService: ImagePreviewing, @unchecked Sendable {
         }
 
         previewCache.markInProgress()
-        let filtered = applyFilters (
+        let filtered = applyFilters(
             to: preview,
             params: params,
             quality: quality,
@@ -149,7 +149,8 @@ final class SDRImagePreviewService: ImagePreviewing, @unchecked Sendable {
         encoder.outputFormatting = .sortedKeys
 
         if let jsonData = try? encoder.encode(data),
-           let jsonString = String(data: jsonData, encoding: .utf8) {
+           let jsonString = String(data: jsonData, encoding: .utf8)
+        {
             return jsonString.hashValue
         }
         return "\(data.rgbPoints.count)_\(data.redPoints.count)_\(data.greenPoints.count)_\(data.bluePoints.count)".hashValue
@@ -257,20 +258,22 @@ final class SDRImagePreviewService: ImagePreviewing, @unchecked Sendable {
         if params.backgroundBlurRadius > 0,
            let maskData = params.backgroundBlurMaskData,
            let blurred = ImageFilterUtility.applyBackgroundBlur(
-            to: base,
-            maskData: maskData,
-            radius: params.backgroundBlurRadius
-           ) {
+               to: base,
+               maskData: maskData,
+               radius: params.backgroundBlurRadius
+           )
+        {
             base = blurred
         }
 
         // ティントカラーを適用
         if let tintColor = params.tintColor, params.tintIntensity > 0,
            let tinted = ImageFilterUtility.applyTintOverlay(
-            to: base,
-            color: tintColor,
-            intensity: params.tintIntensity
-           ) {
+               to: base,
+               color: tintColor,
+               intensity: params.tintIntensity
+           )
+        {
             return tinted
         }
 

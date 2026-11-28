@@ -36,14 +36,12 @@ struct TextColorChangedEvent: EditorEvent {
     }
 
     func apply(to project: LogoProject) {
-
         if let element = project.element(for: elementId, as: TextElement.self) {
             element.textColor = newColor
         }
     }
 
     func revert(from project: LogoProject) {
-
         if let element = project.element(for: elementId, as: TextElement.self) {
             element.textColor = oldColor
         }
@@ -63,7 +61,6 @@ struct FontChangedEvent: EditorEvent {
     }
 
     func apply(to project: LogoProject) {
-
         if let element = project.element(for: elementId, as: TextElement.self) {
             element.fontName = newFontName
             element.fontSize = newFontSize
@@ -71,7 +68,6 @@ struct FontChangedEvent: EditorEvent {
     }
 
     func revert(from project: LogoProject) {
-
         if let element = project.element(for: elementId, as: TextElement.self) {
             element.fontName = oldFontName
             element.fontSize = oldFontSize

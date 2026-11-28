@@ -264,7 +264,8 @@ class BackgroundBlurMaskEditViewModel: ObservableObject, MaskEditingViewModeling
     /// - Returns: なし
     func complete() {
         if let outputMask = outputMaskImage(),
-           let maskData = outputMask.pngData() {
+           let maskData = outputMask.pngData()
+        {
             completion(maskData)
         } else {
             completion(nil)
@@ -287,7 +288,8 @@ class BackgroundBlurMaskEditViewModel: ObservableObject, MaskEditingViewModeling
         }
 
         if cachedBlurPreviewMaskUpdateId == state.maskUpdateId,
-           let cachedBlurPreviewImage {
+           let cachedBlurPreviewImage
+        {
             return cachedBlurPreviewImage
         }
 
@@ -367,5 +369,4 @@ class BackgroundBlurMaskEditViewModel: ObservableObject, MaskEditingViewModeling
         }
         return CGSize(width: image.size.width * image.scale, height: image.size.height * image.scale)
     }
-
 }

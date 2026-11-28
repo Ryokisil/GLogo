@@ -180,5 +180,4 @@ class ElementViewModel: ObservableObject {
         guard let imageElement = imageElement else { return }
         aiTools.removeBackgroundBlurMask(from: imageElement)
     }
-
 }

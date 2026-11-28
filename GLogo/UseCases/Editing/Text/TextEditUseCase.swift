@@ -32,7 +32,6 @@ final class TextEditUseCase: TextEditApplying {
 
     /// テキスト色の更新
     func updateTextColor(_ textElement: TextElement, newColor: UIColor) {
-
         // 現在と同じ色なら何もしない
         if textElement.textColor.isEqual(newColor) {
             return
@@ -47,7 +46,6 @@ final class TextEditUseCase: TextEditApplying {
 
         // イベントを履歴に記録して適用
         target?.applyEventAndRefreshSelection(event, elementId: textElement.id)
-
     }
 
     /// フォントの更新

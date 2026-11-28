@@ -18,7 +18,7 @@ private enum FilterPanelMode: String, CaseIterable, Identifiable {
     var title: LocalizedStringKey {
         switch self {
         case .standard: return "filters.mode.standard"
-        case .hdr:      return "filters.mode.hdr"
+        case .hdr: return "filters.mode.hdr"
         }
     }
 }

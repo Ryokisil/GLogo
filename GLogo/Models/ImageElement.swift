@@ -100,16 +100,16 @@ class ImageElement: LogoElement {
 
     /// 画像ファイル名
     var imageFileName: String? { didSet { editRevision &+= 1 } }
-    
+
     /// 画像データ（直接保存する場合）
     var imageData: Data? { didSet { editRevision &+= 1 } }
-    
+
     /// 元画像のURL
     var originalImageURL: URL? { didSet { editRevision &+= 1 } }
-    
+
     /// 元画像のパス
     var originalImagePath: String? { didSet { editRevision &+= 1 } }
-    
+
     /// 元画像の識別子（UUIDなど）
     var originalImageIdentifier: String? { didSet { editRevision &+= 1 } }
 
@@ -176,38 +176,38 @@ class ImageElement: LogoElement {
         }
         return nil
     }
-    
+
     // MARK: - インポート順番管理
-    
+
     /// 元々のインポート順序（変更不可、履歴・デバッグ用）
     var originalImportOrder: Int
-    
+
     /// 画像の役割（ユーザーが変更可能）
     var imageRole: ImageRole = .overlay
-    
+
     /// ベース画像かどうか
     var isBaseImage: Bool {
         return imageRole == .base
     }
-    
+
     /// 編集履歴
     private var editHistory: [ImageEditOperation] = []
-    
+
     /// 画像メタデータ
     var metadata: ImageMetadata?
-    
+
     /// 色調補正（彩度調整）
     var saturationAdjustment: CGFloat = 1.0 { didSet { editRevision &+= 1 } }
-    
+
     /// 色調補正（明度調整）
     var brightnessAdjustment: CGFloat = 0.0 { didSet { editRevision &+= 1 } }
-    
+
     /// 色調補正（コントラスト調整）
     var contrastAdjustment: CGFloat = 1.0 { didSet { editRevision &+= 1 } }
-    
+
     /// 色調補正（ハイライト調整）
     var highlightsAdjustment: CGFloat = 0.0 { didSet { editRevision &+= 1 } }
-    
+
     /// 色調補正（シャドウ調整）
     var shadowsAdjustment: CGFloat = 0.0 { didSet { editRevision &+= 1 } }
 
@@ -222,13 +222,13 @@ class ImageElement: LogoElement {
 
     /// 色調補正（ヴィブランス調整）
     var vibranceAdjustment: CGFloat = 0.0 { didSet { editRevision &+= 1 } }
-    
+
     /// 色相調整（度数）
     var hueAdjustment: CGFloat = 0.0 { didSet { editRevision &+= 1 } }
-    
+
     /// シャープネス調整
     var sharpnessAdjustment: CGFloat = 0.0 { didSet { editRevision &+= 1 } }
-    
+
     /// ガウシアンブラー半径
     var gaussianBlurRadius: CGFloat = 0.0 { didSet { editRevision &+= 1 } }
 
@@ -258,7 +258,7 @@ class ImageElement: LogoElement {
 
     /// カラーフィルター
     var tintColor: UIColor? { didSet { editRevision &+= 1 } }
-    
+
     /// カラーフィルターの強度
     var tintIntensity: CGFloat = 0.0 { didSet { editRevision &+= 1 } }
 
@@ -270,30 +270,30 @@ class ImageElement: LogoElement {
 
     /// 画像フレーム表示
     var showFrame: Bool = false { didSet { editRevision &+= 1 } }
-    
+
     /// フレームの色
     var frameColor: UIColor = .white { didSet { editRevision &+= 1 } }
-    
+
     /// フレームの太さ
     var frameWidth: CGFloat = 4.0 { didSet { editRevision &+= 1 } }
 
     /// フレームのスタイル
     var frameStyle: ImageFrameStyle = .simple { didSet { editRevision &+= 1 } }
-    
+
     /// 画像の境界を丸くするか
     var roundedCorners: Bool = false { didSet { editRevision &+= 1 } }
-    
+
     /// 角丸の半径
     var cornerRadius: CGFloat = 10.0 { didSet { editRevision &+= 1 } }
 
     /// リバート基準として扱う初期スナップショット
     private var initialAdjustmentSnapshot: RevertAdjustmentSnapshot = .default
-    
+
     /// 要素の種類
     override var type: LogoElementType {
         return .image
     }
-    
+
     /// ローカル保存用Imageのエンコードキー
     /// - Note: 新規キー追加時は旧データとの互換性を確認すること
     private enum ImageCodingKeys: String, CodingKey {
@@ -325,11 +325,11 @@ class ImageElement: LogoElement {
         // インポート順
         case originalImportOrder, imageRole
     }
-    
+
     /// カスタムエンコーダー
     override func encode(to encoder: Encoder) throws {
         try super.encode(to: encoder)
-        
+
         var container = encoder.container(keyedBy: ImageCodingKeys.self)
         try container.encodeIfPresent(imageFileName, forKey: .imageFileName)
         try container.encodeIfPresent(imageData, forKey: .imageData)
@@ -365,16 +365,16 @@ class ImageElement: LogoElement {
         try container.encode(cornerRadius, forKey: .cornerRadius)
         try container.encode(editHistory, forKey: .editHistory)
         try container.encodeIfPresent(metadata, forKey: .metadata)
-        
+
         // UIColorのエンコード
         if let tintColor = tintColor {
             let tintColorData = try NSKeyedArchiver.archivedData(withRootObject: tintColor, requiringSecureCoding: false)
             try container.encode(tintColorData, forKey: .tintColorData)
         }
-        
+
         let frameColorData = try NSKeyedArchiver.archivedData(withRootObject: frameColor, requiringSecureCoding: false)
         try container.encode(frameColorData, forKey: .frameColorData)
-        
+
         // フィルタープリセット
         try container.encodeIfPresent(appliedFilterRecipe, forKey: .appliedFilterRecipe)
         try container.encodeIfPresent(appliedFilterPresetId, forKey: .appliedFilterPresetId)
@@ -384,7 +384,7 @@ class ImageElement: LogoElement {
         try container.encode(originalImportOrder, forKey: .originalImportOrder)
         try container.encode(imageRole, forKey: .imageRole)
     }
-    
+
     /// カスタムデコーダー
     /// 実行時の依存（取得先・描画サービス）は保存データに含めず、`ProjectDecodingDependencies` が userInfo で渡す。
     /// 欠けていれば既定の実装で補わず、依存の設定不足として `MissingDecodingDependencyError` で失敗させる。
@@ -398,11 +398,11 @@ class ImageElement: LogoElement {
         self.sourceResolver = sourceResolver
         self.previewService = previewService
         let container = try decoder.container(keyedBy: ImageCodingKeys.self)
-        
+
         // インポート順番管理用のプロパティをデコード（後方互換性のためデフォルト値を提供）
         originalImportOrder = try container.decodeIfPresent(Int.self, forKey: .originalImportOrder) ?? 0
         imageRole = try container.decodeIfPresent(ImageRole.self, forKey: .imageRole) ?? .overlay
-        
+
         try super.init(from: decoder)
         imageFileName = try container.decodeIfPresent(String.self, forKey: .imageFileName)
         imageData = try container.decodeIfPresent(Data.self, forKey: .imageData)
@@ -438,15 +438,17 @@ class ImageElement: LogoElement {
         cornerRadius = try container.decode(CGFloat.self, forKey: .cornerRadius)
         editHistory = try container.decodeIfPresent([ImageEditOperation].self, forKey: .editHistory) ?? []
         metadata = try container.decodeIfPresent(ImageMetadata.self, forKey: .metadata)
-        
+
         // UIColorのデコード
         if let tintColorData = try? container.decode(Data.self, forKey: .tintColorData),
-           let decodedTintColor = try? NSKeyedUnarchiver.unarchivedObject(ofClass: UIColor.self, from: tintColorData) {
+           let decodedTintColor = try? NSKeyedUnarchiver.unarchivedObject(ofClass: UIColor.self, from: tintColorData)
+        {
             tintColor = decodedTintColor
         }
-        
+
         if let frameColorData = try? container.decode(Data.self, forKey: .frameColorData),
-           let decodedFrameColor = try? NSKeyedUnarchiver.unarchivedObject(ofClass: UIColor.self, from: frameColorData) {
+           let decodedFrameColor = try? NSKeyedUnarchiver.unarchivedObject(ofClass: UIColor.self, from: frameColorData)
+        {
             frameColor = decodedFrameColor
         }
 
@@ -457,7 +459,7 @@ class ImageElement: LogoElement {
         // 旧データ互換: 未保存の場合は復元後の現在値を初期基準として扱う
         initialAdjustmentSnapshot = try container.decodeIfPresent(RevertAdjustmentSnapshot.self, forKey: .initialAdjustmentSnapshot) ?? RevertAdjustmentSnapshot(editState)
     }
-    
+
     /// 読み込み済みの値から画像要素を作る。画像の読み込み・デコードは行わない。
     /// 画像データからの生成は `ImageElementFactory` が寸法の読み取りと配置サイズの計算を担当する。
     /// - Parameters:
@@ -496,7 +498,7 @@ class ImageElement: LogoElement {
             self.size = size
         }
     }
-    
+
     /// 元の画像に戻す（編集値だけ。描画キャッシュの失効は、呼び出した履歴イベントの範囲で行う）
     func resetToOriginal() {
         applyEditState(initialAdjustmentSnapshot.editState)
@@ -554,7 +556,7 @@ class ImageElement: LogoElement {
         originalImageIdentifier = originalIdentifier
         self.hasAppliedUpscale = hasAppliedUpscale
     }
-    
+
     /// 適用中プリセットからレンダリング経路を判定。描画のセッションが、描画の時点で読む
     /// - Parameters: なし
     /// - Returns: レンダリング経路
@@ -657,7 +659,7 @@ class ImageElement: LogoElement {
     func draw(in context: CGContext, image: UIImage?) {
         ImageElementRenderer.draw(self, in: context, image: image)
     }
-    
+
     /// UI 用の複製を作る。ソースは優先順位の1つだけを参照として写し、ファイルの読み込みや画像のデコードは行わない。
     /// メタデータは写さない。URL のソースは第25回の前まで読み直し、読めた Data と取り出したメタデータを持たせていた。
     override func copy() -> LogoElement {

@@ -17,7 +17,6 @@ import CoreGraphics
 
 /// Fritsch-Carlson法による単調3次補間
 class MonotonicCubicInterpolator {
-
     /// 制御点
     private let points: [CurvePoint]
 
@@ -53,7 +52,7 @@ class MonotonicCubicInterpolator {
         }
 
         // 入力値を挟む2つの制御点を探す
-        for i in 0..<(points.count - 1) {
+        for i in 0 ..< (points.count - 1) {
             let p0 = points[i]
             let p1 = points[i + 1]
 
@@ -83,7 +82,7 @@ class MonotonicCubicInterpolator {
 
         // 各区間のsecant slopes（割線の傾き）を計算
         var deltas = [CGFloat]()
-        for i in 0..<(n - 1) {
+        for i in 0 ..< (n - 1) {
             let dx = points[i + 1].input - points[i].input
             let dy = points[i + 1].output - points[i].output
             deltas.append(dy / dx)
@@ -99,7 +98,7 @@ class MonotonicCubicInterpolator {
         }
 
         // 内部の点の接線
-        for i in 1..<(n - 1) {
+        for i in 1 ..< (n - 1) {
             // 左右の傾きが同じ符号の場合、加重平均を使用
             if (deltas[i - 1] * deltas[i]) > 0 {
                 // 加重調和平均（Fritsch-Carlson法）
@@ -126,7 +125,7 @@ class MonotonicCubicInterpolator {
     private func adjustTangentsForMonotonicity(deltas: [CGFloat]) {
         let n = points.count
 
-        for i in 0..<(n - 1) {
+        for i in 0 ..< (n - 1) {
             if deltas[i] == 0 {
                 // 区間が水平な場合、両端の接線を0に
                 tangents[i] = 0
@@ -172,10 +171,10 @@ class MonotonicCubicInterpolator {
         let t2 = t * t
         let t3 = t2 * t
 
-        let h00 = 2 * t3 - 3 * t2 + 1  // (2t³ - 3t² + 1)
-        let h10 = t3 - 2 * t2 + t      // (t³ - 2t² + t)
-        let h01 = -2 * t3 + 3 * t2     // (-2t³ + 3t²)
-        let h11 = t3 - t2               // (t³ - t²)
+        let h00 = 2 * t3 - 3 * t2 + 1 // (2t³ - 3t² + 1)
+        let h10 = t3 - 2 * t2 + t // (t³ - 2t² + t)
+        let h01 = -2 * t3 + 3 * t2 // (-2t³ + 3t²)
+        let h11 = t3 - t2 // (t³ - t²)
 
         // Hermite補間の式
         let result = h00 * y0 + h10 * h * m0 + h01 * y1 + h11 * h * m1

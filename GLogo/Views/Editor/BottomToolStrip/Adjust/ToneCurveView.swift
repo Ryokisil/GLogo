@@ -110,7 +110,7 @@ struct ToneCurveView: View {
                 let stepX = size.width / CGFloat(gridCount)
                 let stepY = size.height / CGFloat(gridCount)
 
-                for i in 0...gridCount {
+                for i in 0 ... gridCount {
                     let offsetX = stepX * CGFloat(i)
                     let offsetY = stepY * CGFloat(i)
 
@@ -144,7 +144,7 @@ struct ToneCurveView: View {
 
             // 曲線を描画（線形補間）
             let resolution = 100
-            for i in 0...resolution {
+            for i in 0 ... resolution {
                 let inputValue = CGFloat(i) / CGFloat(resolution)
                 let outputValue = interpolateOutput(input: inputValue, points: points)
 
@@ -277,10 +277,10 @@ struct ToneCurveView_Previews: PreviewProvider {
     static var previews: some View {
         PreviewWrapper()
     }
-    
+
     struct PreviewWrapper: View {
         @State private var curveData = ToneCurveData()
-        
+
         var body: some View {
             ToneCurveView(curveData: $curveData, layout: .compact)
                 .frame(height: 260) // プレビュー用の外枠高さ

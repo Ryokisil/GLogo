@@ -290,7 +290,8 @@ final class TextEditingViewModel: ObservableObject {
     func commitShadowEffectEditing(atIndex index: Int) {
         guard let textElement = textElement,
               index < textElement.effects.count,
-              let shadowEffect = textElement.effects[index] as? ShadowEffect else {
+              let shadowEffect = textElement.effects[index] as? ShadowEffect
+        else {
             textShadowStartState = nil
             return
         }
@@ -349,7 +350,8 @@ final class TextEditingViewModel: ObservableObject {
     func commitStrokeEffectEditing(atIndex index: Int) {
         guard let textElement = textElement,
               index < textElement.effects.count,
-              let strokeEffect = textElement.effects[index] as? StrokeEffect else {
+              let strokeEffect = textElement.effects[index] as? StrokeEffect
+        else {
             textStrokeStartState = nil
             return
         }
@@ -401,7 +403,8 @@ final class TextEditingViewModel: ObservableObject {
     func commitGlowEffectEditing(atIndex index: Int) {
         guard let textElement = textElement,
               index < textElement.effects.count,
-              let glowEffect = textElement.effects[index] as? GlowEffect else {
+              let glowEffect = textElement.effects[index] as? GlowEffect
+        else {
             textGlowStartState = nil
             return
         }
@@ -533,7 +536,8 @@ final class TextEditingViewModel: ObservableObject {
     func commitGradientFillEffectEditing(atIndex index: Int) {
         guard let textElement = textElement,
               index < textElement.effects.count,
-              let gradientEffect = textElement.effects[index] as? GradientFillEffect else {
+              let gradientEffect = textElement.effects[index] as? GradientFillEffect
+        else {
             textGradientFillStartState = nil
             return
         }
@@ -559,7 +563,8 @@ final class TextEditingViewModel: ObservableObject {
     func commitGradientFillOpacityEditing(atIndex index: Int) {
         guard let textElement = textElement,
               index < textElement.effects.count,
-              let gradientEffect = textElement.effects[index] as? GradientFillEffect else {
+              let gradientEffect = textElement.effects[index] as? GradientFillEffect
+        else {
             textGradientFillOpacityStartState = nil
             return
         }

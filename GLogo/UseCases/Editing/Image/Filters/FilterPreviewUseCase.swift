@@ -12,7 +12,6 @@ import UIKit
 
 /// フィルタープレビュー生成ユースケース
 enum FilterPreviewUseCase {
-
     /// プリセットのプレビュー画像を生成（filter + manual を合成）
     /// 合成規則は編集画面の描画と共通のため、適用後の見た目とサムネイルが一致する。
     /// - Parameters:

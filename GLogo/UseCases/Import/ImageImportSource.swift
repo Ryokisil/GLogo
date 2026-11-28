@@ -6,6 +6,7 @@
 import UIKit
 
 // MARK: - Image Import Source
+
 enum ImageImportSource {
     case imageData(Data)
     case uiImage(UIImage)

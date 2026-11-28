@@ -22,7 +22,8 @@ final class MetadataFileStore {
             let data = try encoder.encode(metadata)
 
             guard let baseURL = metadataDirectoryURL(),
-                  let fileURL = currentMetadataFileURL(for: identifier) else {
+                  let fileURL = currentMetadataFileURL(for: identifier)
+            else {
                 return false
             }
             try createDirectoryIfNeeded(at: baseURL)
@@ -66,7 +67,8 @@ final class MetadataFileStore {
             let data = try encoder.encode(history)
 
             guard let baseURL = historyDirectoryURL(),
-                  let fileURL = currentHistoryFileURL(for: identifier) else {
+                  let fileURL = currentHistoryFileURL(for: identifier)
+            else {
                 return false
             }
             try createDirectoryIfNeeded(at: baseURL)

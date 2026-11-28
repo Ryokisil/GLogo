@@ -32,10 +32,11 @@ struct UpscaleModelLocator {
     ) -> URL? {
         if let preferredSubdirectory,
            let preferredURL = bundle.url(
-                forResource: name,
-                withExtension: "mlmodelc",
-                subdirectory: preferredSubdirectory
-           ) {
+               forResource: name,
+               withExtension: "mlmodelc",
+               subdirectory: preferredSubdirectory
+           )
+        {
             return preferredURL
         }
 

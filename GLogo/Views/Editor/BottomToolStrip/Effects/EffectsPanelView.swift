@@ -19,35 +19,35 @@ private enum EffectsControl: String, CaseIterable, Identifiable {
     /// ローカライズ済みの表示タイトル
     var title: LocalizedStringKey {
         switch self {
-        case .vignette:            return "effects.control.vignette"
-        case .bloom:               return "effects.control.bloom"
-        case .grain:               return "effects.control.grain"
-        case .fade:                return "effects.control.fade"
+        case .vignette: return "effects.control.vignette"
+        case .bloom: return "effects.control.bloom"
+        case .grain: return "effects.control.grain"
+        case .fade: return "effects.control.fade"
         case .chromaticAberration: return "effects.control.aberration"
         }
     }
 
     var systemImageName: String {
         switch self {
-        case .vignette:            return "circle.dashed.inset.filled"
-        case .bloom:               return "sparkles"
-        case .grain:               return "square.grid.3x3.fill"
-        case .fade:                return "camera.aperture"
+        case .vignette: return "circle.dashed.inset.filled"
+        case .bloom: return "sparkles"
+        case .grain: return "square.grid.3x3.fill"
+        case .fade: return "camera.aperture"
         case .chromaticAberration: return "camera.macro"
         }
     }
 
     var key: ImageAdjustmentKey {
         switch self {
-        case .vignette:            return .vignette
-        case .bloom:               return .bloom
-        case .grain:               return .grain
-        case .fade:                return .fade
+        case .vignette: return .vignette
+        case .bloom: return .bloom
+        case .grain: return .grain
+        case .fade: return .fade
         case .chromaticAberration: return .chromaticAberration
         }
     }
 
-    var range: ClosedRange<CGFloat> { 0...1 }
+    var range: ClosedRange<CGFloat> { 0 ... 1 }
     var step: CGFloat { 0.01 }
     var defaultValue: CGFloat { 0 }
 }
@@ -62,16 +62,16 @@ private enum EffectsCategory: String, CaseIterable, Identifiable {
     var title: LocalizedStringKey {
         switch self {
         case .light: return "effects.category.light"
-        case .film:  return "effects.category.film"
-        case .lens:  return "effects.category.lens"
+        case .film: return "effects.category.film"
+        case .lens: return "effects.category.lens"
         }
     }
 
     var controls: [EffectsControl] {
         switch self {
         case .light: return [.vignette, .bloom]
-        case .film:  return [.grain, .fade]
-        case .lens:  return [.chromaticAberration]
+        case .film: return [.grain, .fade]
+        case .lens: return [.chromaticAberration]
         }
     }
 }
@@ -265,7 +265,8 @@ struct EffectsPanelView: View {
 
     private func valueFor(_ control: EffectsControl) -> CGFloat {
         guard let imageElement = viewModel.imageElement,
-              let descriptor = ImageAdjustmentDescriptor.all[control.key] else {
+              let descriptor = ImageAdjustmentDescriptor.all[control.key]
+        else {
             return control.defaultValue
         }
         return imageElement[keyPath: descriptor.keyPath]

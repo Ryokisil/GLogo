@@ -12,7 +12,6 @@ import UIKit
 
 /// HDRフィルターカタログ
 enum HDRFilterCatalog {
-
     // MARK: - カテゴリ一覧
 
     /// プリセットが存在するカテゴリのみ返す

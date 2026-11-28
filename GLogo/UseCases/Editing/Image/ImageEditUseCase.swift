@@ -37,7 +37,6 @@ final class ImageEditUseCase: ImageFrameEditApplying, AIImageEditApplying {
 
     /// 画像のティントカラーを更新
     func updateImageTintColor(_ imageElement: ImageElement, oldColor: UIColor?, newColor: UIColor?, oldIntensity: CGFloat, newIntensity: CGFloat) {
-
         let event = ImageTintColorChangedEvent(
             elementId: imageElement.id,
             oldColor: oldColor,
@@ -51,7 +50,6 @@ final class ImageEditUseCase: ImageFrameEditApplying, AIImageEditApplying {
 
     /// 画像のフレーム表示を更新
     func updateImageShowFrame(_ imageElement: ImageElement, oldValue: Bool, newValue: Bool) {
-
         let event = ImageShowFrameChangedEvent(
             elementId: imageElement.id,
             oldValue: oldValue,
@@ -63,7 +61,6 @@ final class ImageEditUseCase: ImageFrameEditApplying, AIImageEditApplying {
 
     /// 画像のフレーム色を更新
     func updateImageFrameColor(_ imageElement: ImageElement, oldColor: UIColor, newColor: UIColor) {
-
         let event = ImageFrameColorChangedEvent(
             elementId: imageElement.id,
             oldColor: oldColor,
@@ -83,7 +80,6 @@ final class ImageEditUseCase: ImageFrameEditApplying, AIImageEditApplying {
         oldColor: UIColor,
         newColor: UIColor
     ) {
-
         let event = ImageFrameAppearanceChangedEvent(
             elementId: imageElement.id,
             oldShowFrame: oldShowFrame,
@@ -99,7 +95,6 @@ final class ImageEditUseCase: ImageFrameEditApplying, AIImageEditApplying {
 
     /// 画像のフレームスタイルを更新
     func updateImageFrameStyle(_ imageElement: ImageElement, oldStyle: ImageFrameStyle, newStyle: ImageFrameStyle) {
-
         let event = ImageFrameStyleChangedEvent(
             elementId: imageElement.id,
             oldStyle: oldStyle,
@@ -111,7 +106,6 @@ final class ImageEditUseCase: ImageFrameEditApplying, AIImageEditApplying {
 
     /// 画像の角丸設定を更新
     func updateImageRoundedCorners(_ imageElement: ImageElement, wasRounded: Bool, isRounded: Bool, oldRadius: CGFloat, newRadius: CGFloat) {
-
         let event = ImageRoundedCornersChangedEvent(
             elementId: imageElement.id,
             wasRounded: wasRounded,
@@ -122,6 +116,7 @@ final class ImageEditUseCase: ImageFrameEditApplying, AIImageEditApplying {
 
         target?.applyEventAndRefreshSelection(event, elementId: imageElement.id)
     }
+
     // MARK: - 加工結果の確定
 
     /// 手動背景除去の結果を画像要素に反映
@@ -203,5 +198,4 @@ final class ImageEditUseCase: ImageFrameEditApplying, AIImageEditApplying {
         }
         target?.applyImageEvents(events, elementId: elementId, selectsResult: false)
     }
-
 }

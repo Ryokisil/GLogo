@@ -102,5 +102,4 @@ final class ShapeEditingViewModel: ObservableObject {
         guard let shapeElement = shapeElement else { return }
         edits.updateCustomPoints(shapeElement, points: points)
     }
-
 }

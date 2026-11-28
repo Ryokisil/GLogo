@@ -75,7 +75,8 @@ struct EditorCanvasContainerView: View {
             // オーバーレイは選択モードのみ表示（作成モードでは入力を塞がない）
             if viewModel.editorMode == .select,
                !viewModel.isEditingText,
-               let selected = viewModel.selectedElement {
+               let selected = viewModel.selectedElement
+            {
                 ElementSelectionView(
                     element: selected,
                     onMagnifyChanged: { scale in
@@ -159,7 +160,8 @@ struct EditorCanvasContainerView: View {
             }
 
             if viewModel.isEditingText,
-               let editingElement = viewModel.editingTextElement {
+               let editingElement = viewModel.editingTextElement
+            {
                 TextEditDialog(
                     initialText: editingElement.text,
                     onEditComplete: { newText in

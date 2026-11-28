@@ -180,7 +180,7 @@ final class ImageAdjustmentViewModel: ObservableObject {
 
         // 現在と同じ色および強度なら何もしない
         let colorEqual = (color == nil && imageElement.tintColor == nil) ||
-        (color != nil && imageElement.tintColor != nil && imageElement.tintColor!.isEqual(color!))
+            (color != nil && imageElement.tintColor != nil && imageElement.tintColor!.isEqual(color!))
         let intensityEqual = imageElement.tintIntensity == intensity
 
         if colorEqual && intensityEqual { return }
@@ -208,5 +208,4 @@ final class ImageAdjustmentViewModel: ObservableObject {
             newValue: intensity
         )
     }
-
 }

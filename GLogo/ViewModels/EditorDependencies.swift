@@ -27,6 +27,7 @@ struct EditorDependencies {
     let backgroundImages: any BackgroundImageLoading
 
     // MARK: - 使う側ごとに作る（呼ぶたびに新しく作る）
+
     // エディタの初期化と、画面の ViewModel を作るとき（いずれもメインスレッド）にだけ呼ぶ。
 
     /// AI 背景除去。エディタの初期化時に1つ作って AI ツールと共有し、編集画面を開くたびにも1つ作る

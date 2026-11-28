@@ -22,7 +22,6 @@ final class ShapeEditUseCase {
 
     /// 図形タイプの更新
     func updateShapeType(_ shapeElement: ShapeElement, newType: ShapeType) {
-
         // 図形タイプ変更イベントの作成
         let event = ShapeTypeChangedEvent(
             elementId: shapeElement.id,
@@ -36,7 +35,6 @@ final class ShapeEditUseCase {
 
     /// 図形の塗りつぶし色を更新
     func updateShapeFillColor(_ shapeElement: ShapeElement, newColor: UIColor) {
-
         let event = ShapeFillColorChangedEvent(
             elementId: shapeElement.id,
             oldColor: shapeElement.fillColor,
@@ -48,7 +46,6 @@ final class ShapeEditUseCase {
 
     /// 図形の塗りつぶしモードを更新
     func updateShapeFillMode(_ shapeElement: ShapeElement, newMode: FillMode) {
-
         let event = ShapeFillModeChangedEvent(
             elementId: shapeElement.id,
             oldMode: shapeElement.fillMode,
@@ -60,7 +57,6 @@ final class ShapeEditUseCase {
 
     /// 図形の枠線色を更新
     func updateShapeStrokeColor(_ shapeElement: ShapeElement, newColor: UIColor) {
-
         let event = ShapeStrokeColorChangedEvent(
             elementId: shapeElement.id,
             oldColor: shapeElement.strokeColor,
@@ -72,7 +68,6 @@ final class ShapeEditUseCase {
 
     /// 図形の枠線太さを更新
     func updateShapeStrokeWidth(_ shapeElement: ShapeElement, newWidth: CGFloat) {
-
         let event = ShapeStrokeWidthChangedEvent(
             elementId: shapeElement.id,
             oldWidth: shapeElement.strokeWidth,
@@ -84,7 +79,6 @@ final class ShapeEditUseCase {
 
     /// 図形の枠線モードを更新
     func updateShapeStrokeMode(_ shapeElement: ShapeElement, newMode: StrokeMode) {
-
         let event = ShapeStrokeModeChangedEvent(
             elementId: shapeElement.id,
             oldMode: shapeElement.strokeMode,
@@ -96,7 +90,6 @@ final class ShapeEditUseCase {
 
     /// 図形の角丸半径を更新
     func updateShapeCornerRadius(_ shapeElement: ShapeElement, newRadius: CGFloat) {
-
         let event = ShapeCornerRadiusChangedEvent(
             elementId: shapeElement.id,
             oldRadius: shapeElement.cornerRadius,
@@ -108,7 +101,6 @@ final class ShapeEditUseCase {
 
     /// 図形の辺の数を更新
     func updateShapeSides(_ shapeElement: ShapeElement, newSides: Int) {
-
         let event = ShapeSidesChangedEvent(
             elementId: shapeElement.id,
             oldSides: shapeElement.sides,
@@ -120,7 +112,6 @@ final class ShapeEditUseCase {
 
     /// 図形のグラデーション色を更新
     func updateShapeGradientColors(_ shapeElement: ShapeElement, oldStartColor: UIColor, newStartColor: UIColor, oldEndColor: UIColor, newEndColor: UIColor) {
-
         let event = ShapeGradientColorsChangedEvent(
             elementId: shapeElement.id,
             oldStartColor: oldStartColor,
@@ -133,7 +124,6 @@ final class ShapeEditUseCase {
     }
 
     func updateShapeGradientAngle(_ shapeElement: ShapeElement, newAngle: CGFloat) {
-
         let event = ShapeGradientAngleChangedEvent(
             elementId: shapeElement.id,
             oldAngle: shapeElement.gradientAngle,

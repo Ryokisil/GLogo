@@ -37,40 +37,40 @@ struct ElementSelectionView: View {
         ZStack {
             // 選択ボーダー（移動・拡大縮小・回転のジェスチャーを受ける領域）
             SelectionBorder(frame: localFrame)
-            .simultaneousGesture(
-                DragGesture(minimumDistance: 0, coordinateSpace: .global)
-                    .onChanged { value in
-                        // 2本目の指を置くと、終了通知なしで別の指を追い直す。そのとき始点が変わる。
-                        onMoveChanged?(value.translation, value.startLocation)
-                    }
-                    .onEnded { _ in
-                        onMoveEnded?()
-                    }
-            )
-            .simultaneousGesture(
-                MagnificationGesture()
-                    .onChanged { scale in
-                        onMagnifyChanged?(scale)
-                    }
-                    .onEnded { _ in
-                        onMagnifyEnded?()
-                    }
-            )
-            .simultaneousGesture(
-                RotationGesture()
-                    .onChanged { angle in
-                        onRotateGestureChanged?(angle.radians)
-                    }
-                    .onEnded { _ in
-                        onRotateGestureEnded?()
-                    }
-            )
-#if DEBUG
-            // UI テストが、対象要素の位置・サイズ・回転を Undo／Redo の前後で比べるための値。
-            .accessibilityElement()
-            .accessibilityIdentifier("editor.canvas.selection")
-            .accessibilityValue(Self.debugTransformValue(for: element))
-#endif
+                .simultaneousGesture(
+                    DragGesture(minimumDistance: 0, coordinateSpace: .global)
+                        .onChanged { value in
+                            // 2本目の指を置くと、終了通知なしで別の指を追い直す。そのとき始点が変わる。
+                            onMoveChanged?(value.translation, value.startLocation)
+                        }
+                        .onEnded { _ in
+                            onMoveEnded?()
+                        }
+                )
+                .simultaneousGesture(
+                    MagnificationGesture()
+                        .onChanged { scale in
+                            onMagnifyChanged?(scale)
+                        }
+                        .onEnded { _ in
+                            onMagnifyEnded?()
+                        }
+                )
+                .simultaneousGesture(
+                    RotationGesture()
+                        .onChanged { angle in
+                            onRotateGestureChanged?(angle.radians)
+                        }
+                        .onEnded { _ in
+                            onRotateGestureEnded?()
+                        }
+                )
+            #if DEBUG
+                // UI テストが、対象要素の位置・サイズ・回転を Undo／Redo の前後で比べるための値。
+                .accessibilityElement()
+                .accessibilityIdentifier("editor.canvas.selection")
+                .accessibilityValue(Self.debugTransformValue(for: element))
+            #endif
 
             // ロック中はロック表示を出す（ハンドルUIは廃止し、ジェスチャー操作に統一）
             if element.isLocked {
@@ -99,17 +99,17 @@ struct ElementSelectionView: View {
         )
     }
 
-#if DEBUG
-    /// UI テスト用の値。キャンバス座標の位置・サイズと回転（ラジアン）を、比較しやすい固定の書式で返す。
-    static func debugTransformValue(for element: LogoElement) -> String {
-        String(
-            format: "x=%.2f y=%.2f w=%.2f h=%.2f r=%.4f",
-            element.position.x, element.position.y,
-            element.size.width, element.size.height,
-            element.rotation
-        )
-    }
-#endif
+    #if DEBUG
+        /// UI テスト用の値。キャンバス座標の位置・サイズと回転（ラジアン）を、比較しやすい固定の書式で返す。
+        static func debugTransformValue(for element: LogoElement) -> String {
+            String(
+                format: "x=%.2f y=%.2f w=%.2f h=%.2f r=%.4f",
+                element.position.x, element.position.y,
+                element.size.width, element.size.height,
+                element.rotation
+            )
+        }
+    #endif
 }
 
 /// 選択ボーダーを表示するビュー。ジェスチャーは呼び出し元が付ける
@@ -132,7 +132,7 @@ struct SelectionBorder: View {
             )
             .frame(width: frame.width, height: frame.height)
             .position(x: frame.midX, y: frame.midY)
-            .contentShape(Rectangle())  // タッチ領域を確保
+            .contentShape(Rectangle()) // タッチ領域を確保
     }
 }
 
