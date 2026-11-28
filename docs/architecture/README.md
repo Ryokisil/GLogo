@@ -275,7 +275,10 @@ HandsPOSの設計方式が全画面で統一されているとは確認してい
 - 詳細文書の「既存テスト」は所在と検証内容の記録であり、今回の実行成功を示しません。
 - 調査記録の作成では文書を追加・更新しました。その後、Xcodeで閲覧できるよう`docs`のフォルダ参照を追加しています。アプリ実装と永続化形式は変更していません。
 - 実装時は対象のテストを実行し、変更範囲に応じてビルド、`swiftformat GLogo/ --lint`、UI・保存結果の検証を行います。保存・描画・履歴の変更では回帰テストの意味も再確認します。
-- SwiftFormat（0.64.7）は 2026-11-28 に導入し、リポジトリ直下の `.swiftformat` に規則を置きました。それまで lint は一度も実行していませんでした。最初の整形では、空白・空行・括弧の位置だけを直しました（91ファイル。空白を除いた中身が変わらないことと、ライセンスの複数行の文字列の値が変わらないことを確かめた）。このプロジェクトの書き方とぶつかる6規則は止めています（1行の本体を広げる3規則、`redundantSelf`、`docComments`、`trailingCommas`）。コードに手を入れる23規則（`redundantReturn`・`redundantOptionalBinding`・`unusedArguments` など、単独で約750件）は保留にし、入れるかは規則ごとにテストと一緒に判断します。対象は AGENTS.md のコマンドと同じ `GLogo/` だけで、テスト（`GLogoTests/`・`GLogoUITests/`）はまだ整えていません。
+- SwiftFormat（0.64.7）は 2026-11-28 に導入し、リポジトリ直下の `.swiftformat` に規則を置きました（それまで lint は一度も実行していなかった）。対象はアプリとテストで、確認は `swiftformat GLogo/ GLogoTests/ GLogoUITests/ --lint` です。
+  - 規則：このプロジェクトの書き方とぶつかる7規則（1行の本体を広げる4規則、`redundantSelf`、`docComments`、`trailingCommas`）を止め、ほかの既定の規則はすべて使います。`@testable import` は最後に置きます。古い版で整えないよう、`--min-version` で版を固定しました。
+  - 整形のコミット：空白だけのものが2つ（アプリ91ファイル・テスト73ファイル。空白を除いた中身と、複数行の文字列の値が変わらないことを確かめた）。コードに手を入れる規則は、表記の簡略化・制御の書き方・宣言の形・SwiftUI とテストの4つの組に分けて、4つのコミットにしました。各組でビルドを確かめ、最後に GLogoTests 全体と UI テストを実行しました。この6つのコミットは `.git-blame-ignore-revs` に書き、`git blame` で飛ばします（手元では `git config blame.ignoreRevsFile .git-blame-ignore-revs` が必要）。
+  - 自動の確認：コミットの前の git のフック（`scripts/git-hooks/pre-commit`。コミットに入る内容を確かめる。有効にするには `git config core.hooksPath scripts/git-hooks`）と、GitHub Actions（`.github/workflows/swiftformat.yml`。push と PR ごとに、Linux で lint だけを実行する）の2つです。Xcode のインデントの直し（Ctrl+I）は SwiftFormat と結果が違うことがあるため、使ったあとは `swiftformat` をかけ直します。
 
 ### 文書作成後の確認
 
