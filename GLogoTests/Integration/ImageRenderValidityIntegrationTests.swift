@@ -227,12 +227,12 @@ final class ImageRenderValidityIntegrationTests: XCTestCase {
     }
 
     @MainActor
-    func test_sameIDReplacement_resetsAdjustmentStart() {
+    func test_sameIDReplacement_resetsAdjustmentStart() throws {
         let scheduler = ManualImageRenderScheduler()
         let (editor, panels, image) = makeContext(ImageRenderRefreshUseCase(renderScheduler: scheduler))
         panels.imageAdjustment.beginImageAdjustmentEditing(.brightness)
         panels.imageAdjustment.updateImageAdjustment(.brightness, value: 0.2)
-        let replacement = ImageElementFactory().makeElement(imageData: snapshotImage(.green).pngData()!)
+        let replacement = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.green).pngData()))
         replacement.id = image.id
         replacement.brightnessAdjustment = 0.3
         editor.project.elements = [replacement]

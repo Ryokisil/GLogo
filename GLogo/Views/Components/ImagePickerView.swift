@@ -48,22 +48,20 @@ struct ImagePickerView: View {
     @Environment(\.presentationMode) var presentationMode
 
     var body: some View {
-        Group {
-            if source == .photoLibrary {
-                if #available(iOS 14, *) {
-                    PhotoPicker(onSelect: { imageInfo in
-                        onSelect(imageInfo)
-                    })
-                } else {
-                    LegacyImagePicker(source: .photoLibrary, onSelect: { imageInfo in
-                        onSelect(imageInfo)
-                    })
-                }
+        if source == .photoLibrary {
+            if #available(iOS 14, *) {
+                PhotoPicker(onSelect: { imageInfo in
+                    onSelect(imageInfo)
+                })
             } else {
-                LegacyImagePicker(source: .camera, onSelect: { imageInfo in
+                LegacyImagePicker(source: .photoLibrary, onSelect: { imageInfo in
                     onSelect(imageInfo)
                 })
             }
+        } else {
+            LegacyImagePicker(source: .camera, onSelect: { imageInfo in
+                onSelect(imageInfo)
+            })
         }
     }
 }

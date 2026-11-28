@@ -118,7 +118,6 @@ struct AppSettingsView: View {
     ///   - subtitle: 補足説明（ローカライズキー）
     ///   - systemImage: 左側に表示するSF Symbols名
     /// - Returns: 設定行ビュー
-    @ViewBuilder
     private func settingsRow(title: LocalizedStringKey, subtitle: LocalizedStringKey, systemImage: String) -> some View {
         HStack(spacing: 12) {
             Image(systemName: systemImage)

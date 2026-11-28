@@ -1,5 +1,5 @@
 # SwiftFormat の設定。AGENTS.md の書き方（4スペースのインデント、1行の計算プロパティ、// と /// の使い分け）に合わせる。
-# 確認は `swiftformat GLogo/ --lint`、整形は `swiftformat GLogo/`。
+# 確認は `swiftformat GLogo/ GLogoTests/ GLogoUITests/ --lint`、整形は同じ対象に `swiftformat` を実行する。
 
 --swiftversion 6.2
 --indent 4
@@ -11,14 +11,9 @@
 # import は並べ替えるが、@testable import は今までどおり最後に置く
 --import-grouping testable-last
 
-# このプロジェクトの書き方とぶつかるため止める
+# このプロジェクトの書き方とぶつかるため止める（ほかの既定の規則はすべて使う）
 # - wrapPropertyBodies・wrapFunctionBodies・wrapIfStatementBodies・wrapLoopBodies：1行の本体を複数行に広げる
 # - redundantSelf：init などで意図して書いている self を消す
 # - docComments：// と /// の使い分け（AGENTS.md の Comment Guidelines）を書き換える
 # - trailingCommas：複数行の配列・引数の末尾にカンマを足す
 --disable wrapPropertyBodies,wrapFunctionBodies,wrapIfStatementBodies,wrapLoopBodies,redundantSelf,docComments,trailingCommas
-
-# コードに手を入れる規則。入れるかは規則ごとに、テストと一緒に別の変更で判断する（2026-11-28 時点で保留）
---disable contentBuilder,redundantSwiftUIGroup
-# テストのコードに手を入れる規則（同じく保留）
---disable noForceUnwrapInTests

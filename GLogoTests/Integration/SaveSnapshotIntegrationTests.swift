@@ -26,7 +26,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
             } else {
                 coordinator.save(project: project, completion: completion)
             }
-            image.replaceImageSource(with: snapshotImage(.blue).pngData()!, resetAdjustments: true)
+            try image.replaceImageSource(with: XCTUnwrap(snapshotImage(.blue).pngData()), resetAdjustments: true)
             image.showFrame = true
             image.size = CGSize(width: 3, height: 2)
             project.backgroundSettings.color = .green
@@ -47,7 +47,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
         defer { processor.resume() }
         let coordinator = SaveImageCoordinator(processingService: processor, writer: writer)
         let (project, base) = makeProject()
-        let overlay = ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!, importOrder: 2)
+        let overlay = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.blue).pngData()), importOrder: 2)
         overlay.imageRole = .overlay
         overlay.position = CGPoint(x: 4, y: 5)
         overlay.size = CGSize(width: 8, height: 8)
@@ -120,12 +120,12 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
     }
 
     @MainActor
-    func test_pendingSave_doesNotRetainSourceProject() async {
+    func test_pendingSave_doesNotRetainSourceProject() async throws {
         let writer = SnapshotWriter()
         var project: LogoProject? = makeProject().0
         weak var source = project
         let completed = expectation(description: "画面解放後の保存完了")
-        SaveImageCoordinator(processingService: ImageProcessingService(), writer: writer).save(project: project!) { result in
+        try SaveImageCoordinator(processingService: ImageProcessingService(), writer: writer).save(project: XCTUnwrap(project)) { result in
             if case let .failure(error) = result { XCTFail("\(error)") }
             completed.fulfill()
         }

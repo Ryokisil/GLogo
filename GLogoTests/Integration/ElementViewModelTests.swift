@@ -37,9 +37,9 @@ final class ElementViewModelTests: XCTestCase {
     }
 
     @MainActor
-    func test_selectionSwitch_updatesReferencesImmediately() async {
-        let targets: [LogoElement] = [TextElement(text: "Next"), ShapeElement(shapeType: .rectangle),
-                                      ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!)]
+    func test_selectionSwitch_updatesReferencesImmediately() async throws {
+        let targets: [LogoElement] = try [TextElement(text: "Next"), ShapeElement(shapeType: .rectangle),
+                                          ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.blue).pngData()))]
         for target in targets {
             let (editor, panel, _) = await makeContext()
             editor.project.addElement(target)
@@ -71,8 +71,8 @@ final class ElementViewModelTests: XCTestCase {
     }
 
     @MainActor
-    func test_imageSelection_clearsImageReferencesImmediately() {
-        let image = ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!)
+    func test_imageSelection_clearsImageReferencesImmediately() throws {
+        let image = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.blue).pngData()))
         let text = TextElement(text: "Next")
         let project = LogoProject()
         project.addElement(image)

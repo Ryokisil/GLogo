@@ -222,10 +222,10 @@ final class ImageFrameViewModelTests: XCTestCase {
     }
 
     @MainActor
-    func test_frameLifetime_doesNotRetainOwners() {
+    func test_frameLifetime_doesNotRetainOwners() throws {
         var editor: EditorViewModel? = EditorViewModel()
-        var parent: ElementViewModel? = ElementViewModel(editorViewModel: editor!)
-        var frame: ImageFrameViewModel? = parent!.imageFrame
+        var parent: ElementViewModel? = try ElementViewModel(editorViewModel: XCTUnwrap(editor))
+        var frame: ImageFrameViewModel? = try XCTUnwrap(parent?.imageFrame)
         weak var weakEditor = editor
         weak var weakParent = parent
         weak var weakFrame = frame

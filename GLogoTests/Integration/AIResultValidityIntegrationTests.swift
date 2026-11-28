@@ -9,7 +9,7 @@ final class AIResultValidityIntegrationTests: XCTestCase {
     private enum Operation: CaseIterable { case removal, blur, upscale }
 
     @MainActor
-    func test_staleResults_preserveCurrentState() async {
+    func test_staleResults_preserveCurrentState() async throws {
         for operation in Operation.allCases {
             for change in 0 ..< 7 {
                 let started = expectation(description: "処理開始 \(operation) / \(change)")
@@ -39,7 +39,7 @@ final class AIResultValidityIntegrationTests: XCTestCase {
                     image.brightnessAdjustment = 0.3
                 case 5: editor.revertSelectedImageToInitialState()
                 default:
-                    let replacement = ImageElementFactory().makeElement(imageData: snapshotImage(.green).pngData()!)
+                    let replacement = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.green).pngData()))
                     replacement.id = image.id
                     editor.project.elements = [replacement]
                     editor.selectElement(replacement)

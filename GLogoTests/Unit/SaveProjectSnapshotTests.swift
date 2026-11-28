@@ -10,8 +10,8 @@ final class SaveProjectSnapshotTests: XCTestCase {
         // 編集元の観察と受付には同じ管理役を使う。描画サービスは品質ごとに別の画像を返し、複製の状態を見分ける。
         let store = ImageRenderSessionStore()
         let preview = QualityPreviewService()
-        let image = ImageElementFactory(previewService: preview)
-            .makeElement(imageData: snapshotImage(.red).pngData()!, importOrder: 7)
+        let image = try ImageElementFactory(previewService: preview)
+            .makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()), importOrder: 7)
         image.imageRole = .base
         image.zIndex = 155
         image.name = "Base"
@@ -133,7 +133,7 @@ final class SaveProjectSnapshotTests: XCTestCase {
         let copy = try XCTUnwrap(snapshot.project.elements.first as? ImageElement)
         let frozen = try XCTUnwrap(snapshot.originalImage(of: copy))
         try FileManager.default.removeItem(at: url)
-        image.replaceImageSource(with: snapshotImage(.blue).pngData()!, resetAdjustments: true)
+        try image.replaceImageSource(with: XCTUnwrap(snapshotImage(.blue).pngData()), resetAdjustments: true)
         // 編集元の失効は、差し替えのイベントの範囲で履歴が管理役に求める。
         store.invalidateForSourceChange(of: image)
         XCTAssertTrue(snapshot.originalImage(of: copy) === frozen)
@@ -199,9 +199,9 @@ final class SaveProjectSnapshotTests: XCTestCase {
 
     /// 受付では、画像要素ごとに要素の順で1回ずつ、エディタの管理役から元画像だけを受け取って固定する。
     @MainActor
-    func test_snapshot_readsOriginalsThroughStore() {
-        let first = ImageElementFactory().makeElement(imageData: snapshotImage(.red).pngData()!)
-        let second = ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!)
+    func test_snapshot_readsOriginalsThroughStore() throws {
+        let first = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()))
+        let second = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.blue).pngData()))
         let project = LogoProject()
         project.elements = [first, TextElement(text: "A", fontSize: 12), second]
         // 要素自身の画像（赤・青）と別の画像を返し、固定した画像の出どころを見分ける。
@@ -222,7 +222,7 @@ final class SaveProjectSnapshotTests: XCTestCase {
     /// 範囲は自分の複製にだけ画像を返す。編集元の要素と、同じ ID を持つ別の保存要求の複製には返さない。
     @MainActor
     func test_snapshot_servesOnlyOwnCopies() throws {
-        let image = ImageElementFactory().makeElement(imageData: snapshotImage(.red).pngData()!)
+        let image = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()))
         let project = LogoProject()
         project.addElement(image)
         let store = ImageRenderSessionStore()

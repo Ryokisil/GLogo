@@ -226,9 +226,9 @@ final class ShapeEditingViewModelTests: XCTestCase {
     }
 
     @MainActor
-    func test_childLifetime_doesNotRetainOwners() {
+    func test_childLifetime_doesNotRetainOwners() throws {
         var editor: EditorViewModel? = EditorViewModel()
-        var parent: ElementViewModel? = ElementViewModel(editorViewModel: editor!)
+        var parent: ElementViewModel? = try ElementViewModel(editorViewModel: XCTUnwrap(editor))
         var child: ShapeEditingViewModel? = parent?.shapeEditing
         let editorReleased = { [weak editor] in editor == nil }
         let parentReleased = { [weak parent] in parent == nil }

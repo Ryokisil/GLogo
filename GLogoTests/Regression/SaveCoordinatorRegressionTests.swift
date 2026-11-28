@@ -92,9 +92,9 @@ private final class CapturingPhotoLibraryWriter: @unchecked Sendable, PhotoLibra
 /// 合成保存異常系の回帰テスト
 final class SaveCoordinatorRegressionTests: XCTestCase {
     /// 単画像かつ見た目追加なしなら通常保存が選ばれること
-    func testResolveMode_SinglePlainImage_ReturnsIndividual() {
+    func testResolveMode_SinglePlainImage_ReturnsIndividual() throws {
         let policy = SaveImagePolicy()
-        let imageElement = ImageElementFactory().makeElement(imageData: makeSolidImage(color: .white).pngData()!, importOrder: 0)
+        let imageElement = try ImageElementFactory().makeElement(imageData: XCTUnwrap(makeSolidImage(color: .white).pngData()), importOrder: 0)
 
         let mode = policy.resolveMode(elements: [imageElement])
 
@@ -104,9 +104,9 @@ final class SaveCoordinatorRegressionTests: XCTestCase {
     }
 
     /// 単画像でもフレーム付きなら合成保存が選ばれること
-    func testResolveMode_SingleFramedImage_ReturnsComposite() {
+    func testResolveMode_SingleFramedImage_ReturnsComposite() throws {
         let policy = SaveImagePolicy()
-        let imageElement = ImageElementFactory().makeElement(imageData: makeSolidImage(color: .white).pngData()!, importOrder: 0)
+        let imageElement = try ImageElementFactory().makeElement(imageData: XCTUnwrap(makeSolidImage(color: .white).pngData()), importOrder: 0)
         imageElement.showFrame = true
         imageElement.frameWidth = 8
         imageElement.frameStyle = .simple
@@ -120,9 +120,9 @@ final class SaveCoordinatorRegressionTests: XCTestCase {
     }
 
     /// 画像1枚でもテキストを追加すると composite 保存へ切り替わること
-    func testResolveMode_SingleImageWithText_ReturnsComposite() {
+    func testResolveMode_SingleImageWithText_ReturnsComposite() throws {
         let policy = SaveImagePolicy()
-        let imageElement = ImageElementFactory().makeElement(imageData: makeSolidImage(color: .white).pngData()!, importOrder: 0)
+        let imageElement = try ImageElementFactory().makeElement(imageData: XCTUnwrap(makeSolidImage(color: .white).pngData()), importOrder: 0)
         let textElement = TextElement(text: "T", fontName: "HelveticaNeue", fontSize: 20, textColor: .black)
         textElement.position = CGPoint(x: 10, y: 10)
         textElement.size = CGSize(width: 40, height: 20)

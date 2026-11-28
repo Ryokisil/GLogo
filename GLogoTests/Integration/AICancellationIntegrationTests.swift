@@ -65,13 +65,13 @@ final class AICancellationIntegrationTests: XCTestCase {
     }
 
     @MainActor
-    func test_ownerRelease_cancelsRequest() async {
+    func test_ownerRelease_cancelsRequest() async throws {
         let started = expectation(description: "加工開始")
         let cancelled = expectation(description: "所有者解放で取消")
         let processor = CancellationImageProcessor(started: started, cancelled: cancelled)
         var context: (EditorViewModel, AIToolsViewModel, ImageElement)? = makeContext(processor)
         weak var owner = context?.1
-        context?.1.requestAIBackgroundRemoval(for: context!.2)
+        try context?.1.requestAIBackgroundRemoval(for: XCTUnwrap(context?.2))
         await fulfillment(of: [started], timeout: 1)
         context = nil
         XCTAssertNil(owner)

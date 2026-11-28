@@ -119,7 +119,7 @@ final class ImageSourceIsolationTests: XCTestCase {
     func test_projectDecode_isolatesResolverWithoutChangingFormat() throws {
         let store = ImageRenderSessionStore()
         let project = LogoProject()
-        project.addElement(ImageElementFactory().makeElement(imageData: snapshotImage(.green).pngData()!))
+        try project.addElement(ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.green).pngData())))
         let data = try JSONEncoder().encode(project)
         let firstResolver = SourceResolverSpy(image: snapshotImage(.red))
         let secondResolver = SourceResolverSpy(image: snapshotImage(.blue))
@@ -147,8 +147,8 @@ final class ImageSourceIsolationTests: XCTestCase {
             let coordinator = ImageImportCoordinator(useCase: ImageImportUseCase(
                 elementBuilder: ImageImportElementBuilder(elementFactory: ImageElementFactory(sourceResolver: resolver))
             ))
-            let result = try XCTUnwrap(coordinator.importImage(
-                source: .imageData(snapshotImage(.red).pngData()!), project: LogoProject(),
+            let result = try XCTUnwrap(try coordinator.importImage(
+                source: .imageData(XCTUnwrap(snapshotImage(.red).pngData())), project: LogoProject(),
                 viewportSize: CGSize(width: 320, height: 640), assetIdentifier: nil, canvasSize: canvas
             ))
             XCTAssertTrue(store.originalImage(of: result.element) === resolver.image)

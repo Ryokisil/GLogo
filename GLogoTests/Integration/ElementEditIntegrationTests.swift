@@ -110,9 +110,9 @@ final class ElementEditIntegrationTests: XCTestCase {
     }
 
     @MainActor
-    func test_retainedUseCases_doNotRetainEditor() {
+    func test_retainedUseCases_doNotRetainEditor() throws {
         var editor: EditorViewModel? = EditorViewModel()
-        let useCases = (editor!.textEdits, editor!.shapeEdits, editor!.imageEdits)
+        let useCases = try (XCTUnwrap(editor?.textEdits), XCTUnwrap(editor?.shapeEdits), XCTUnwrap(editor?.imageEdits))
         weak var weakEditor = editor
         editor = nil
         XCTAssertNil(weakEditor)

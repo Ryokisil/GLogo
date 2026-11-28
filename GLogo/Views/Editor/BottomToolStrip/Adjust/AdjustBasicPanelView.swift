@@ -247,13 +247,12 @@ struct AdjustBasicPanelView: View {
         )
     }
 
+    @ViewBuilder
     private var editorSection: some View {
-        Group {
-            if selectedControl == .curve {
-                toneCurveSection
-            } else {
-                sliderSection
-            }
+        if selectedControl == .curve {
+            toneCurveSection
+        } else {
+            sliderSection
         }
     }
 

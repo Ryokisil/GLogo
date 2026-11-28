@@ -13,9 +13,9 @@ final class TextEffectScalingTests: XCTestCase {
     // MARK: - scaled(by:) テスト
 
     /// ShadowEffect の scaled がオフセットとぼかし半径を正しくスケーリングすること
-    func testShadowEffect_scaled_scalesOffsetAndBlur() {
+    func testShadowEffect_scaled_scalesOffsetAndBlur() throws {
         let shadow = ShadowEffect(color: .red, offset: CGSize(width: 4, height: 6), blurRadius: 8)
-        let scaled = shadow.scaled(by: 2.0) as! ShadowEffect
+        let scaled = try XCTUnwrap(shadow.scaled(by: 2.0) as? ShadowEffect)
 
         XCTAssertEqual(scaled.offset.width, 8.0, accuracy: 0.001)
         XCTAssertEqual(scaled.offset.height, 12.0, accuracy: 0.001)
@@ -23,17 +23,17 @@ final class TextEffectScalingTests: XCTestCase {
     }
 
     /// StrokeEffect の scaled が太さを正しくスケーリングすること
-    func testStrokeEffect_scaled_scalesWidth() {
+    func testStrokeEffect_scaled_scalesWidth() throws {
         let stroke = StrokeEffect(color: .blue, width: 3.0)
-        let scaled = stroke.scaled(by: 1.5) as! StrokeEffect
+        let scaled = try XCTUnwrap(stroke.scaled(by: 1.5) as? StrokeEffect)
 
         XCTAssertEqual(scaled.width, 4.5, accuracy: 0.001)
     }
 
     /// GlowEffect の scaled が半径を正しくスケーリングすること
-    func testGlowEffect_scaled_scalesRadius() {
+    func testGlowEffect_scaled_scalesRadius() throws {
         let glow = GlowEffect(color: .white, radius: 5.0)
-        let scaled = glow.scaled(by: 3.0) as! GlowEffect
+        let scaled = try XCTUnwrap(glow.scaled(by: 3.0) as? GlowEffect)
 
         XCTAssertEqual(scaled.radius, 15.0, accuracy: 0.001)
     }
@@ -41,9 +41,9 @@ final class TextEffectScalingTests: XCTestCase {
     // MARK: - deepCopy テスト
 
     /// ShadowEffect のディープコピーが独立していること
-    func testDeepCopy_ShadowEffect_independentMutation() {
+    func testDeepCopy_ShadowEffect_independentMutation() throws {
         let shadow = ShadowEffect(color: .black, offset: CGSize(width: 2, height: 2), blurRadius: 3)
-        let copy = shadow.deepCopy() as! ShadowEffect
+        let copy = try XCTUnwrap(shadow.deepCopy() as? ShadowEffect)
 
         copy.blurRadius = 99
         copy.offset = CGSize(width: 50, height: 50)
@@ -53,9 +53,9 @@ final class TextEffectScalingTests: XCTestCase {
     }
 
     /// StrokeEffect のディープコピーが独立していること
-    func testDeepCopy_StrokeEffect_independentMutation() {
+    func testDeepCopy_StrokeEffect_independentMutation() throws {
         let stroke = StrokeEffect(color: .red, width: 5)
-        let copy = stroke.deepCopy() as! StrokeEffect
+        let copy = try XCTUnwrap(stroke.deepCopy() as? StrokeEffect)
 
         copy.width = 99
 
@@ -63,9 +63,9 @@ final class TextEffectScalingTests: XCTestCase {
     }
 
     /// GlowEffect のディープコピーが独立していること
-    func testDeepCopy_GlowEffect_independentMutation() {
+    func testDeepCopy_GlowEffect_independentMutation() throws {
         let glow = GlowEffect(color: .white, radius: 10)
-        let copy = glow.deepCopy() as! GlowEffect
+        let copy = try XCTUnwrap(glow.deepCopy() as? GlowEffect)
 
         copy.radius = 99
 
@@ -73,9 +73,9 @@ final class TextEffectScalingTests: XCTestCase {
     }
 
     /// GradientFillEffect のディープコピーが独立していること
-    func testDeepCopy_GradientFillEffect_independentMutation() {
+    func testDeepCopy_GradientFillEffect_independentMutation() throws {
         let gradient = GradientFillEffect(startColor: .red, endColor: .blue, angle: 45, opacity: 0.6)
-        let copy = gradient.deepCopy() as! GradientFillEffect
+        let copy = try XCTUnwrap(gradient.deepCopy() as? GradientFillEffect)
 
         copy.angle = 180
         copy.opacity = 0.2
@@ -85,13 +85,13 @@ final class TextEffectScalingTests: XCTestCase {
     }
 
     /// TextElement.copy() がエフェクトをディープコピーすること
-    func testTextElement_copy_deepCopiesEffects() {
+    func testTextElement_copy_deepCopiesEffects() throws {
         let textElement = TextElement(text: "Test", fontName: "HelveticaNeue", fontSize: 20, textColor: .white)
         let shadow = ShadowEffect(color: .black, offset: CGSize(width: 2, height: 2), blurRadius: 3)
         textElement.effects = [shadow]
 
-        let copied = textElement.copy() as! TextElement
-        let copiedShadow = copied.effects.first as! ShadowEffect
+        let copied = try XCTUnwrap(textElement.copy() as? TextElement)
+        let copiedShadow = try XCTUnwrap(copied.effects.first as? ShadowEffect)
         copiedShadow.blurRadius = 99
 
         XCTAssertEqual(shadow.blurRadius, 3.0, accuracy: 0.001, "コピー元のエフェクトが汚染されていないこと")
@@ -175,7 +175,7 @@ final class TextEffectScalingTests: XCTestCase {
         let data = try JSONEncoder().encode(textElement)
 
         // effects キーを削除して再エンコード
-        var json = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+        var json = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? [String: Any])
         json.removeValue(forKey: "effects")
         let modifiedData = try JSONSerialization.data(withJSONObject: json)
 
@@ -188,7 +188,7 @@ final class TextEffectScalingTests: XCTestCase {
         let gradient = GradientFillEffect(startColor: .red, endColor: .blue, angle: 30, opacity: 0.2)
         let data = try JSONEncoder().encode(AnyTextEffect(gradient))
 
-        var json = try JSONSerialization.jsonObject(with: data) as! [String: Any]
+        var json = try XCTUnwrap(try JSONSerialization.jsonObject(with: data) as? [String: Any])
         json.removeValue(forKey: "opacity")
         let modifiedData = try JSONSerialization.data(withJSONObject: json)
 
