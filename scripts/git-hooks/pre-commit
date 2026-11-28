@@ -1,0 +1,29 @@
+#!/bin/sh
+# コミットの前に、ステージした Swift ファイルが SwiftFormat の規則（.swiftformat）に合っているかを確かめる。
+# 作業ツリーではなく、コミットに入る内容（インデックス）を確かめる（一時インデックスや read-tree でのコミットにも対応する）。
+#
+# 有効にする:   git config core.hooksPath scripts/git-hooks
+# 一度だけ飛ばす: git commit --no-verify
+
+if ! command -v swiftformat >/dev/null 2>&1; then
+    echo "pre-commit: swiftformat が見つかりません（brew install swiftformat）。確かめられないため、コミットを止めます。" >&2
+    exit 1
+fi
+
+# 対象は lint のコマンドと同じ3つのフォルダ。git の pathspec の * は / もまたぐため、下の階層も含む。
+failed=$(
+    git diff --cached --name-only --diff-filter=ACMR -- 'GLogo/*.swift' 'GLogoTests/*.swift' 'GLogoUITests/*.swift' |
+        while IFS= read -r file; do
+            # --stdin-path を渡すと、そのパスから .swiftformat を探す
+            if ! git show ":$file" | swiftformat stdin --lint --stdin-path "$file" --quiet >/dev/null 2>&1; then
+                echo "$file"
+            fi
+        done
+)
+
+if [ -n "$failed" ]; then
+    echo "pre-commit: SwiftFormat の規則に合わないファイルがあります。" >&2
+    echo "$failed" | sed 's/^/  /' >&2
+    echo "直すには、swiftformat GLogo/ GLogoTests/ GLogoUITests/ を実行してから、もう一度 git add してください。" >&2
+    exit 1
+fi

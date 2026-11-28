@@ -1,0 +1,34 @@
+# SwiftFormat の規則（.swiftformat）に合っているかを、push と PR ごとに確かめる。
+# 書き方だけを確かめるので、軽い Linux のランナーで動かす（テストとビルドは手元で実行する）。
+name: SwiftFormat
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      # .swiftformat の --min-version と同じ版。上げるときは、ここのチェックサムも配布物から計算し直す
+      SWIFTFORMAT_VERSION: 0.64.7
+      SWIFTFORMAT_SHA256: 819aea026e1c630f46b234ed84481e56d9eb3cfe7024cd51b1af55169c8e13bb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install SwiftFormat
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/swiftformat.zip" \
+            "https://github.com/nicklockwood/SwiftFormat/releases/download/${SWIFTFORMAT_VERSION}/swiftformat_linux.zip"
+          echo "${SWIFTFORMAT_SHA256}  $RUNNER_TEMP/swiftformat.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/swiftformat.zip" -d "$RUNNER_TEMP/swiftformat"
+          chmod +x "$RUNNER_TEMP/swiftformat/swiftformat_linux"
+          "$RUNNER_TEMP/swiftformat/swiftformat_linux" --version
+
+      - name: Lint
+        run: '"$RUNNER_TEMP/swiftformat/swiftformat_linux" GLogo/ GLogoTests/ GLogoUITests/ --lint'
