@@ -31,7 +31,8 @@ final class ImageElementFactoryTests: XCTestCase {
         let data = try imageData(size: CGSize(width: 40, height: 20))
         XCTAssertNil(ImageElementFactory().makeElement(imageData: data).metadata)
         XCTAssertNil(ImageElementFactory().makeElement(
-            imageData: data, canvasSize: CGSize(width: 800, height: 600)).metadata)
+            imageData: data, canvasSize: CGSize(width: 800, height: 600)
+        ).metadata)
     }
 
     @MainActor

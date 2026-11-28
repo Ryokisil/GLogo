@@ -11,7 +11,6 @@ import UIKit
 @testable import GLogo
 
 final class UpscaleTileProcessorTests: XCTestCase {
-
     func testProcess_IdentityRendererPreservesTileLayout() throws {
         let inputImage = try XCTUnwrap(makeQuadrantImage())
         let processor = UpscaleTileProcessor(

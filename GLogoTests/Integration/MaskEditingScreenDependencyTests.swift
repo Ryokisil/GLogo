@@ -150,7 +150,8 @@ private struct OriginalImageResolver: ImageSourceResolving {
 
     func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
                              originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+                             highResThresholdMP: CGFloat) -> UIImage?
+    {
         originalImageProvider()
     }
 }

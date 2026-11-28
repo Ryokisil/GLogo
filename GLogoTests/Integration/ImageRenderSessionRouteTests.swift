@@ -216,7 +216,8 @@ final class ImageRenderSessionRouteTests: XCTestCase {
     /// 削除の前に問い合わせたかを調べるため、キャンバスに描く画像の問い合わせごとに、その時点で要素がプロジェクトにあったかを記録する。
     @MainActor
     private func recordMembership(of element: ImageElement, in editor: EditorViewModel,
-                                  spy: RenderSessionSpy) -> MembershipLog {
+                                  spy: RenderSessionSpy) -> MembershipLog
+    {
         let log = MembershipLog()
         spy.onRequest = { [weak editor] request, requested in
             guard request.kind == .drawingImage, requested === element, let editor else { return }
@@ -310,7 +311,7 @@ final class ImageRenderSessionRouteTests: XCTestCase {
         ), file: file, line: line)
         context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
         let offset = (Int(point.y) * width + Int(point.x)) * 4
-        let actual = Array(buffer[offset..<(offset + 4)])
+        let actual = Array(buffer[offset ..< (offset + 4)])
 
         var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
         expected.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
@@ -371,7 +372,8 @@ private struct ProviderPassingResolver: ImageSourceResolving {
 
     func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
                              originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+                             highResThresholdMP: CGFloat) -> UIImage?
+    {
         originalImageProvider()
     }
 }

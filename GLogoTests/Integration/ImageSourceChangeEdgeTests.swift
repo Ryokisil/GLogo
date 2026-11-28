@@ -91,7 +91,6 @@ final class ImageSourceChangeEdgeTests: XCTestCase {
         XCTAssertEqual(otherSource.originalCalls, otherCalls, "ほかの要素の元画像は取得し直さない")
     }
 
-
     /// 差し替え前のソースの種類によらず、差し替えの適用・Undo・Redo は配置サイズを変えない（各操作の直前の値のまま）。
     /// 差し替えの画像はデコードできる PNG にし、取得先はソースのある4通りとも、配置サイズと縦横比の違う画像を返す
     /// （配置サイズを画像から計算し直すと値が変わり、検出できる）。
@@ -131,7 +130,6 @@ final class ImageSourceChangeEdgeTests: XCTestCase {
             XCTAssertEqual(image.size, CGSize(width: 66, height: 22), "\(label)：Redo の直前の配置サイズを保つ")
         }
     }
-
 
     /// 差し替えの Undo 自体では元画像を取得しない。取得は次の表示の1回で、以前の画像を表示する
     /// （第23回で、復元の中の取り直しを外した）。ファイルを参照するソースでも、Undo の時点では読まない。
@@ -272,7 +270,8 @@ private final class EdgeSource: ImageSourceResolving, @unchecked Sendable {
 
     func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
                              originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+                             highResThresholdMP: CGFloat) -> UIImage?
+    {
         editingCalls += 1
         return originalImageProvider()
     }

@@ -28,7 +28,6 @@ import UniformTypeIdentifiers
 
 /// NFR向けパフォーマンス検証テスト（4K/8K Preview・Save・メモリ）
 final class NFRPerformanceTests: XCTestCase {
-
     // MARK: - Properties
 
     private var thresholds: NFRThresholds!

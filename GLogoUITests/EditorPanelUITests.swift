@@ -10,7 +10,6 @@
 import XCTest
 
 final class EditorPanelUITests: XCTestCase {
-
     private var app: XCUIApplication!
 
     override func setUpWithError() throws {
@@ -182,7 +181,7 @@ final class EditorPanelUITests: XCTestCase {
     /// 編集画面を2回開いて閉じる。画面ごとの依存は開くたびに作られるため、開き直しも確認する。
     @MainActor
     private func assertScreenOpensAndCancels(tab: String, openButtonID: String, cancelButtonID: String) {
-        for attempt in 1...2 {
+        for attempt in 1 ... 2 {
             let openButton = app.buttons[openButtonID]
             if !openButton.exists {
                 openAIToolsTab(tab)

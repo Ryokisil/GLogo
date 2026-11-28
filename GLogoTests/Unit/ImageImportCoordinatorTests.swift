@@ -13,7 +13,8 @@ final class ImageImportCoordinatorTests: XCTestCase {
         let originalIDs = project.elements.map(\.id)
         let result = try XCTUnwrap(ImageImportCoordinator().importImage(
             source: .uiImage(image), project: project, viewportSize: CGSize(width: 400, height: 800),
-            assetIdentifier: "asset", canvasSize: CGSize(width: 600, height: 400)))
+            assetIdentifier: "asset", canvasSize: CGSize(width: 600, height: 400)
+        ))
         XCTAssertEqual(project.elements.map(\.id), originalIDs)
         XCTAssertEqual(result.element.originalImportOrder, 2)
         XCTAssertEqual(result.element.imageRole, .overlay)
@@ -28,7 +29,8 @@ final class ImageImportCoordinatorTests: XCTestCase {
         let project = LogoProject()
         let result = ImageImportCoordinator().importImage(
             source: .uiImage(UIImage()), project: project, viewportSize: CGSize(width: 300, height: 600),
-            assetIdentifier: nil)
+            assetIdentifier: nil
+        )
         XCTAssertNil(result)
         XCTAssertTrue(project.elements.isEmpty)
     }

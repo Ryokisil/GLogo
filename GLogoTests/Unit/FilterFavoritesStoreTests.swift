@@ -11,7 +11,6 @@ import XCTest
 @testable import GLogo
 
 final class FilterFavoritesStoreTests: XCTestCase {
-
     /// テスト用に分離した UserDefaults
     private var testDefaults: UserDefaults!
 

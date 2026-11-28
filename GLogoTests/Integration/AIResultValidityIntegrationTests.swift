@@ -11,7 +11,7 @@ final class AIResultValidityIntegrationTests: XCTestCase {
     @MainActor
     func test_staleResults_preserveCurrentState() async throws {
         for operation in Operation.allCases {
-            for change in 0..<7 {
+            for change in 0 ..< 7 {
                 let started = expectation(description: "処理開始 \(operation) / \(change)")
                 let processor = DeferredImageProcessor(started: started)
                 let (editor, tools, image) = makeContext(processor)
@@ -200,9 +200,9 @@ final class AIResultValidityIntegrationTests: XCTestCase {
         let editor = EditorViewModel(project: project)
         editor.selectElement(image)
         let tools = AIToolsViewModel(edits: editor.imageEdits, renderSessions: editor.renderSessions,
-                                    backgroundRemovalUseCase: processor,
-                                    imageUpscaleUseCase: ImageUpscaleUseCase(lanczosPipeline: processor, realESRGANPipeline: processor),
-                                    selection: editor.$selectedElement.eraseToAnyPublisher())
+                                     backgroundRemovalUseCase: processor,
+                                     imageUpscaleUseCase: ImageUpscaleUseCase(lanczosPipeline: processor, realESRGANPipeline: processor),
+                                     selection: editor.$selectedElement.eraseToAnyPublisher())
         return (editor, tools, image)
     }
 
@@ -236,12 +236,14 @@ private actor DeferredImageProcessor: BackgroundRemovalProcessing, ImageUpscalin
         let image = try await suspend("upscale")
         return ImageUpscaleResult(image: image, appliedMethod: .lanczos, scaleFactor: .x2, actualScaleMultiplier: 2)
     }
+
     private func suspend(_ kind: String) async throws -> UIImage {
         try await withCheckedThrowingContinuation { continuation in
             continuations[kind] = continuation
             started.fulfill()
         }
     }
+
     func finish(_ kind: String, with result: Result<UIImage, Error>) {
         guard let continuation = continuations.removeValue(forKey: kind) else {
             XCTFail("未開始の処理: \(kind)")
@@ -249,6 +251,7 @@ private actor DeferredImageProcessor: BackgroundRemovalProcessing, ImageUpscalin
         }
         continuation.resume(with: result)
     }
+
     struct Failure: LocalizedError {
         var errorDescription: String? { "失効した要求のエラー" }
     }

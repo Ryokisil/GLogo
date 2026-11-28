@@ -10,7 +10,6 @@ import XCTest
 @testable import GLogo
 
 final class TextEffectScalingTests: XCTestCase {
-
     // MARK: - scaled(by:) テスト
 
     /// ShadowEffect の scaled がオフセットとぼかし半径を正しくスケーリングすること

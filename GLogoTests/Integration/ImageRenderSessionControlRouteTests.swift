@@ -85,7 +85,7 @@ final class ImageRenderSessionControlRouteTests: XCTestCase {
         let edits = context.editor.imageEdits
 
         // 新しい予約で古くなった結果
-        for index in 0..<2 {
+        for index in 0 ..< 2 {
             let started = expectation(description: "描画開始 \(index)")
             renderer.onStart = { started.fulfill() }
             refresh.scheduleFullQualityRefresh(for: image, edits: edits, renderSessions: context.spy) {}
@@ -269,7 +269,7 @@ final class ImageRenderSessionControlRouteTests: XCTestCase {
     }
 
     private func waitUntil(_ condition: () -> Bool) async {
-        for _ in 0..<200 where !condition() {
+        for _ in 0 ..< 200 where !condition() {
             try? await Task.sleep(nanoseconds: 5_000_000)
         }
     }
@@ -287,7 +287,8 @@ private final class CountingSource: ImageSourceResolving, @unchecked Sendable {
 
     func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
                              originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+                             highResThresholdMP: CGFloat) -> UIImage?
+    {
         editingCalls += 1
         return snapshotImage(.blue)
     }

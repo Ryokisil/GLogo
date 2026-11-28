@@ -10,7 +10,6 @@
 import XCTest
 
 final class EditorChromeUITests: XCTestCase {
-
     private var app: XCUIApplication!
 
     override func setUpWithError() throws {

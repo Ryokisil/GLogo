@@ -91,7 +91,6 @@ private final class CapturingPhotoLibraryWriter: @unchecked Sendable, PhotoLibra
 
 /// 合成保存異常系の回帰テスト
 final class SaveCoordinatorRegressionTests: XCTestCase {
-
     /// 単画像かつ見た目追加なしなら通常保存が選ばれること
     func testResolveMode_SinglePlainImage_ReturnsIndividual() {
         let policy = SaveImagePolicy()

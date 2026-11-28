@@ -22,7 +22,8 @@ final class EditorImageImportIntegrationTests: XCTestCase {
         let first = try XCTUnwrap(importer.calls.first)
         let second = try XCTUnwrap(importer.calls.last)
         guard case .imageData(let receivedData) = first.source,
-              case .uiImage(let receivedImage) = second.source else {
+              case .uiImage(let receivedImage) = second.source
+        else {
             return XCTFail("元データとクロップ済み画像の入力形式を保つ")
         }
         XCTAssertEqual(receivedData, data)
@@ -144,13 +145,15 @@ private final class ImporterSpy: ImageImporting {
         let assetIdentifier: String?
         let canvasSize: CGSize?
     }
+
     private(set) var calls: [Call] = []
     private let result: ImageImportResult?
 
     init(result: ImageImportResult? = nil) { self.result = result }
 
     func importImage(source: ImageImportSource, project: LogoProject, viewportSize: CGSize,
-                     assetIdentifier: String?, canvasSize: CGSize?) -> ImageImportResult? {
+                     assetIdentifier: String?, canvasSize: CGSize?) -> ImageImportResult?
+    {
         calls.append(Call(source: source, project: project, viewportSize: viewportSize,
                           assetIdentifier: assetIdentifier, canvasSize: canvasSize))
         return result

@@ -41,7 +41,7 @@ final class ProjectStorageAsyncConcurrencyIntegrationTests: XCTestCase {
     /// - Returns: なし
     func testSaveProjectAsync_ConcurrentRoundTripForMultipleProjects() async throws {
         let storage = ProjectStorage.shared
-        let descriptors = (0..<6).map { index in
+        let descriptors = (0 ..< 6).map { index in
             let project = makeProject(index: index)
             return (
                 id: project.id,

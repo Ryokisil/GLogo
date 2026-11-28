@@ -11,7 +11,6 @@ import UIKit
 @testable import GLogo
 
 final class ToneCurveFilterTests: XCTestCase {
-
     /// デフォルトのトーンカーブが恒等変換になることを確認
     ///  恒等変換とは「入力と出力が同じになる変換」のこと。ここではデフォルトのトーンカーブ（対角線のカーブ）を
     ///  適用しても、元の色が変わらない＝入力ピクセルと出力ピクセルが同じ、という意味。
@@ -49,7 +48,7 @@ final class ToneCurveFilterTests: XCTestCase {
         for step in stride(from: 0.0, through: 1.0, by: 0.1) {
             let v = interpolator.interpolate(at: CGFloat(step))
             XCTAssertGreaterThanOrEqual(v, last - 0.0001, "Value decreased at \(step)")
-            XCTAssertTrue((0.0...1.0).contains(v), "Value out of range at \(step)")
+            XCTAssertTrue((0.0 ... 1.0).contains(v), "Value out of range at \(step)")
             last = v
         }
     }

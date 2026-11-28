@@ -12,6 +12,7 @@ final class ElementEditTargetSpy: ImageEditCommitting {
         return ImageEditToken(element: ObjectIdentifier(element), imageRevision: element.editRevision,
                               historyRestorationRevision: 0)
     }
+
     private(set) var imageRefreshes: [(UUID, Bool)] = []
 
     func applyImageEvents(_ events: [EditorEvent], elementId: UUID, selectsResult: Bool) {

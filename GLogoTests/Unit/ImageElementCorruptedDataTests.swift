@@ -10,7 +10,6 @@ import XCTest
 @testable import GLogo
 
 final class ImageElementCorruptedDataTests: XCTestCase {
-
     @MainActor
     func testCorruptedImageDataReturnsNilImage() {
         let store = ImageRenderSessionStore()

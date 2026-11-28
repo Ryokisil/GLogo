@@ -107,12 +107,14 @@ final class ImagePreviewDependencyTests: XCTestCase {
         let store = ImageRenderSessionStore()
         let service = PreviewDependencySpy(color: .yellow)
         let importer = ImageImportCoordinator(useCase: ImageImportUseCase(
-            elementBuilder: ImageImportElementBuilder(elementFactory: ImageElementFactory(previewService: service))))
+            elementBuilder: ImageImportElementBuilder(elementFactory: ImageElementFactory(previewService: service))
+        ))
         let data = try XCTUnwrap(snapshotImage(.green).pngData())
         for canvas in [nil, CGSize(width: 800, height: 600)] as [CGSize?] {
             let result = try XCTUnwrap(importer.importImage(
                 source: .imageData(data), project: LogoProject(), viewportSize: CGSize(width: 320, height: 640),
-                assetIdentifier: nil, canvasSize: canvas))
+                assetIdentifier: nil, canvasSize: canvas
+            ))
             XCTAssertTrue(result.element.previewService === service)
             XCTAssertTrue(store.displayImage(of: result.element) === service.output)
         }
@@ -262,20 +264,23 @@ private final class PreviewDependencySpy: ImagePreviewing, @unchecked Sendable {
     }
 
     func instantPreview(baseImage: UIImage?, params: ImageFilterParams,
-                        quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage? {
+                        quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+    {
         record(params: params, quality: quality, mode: mode)
         return output
     }
 
     func applyFilters(to image: UIImage, params: ImageFilterParams,
-                      quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage? {
+                      quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+    {
         lock.withLock { storage.syncCalls += 1 }
         record(params: params, quality: quality, mode: mode)
         return output
     }
 
     func applyFiltersAsync(to image: UIImage, params: ImageFilterParams,
-                           quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage? {
+                           quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage?
+    {
         lock.withLock { storage.asyncCalls += 1 }
         record(params: params, quality: quality, mode: mode)
         return output

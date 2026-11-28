@@ -12,7 +12,6 @@ import UIKit
 
 /// RevertとUndoの連続操作を検証する結合テスト
 final class RevertUndoSequenceIntegrationTests: XCTestCase {
-
     /// 手順:
     /// 1) 画像追加
     /// 2) 彩度を2.0へ変更

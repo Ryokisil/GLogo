@@ -72,7 +72,7 @@ final class DeviceCancellationPerformanceTests: XCTestCase {
 
     private func requireDevice() throws {
         #if targetEnvironment(simulator)
-        throw XCTSkip("実機の推論応答・物理メモリを測るテスト。Simulator の値は採用しない。")
+            throw XCTSkip("実機の推論応答・物理メモリを測るテスト。Simulator の値は採用しない。")
         #endif
     }
 

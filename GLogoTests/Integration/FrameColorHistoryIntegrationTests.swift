@@ -12,7 +12,6 @@ import UIKit
 
 /// フレーム色編集履歴の結合テスト
 final class FrameColorHistoryIntegrationTests: XCTestCase {
-
     /// メインループを短時間回して Combine 通知を反映する
     /// - Parameters: なし
     /// - Returns: なし

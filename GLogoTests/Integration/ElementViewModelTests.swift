@@ -39,7 +39,7 @@ final class ElementViewModelTests: XCTestCase {
     @MainActor
     func test_selectionSwitch_updatesReferencesImmediately() async {
         let targets: [LogoElement] = [TextElement(text: "Next"), ShapeElement(shapeType: .rectangle),
-                                     ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!)]
+                                      ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!)]
         for target in targets {
             let (editor, panel, _) = await makeContext()
             editor.project.addElement(target)

@@ -239,7 +239,8 @@ private final class CacheSourceSpy: ImageSourceResolving, @unchecked Sendable {
 
     func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
                              originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+                             highResThresholdMP: CGFloat) -> UIImage?
+    {
         proxyCalls += 1
         return proxy
     }
@@ -260,18 +261,21 @@ private final class CachePreviewSpy: ImagePreviewing, @unchecked Sendable {
     }
 
     func instantPreview(baseImage: UIImage?, params: ImageFilterParams,
-                        quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage? {
+                        quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+    {
         baseImage
     }
 
     func applyFilters(to image: UIImage, params: ImageFilterParams,
-                      quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage? {
+                      quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+    {
         lock.withLock { counts.render += 1 }
         return rendered
     }
 
     func applyFiltersAsync(to image: UIImage, params: ImageFilterParams,
-                           quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage? {
+                           quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage?
+    {
         applyFilters(to: image, params: params, quality: quality, mode: mode)
     }
 

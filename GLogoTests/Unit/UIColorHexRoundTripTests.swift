@@ -12,7 +12,6 @@ import UIKit
 
 /// UIColor の RGBA Hex 往復変換を検証するテスト
 final class UIColorHexRoundTripTests: XCTestCase {
-
     /// sRGB色で RGBA Hex 文字列の往復変換が安定することを検証
     /// - Parameters: なし
     /// - Returns: なし

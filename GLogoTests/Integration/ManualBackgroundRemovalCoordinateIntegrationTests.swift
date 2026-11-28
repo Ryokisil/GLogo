@@ -102,8 +102,8 @@ final class ManualBackgroundRemovalCoordinateIntegrationTests: XCTestCase {
         }
         var bytes = [UInt8](repeating: 0, count: 4)
         let context = try XCTUnwrap(CGContext(data: &bytes, width: 1, height: 1, bitsPerComponent: 8,
-                                             bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
-                                             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+                                              bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
+                                              bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
         context.draw(try XCTUnwrap(pixel.cgImage), in: CGRect(x: 0, y: 0, width: 1, height: 1))
         return CGFloat(bytes[3]) / 255
     }
@@ -119,7 +119,8 @@ private struct EditingResolutionResolver: ImageSourceResolving {
 
     func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
                              originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+                             highResThresholdMP: CGFloat) -> UIImage?
+    {
         guard usesProxy else { return originalImageProvider() }
         return ImageSourceResolver().resolveEditingImage(
             identifier: identifier, fileName: fileName, originalPath: originalPath,

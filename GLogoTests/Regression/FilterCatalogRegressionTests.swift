@@ -11,7 +11,6 @@ import XCTest
 
 /// フィルターカタログの不変条件を検証する回帰テスト
 final class FilterCatalogRegressionTests: XCTestCase {
-
     // MARK: - Standard
 
     /// StandardプリセットIDの重複を検出し、ID衝突による選択不整合を防ぐ

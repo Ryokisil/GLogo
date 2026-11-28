@@ -180,7 +180,7 @@ extension XCTestCase {
         var samples: [TimeInterval] = []
         samples.reserveCapacity(iterations)
 
-        for _ in 0..<iterations {
+        for _ in 0 ..< iterations {
             let start = CFAbsoluteTimeGetCurrent()
             do {
                 try block()

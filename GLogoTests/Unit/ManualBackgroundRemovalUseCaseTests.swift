@@ -11,7 +11,6 @@ import UIKit
 @testable import GLogo
 
 class ManualBackgroundRemovalUseCaseTests: XCTestCase {
-
     var useCase: ManualBackgroundRemovalUseCase!
     var testImage: UIImage!
 
@@ -273,7 +272,7 @@ class ManualBackgroundRemovalUseCaseTests: XCTestCase {
                             let sample = CGPoint(x: image.size.width * x, y: image.size.height * y)
                             let actual = displayPixel(in: result, at: sample)
                             let expected = displayPixel(in: image, at: sample)
-                            for channel in 0..<4 {
+                            for channel in 0 ..< 4 {
                                 XCTAssertEqual(Int(actual[channel]), Int(expected[channel]), accuracy: 3, label)
                             }
                         }

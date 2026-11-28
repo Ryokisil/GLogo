@@ -527,6 +527,7 @@ private struct DeniedWriter: PhotoLibraryWriting {
     func requestAuthorization(for accessLevel: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
         XCTFail("拒否されているときは、権限を求めない")
     }
+
     func performSave(of image: UIImage, format: SaveImageFormat) async throws {
         XCTFail("拒否されているときは、書き込まない")
     }
@@ -642,6 +643,7 @@ private final class SnapshotWriter: PhotoLibraryWriting, @unchecked Sendable {
     func requestAuthorization(for accessLevel: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
         lock.withLock { authorization = handler }
     }
+
     func authorize() {
         let handler = lock.withLock {
             let handler = authorization
@@ -651,6 +653,7 @@ private final class SnapshotWriter: PhotoLibraryWriting, @unchecked Sendable {
         XCTAssertNotNil(handler)
         handler?(.authorized)
     }
+
     func performSave(of image: UIImage, format: SaveImageFormat) async throws {
         lock.withLock {
             self.image = image
@@ -699,6 +702,7 @@ private final class PausedSnapshotProcessing: ImageProcessing, @unchecked Sendab
         XCTFail("合成モードを維持するべき")
         return nil
     }
+
     func makeCompositeImage(baseElement: ImageElement, project: LogoProject, images: any SaveImageReading) -> UIImage? {
         started.fulfill()
         guard gate.wait(timeout: .now() + 5) == .success else {
@@ -720,6 +724,7 @@ private actor SaveBoundaryAIProcessor: BackgroundRemovalProcessing {
             started.fulfill()
         }
     }
+
     func generateMask(from image: UIImage) async throws -> UIImage { image }
     func finish(_ image: UIImage) {
         continuation?.resume(returning: image)

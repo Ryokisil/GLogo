@@ -35,7 +35,7 @@ final class ImageMetadataManagerConsistencyRegressionTests: XCTestCase {
         let operationCount = 30
 
         await withTaskGroup(of: Void.self) { group in
-            for index in 0..<operationCount {
+            for index in 0 ..< operationCount {
                 group.addTask {
                     let operation = MetadataEditOperation(
                         type: .edit,
@@ -87,7 +87,7 @@ final class ImageMetadataManagerConsistencyRegressionTests: XCTestCase {
         let identifier = makeIdentifier(prefix: "metadata_concurrent")
         cleanupIdentifiers.append(identifier)
 
-        let titles = (0..<20).map { "title_\($0)" }
+        let titles = (0 ..< 20).map { "title_\($0)" }
         await withTaskGroup(of: Void.self) { group in
             for title in titles {
                 group.addTask {

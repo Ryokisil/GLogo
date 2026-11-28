@@ -13,7 +13,6 @@ import UIKit
 
 /// テキストスライダー履歴の結合テスト
 final class TextSliderHistoryIntegrationTests: XCTestCase {
-
     /// メインループを短時間回して Combine 通知を反映する
     /// - Parameters: なし
     /// - Returns: なし

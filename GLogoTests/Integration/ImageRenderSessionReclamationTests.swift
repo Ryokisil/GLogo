@@ -25,7 +25,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             editor.deleteSelectedElement()
         }
 
-        for index in 0..<99 {
+        for index in 0 ..< 99 {
             editor.updateProjectName("name\(index)")
         }
         watched.assertAlive("上限の直前")
@@ -219,7 +219,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             watched.assertAlive("予約の期限の前・\(trigger)")
 
             // 期限は実時間で来るため、要素が解放されるまで待つ（取り消した予約は描画を始めない）。
-            for _ in 0..<100 where watched.element != nil {
+            for _ in 0 ..< 100 where watched.element != nil {
                 try await Task.sleep(nanoseconds: 20_000_000)
             }
             XCTAssertNil(watched.element, "予約の期限のあと・\(trigger)：要素")
@@ -393,7 +393,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             assertEmptyCache(editor.sessionStore, element, "警告の直後")
         }
 
-        for _ in 0..<150 where watched.element != nil {
+        for _ in 0 ..< 150 where watched.element != nil {
             try await Task.sleep(nanoseconds: 20_000_000)
         }
         XCTAssertNil(watched.element, "予約の期限のあと：要素")
@@ -468,7 +468,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
     /// 選択中の要素を削除し、その削除の履歴を上限で押し出す。
     private func deleteAndOverflow(_ editor: EditorViewModel) {
         editor.deleteSelectedElement()
-        for index in 0..<100 {
+        for index in 0 ..< 100 {
             editor.updateProjectName("name\(index)")
         }
     }
@@ -592,7 +592,8 @@ private final class FreshSource: ImageSourceResolving, @unchecked Sendable {
 
     func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
                              originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+                             highResThresholdMP: CGFloat) -> UIImage?
+    {
         editingCalls += 1
         let proxy = freshImage(.blue)
         lastProxy = proxy

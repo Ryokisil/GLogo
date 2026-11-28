@@ -265,7 +265,8 @@ private final class ImporterSpy: ImageImporting {
     private(set) var callCount = 0
 
     func importImage(source: ImageImportSource, project: LogoProject, viewportSize: CGSize,
-                     assetIdentifier: String?, canvasSize: CGSize?) -> ImageImportResult? {
+                     assetIdentifier: String?, canvasSize: CGSize?) -> ImageImportResult?
+    {
         callCount += 1
         return nil
     }

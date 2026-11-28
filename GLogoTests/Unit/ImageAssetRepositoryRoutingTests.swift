@@ -12,7 +12,6 @@ import UIKit
 @testable import GLogo
 
 final class ImageAssetRepositoryRoutingTests: XCTestCase {
-
     /// 非sRGB高解像度画像は original 優先で返却されることを検証
     func testLoadEditingImage_HighResolutionNonSRGB_ReturnsOriginal() throws {
         let repository = ImageAssetRepository.shared

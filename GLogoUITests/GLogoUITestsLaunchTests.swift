@@ -6,7 +6,6 @@
 import XCTest
 
 final class GLogoUITestsLaunchTests: XCTestCase {
-
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true
     }

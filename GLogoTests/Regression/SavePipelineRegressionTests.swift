@@ -14,7 +14,6 @@ import UniformTypeIdentifiers
 
 /// 保存合成処理の不変条件を検証する回帰テスト
 final class SavePipelineRegressionTests: XCTestCase {
-
     // MARK: - Composite Save
 
     /// 合成結果がベース画像範囲でクリップされ、オーバーレイが描画されることを担保する

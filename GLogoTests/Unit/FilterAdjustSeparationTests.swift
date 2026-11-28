@@ -25,35 +25,44 @@ final class FilterAdjustSeparationTests: XCTestCase {
             var queuedAsyncImages: [UIImage] = []
             var asyncDelayNanoseconds: UInt64 = 0
         }
+
         private let lock = NSLock()
         private var state = State()
 
         var generatePreviewImageCallCount: Int {
             get { lock.withLock { state.generatePreviewImageCallCount } }
         }
+
         var instantPreviewCallCount: Int {
             get { lock.withLock { state.instantPreviewCallCount } }
         }
+
         var applyFiltersCallCount: Int {
             get { lock.withLock { state.applyFiltersCallCount } }
         }
+
         var applyFiltersAsyncCallCount: Int {
             get { lock.withLock { state.applyFiltersAsyncCallCount } }
         }
+
         var resetCacheCallCount: Int {
             get { lock.withLock { state.resetCacheCallCount } }
         }
+
         var lastMode: ImageRenderMode? {
             get { lock.withLock { state.lastMode } }
         }
+
         var nextImage: UIImage? {
             get { lock.withLock { state.nextImage } }
             set { lock.withLock { state.nextImage = newValue } }
         }
+
         var queuedAsyncImages: [UIImage] {
             get { lock.withLock { state.queuedAsyncImages } }
             set { lock.withLock { state.queuedAsyncImages = newValue } }
         }
+
         var asyncDelayNanoseconds: UInt64 {
             get { lock.withLock { state.asyncDelayNanoseconds } }
             set { lock.withLock { state.asyncDelayNanoseconds = newValue } }
@@ -68,7 +77,8 @@ final class FilterAdjustSeparationTests: XCTestCase {
         }
 
         func instantPreview(baseImage: UIImage?, params: ImageFilterParams,
-                            quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage? {
+                            quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+        {
             lock.withLock {
                 state.instantPreviewCallCount += 1
                 state.lastMode = mode
@@ -77,7 +87,8 @@ final class FilterAdjustSeparationTests: XCTestCase {
         }
 
         func applyFilters(to image: UIImage, params: ImageFilterParams,
-                          quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage? {
+                          quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+        {
             lock.withLock {
                 state.applyFiltersCallCount += 1
                 state.lastMode = mode
@@ -86,7 +97,8 @@ final class FilterAdjustSeparationTests: XCTestCase {
         }
 
         func applyFiltersAsync(to image: UIImage, params: ImageFilterParams,
-                               quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage? {
+                               quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage?
+        {
             let delay = lock.withLock {
                 state.applyFiltersAsyncCallCount += 1
                 state.lastMode = mode

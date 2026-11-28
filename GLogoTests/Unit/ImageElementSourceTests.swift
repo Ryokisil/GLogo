@@ -178,6 +178,7 @@ private final class CountingSource: ImageSourceResolving, @unchecked Sendable {
             context.fill(CGRect(x: 0, y: 0, width: 40, height: 10))
         }
     }()
+
     private(set) var originalCalls = 0
 
     func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {

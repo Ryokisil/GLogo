@@ -9,11 +9,13 @@
 --min-version 0.64.7
 
 # このプロジェクトの書き方とぶつかるため止める
-# - wrapPropertyBodies・wrapFunctionBodies・wrapIfStatementBodies：1行の本体を複数行に広げる
+# - wrapPropertyBodies・wrapFunctionBodies・wrapIfStatementBodies・wrapLoopBodies：1行の本体を複数行に広げる
 # - redundantSelf：init などで意図して書いている self を消す
 # - docComments：// と /// の使い分け（AGENTS.md の Comment Guidelines）を書き換える
 # - trailingCommas：複数行の配列・引数の末尾にカンマを足す
---disable wrapPropertyBodies,wrapFunctionBodies,wrapIfStatementBodies,redundantSelf,docComments,trailingCommas
+--disable wrapPropertyBodies,wrapFunctionBodies,wrapIfStatementBodies,wrapLoopBodies,redundantSelf,docComments,trailingCommas
 
 # コードに手を入れる規則。入れるかは規則ごとに、テストと一緒に別の変更で判断する（2026-11-28 時点で保留）
 --disable andOperator,conditionalAssignment,contentBuilder,enumNamespaces,extensionAttributes,headerFileName,hoistPatternLet,hoistTry,nestedIf,numberFormatting,opaqueGenericParameters,preferKeyPath,redundantNilInit,redundantOptionalBinding,redundantRawValues,redundantReturn,redundantSwiftUIGroup,redundantType,redundantVariable,repeatedGuard,sortImports,sortTypealiases,unusedArguments
+# テストのコードに手を入れる規則（同じく保留）
+--disable hoistAwait,noForceUnwrapInTests,redundantAsync,redundantGet,redundantThrows

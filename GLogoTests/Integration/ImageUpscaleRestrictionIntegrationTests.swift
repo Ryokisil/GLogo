@@ -12,7 +12,6 @@ import UIKit
 
 /// 高画質化の再実行制限を検証する結合テスト
 final class ImageUpscaleRestrictionIntegrationTests: XCTestCase {
-
     /// 高画質化適用後にUndo/Redoで適用済み状態が復元されることを検証
     @MainActor
     func testApplyUpscaledImageResult_UndoRedo_RestoresUpscaleRestriction() throws {

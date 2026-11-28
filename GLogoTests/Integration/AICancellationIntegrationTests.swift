@@ -8,7 +8,7 @@ import UIKit
 final class AICancellationIntegrationTests: XCTestCase {
     @MainActor
     func test_invalidEdit_cancelsAndAllowsRetry() async {
-        for operation in 0..<3 {
+        for operation in 0 ..< 3 {
             let started = expectation(description: "加工開始")
             let cancelled = expectation(description: "キャンセル到達")
             let processor = CancellationImageProcessor(started: started, cancelled: cancelled)

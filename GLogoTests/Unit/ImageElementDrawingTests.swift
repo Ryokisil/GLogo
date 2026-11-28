@@ -155,7 +155,7 @@ final class ImageElementDrawingTests: XCTestCase {
         ))
         context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
         let offset = (Int(point.y) * width + Int(point.x)) * 4
-        return Array(buffer[offset..<(offset + 4)])
+        return Array(buffer[offset ..< (offset + 4)])
     }
 }
 

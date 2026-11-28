@@ -10,7 +10,6 @@ import XCTest
 @testable import GLogo
 
 final class AppLanguageTests: XCTestCase {
-
     /// `from(rawValue:)` が有効な値を正しく復元する
     func testFromRawValue_WithKnownLanguageCodes_ReturnsExpectedCases() {
         XCTAssertEqual(AppLanguage.from(rawValue: "system"), .system)

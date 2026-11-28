@@ -13,7 +13,7 @@ final class ImageRenderValidityIntegrationTests: XCTestCase {
 
     @MainActor
     func test_invalidRender_propagatesCancellation() async {
-        for change in 0..<3 {
+        for change in 0 ..< 3 {
             let scheduler = ManualImageRenderScheduler()
             let started = expectation(description: "描画開始")
             let finished = expectation(description: "キャンセルで描画終了")

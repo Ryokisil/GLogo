@@ -132,7 +132,8 @@ final class ImageFilterParamsComposerTests: XCTestCase {
 
     /// レシピがない場合の期待値。合成処理を使わず、手動値がそのまま各項目へ入ることを直接比べる。
     private func assertParams(_ params: ImageFilterParams, equal values: ImageAdjustmentValues,
-                              file: StaticString = #filePath, line: UInt = #line) {
+                              file: StaticString = #filePath, line: UInt = #line)
+    {
         let expected = ImageFilterParams(
             toneCurveData: values.toneCurveData, saturation: values.saturation, brightness: values.brightness,
             contrast: values.contrast, highlights: values.highlights, shadows: values.shadows,
@@ -147,7 +148,8 @@ final class ImageFilterParamsComposerTests: XCTestCase {
     }
 
     private func assertParams(_ actual: ImageFilterParams, equal expected: ImageFilterParams,
-                              file: StaticString = #filePath, line: UInt = #line) {
+                              file: StaticString = #filePath, line: UInt = #line)
+    {
         let pairs: [(String, CGFloat, CGFloat)] = [
             ("saturation", actual.saturation, expected.saturation),
             ("brightness", actual.brightness, expected.brightness),
@@ -203,19 +205,22 @@ private final class FilterParamsSpy: ImagePreviewing, @unchecked Sendable {
     }
 
     func instantPreview(baseImage: UIImage?, params: ImageFilterParams,
-                        quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage? {
+                        quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+    {
         record(params)
         return output
     }
 
     func applyFilters(to image: UIImage, params: ImageFilterParams,
-                      quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage? {
+                      quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+    {
         record(params)
         return output
     }
 
     func applyFiltersAsync(to image: UIImage, params: ImageFilterParams,
-                           quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage? {
+                           quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage?
+    {
         record(params)
         return output
     }

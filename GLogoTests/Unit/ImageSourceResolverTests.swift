@@ -11,7 +11,6 @@ import UIKit
 @testable import GLogo
 
 final class ImageSourceResolverTests: XCTestCase {
-
     /// path が imageData より優先されることを検証
     func test_resolveOriginalImage_pathWins() throws {
         let resolver = ImageSourceResolver()

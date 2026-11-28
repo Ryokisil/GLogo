@@ -48,6 +48,7 @@ final class BackgroundSettingsTests: XCTestCase {
     }
 
     // MARK: - 受け取った画像での描画（第26回）
+
     // 期待値は描画の式からではなく、画素の値で書く（乗算済みの RGBA）。
 
     /// 画像の背景は、受け取った画像を CGContext.draw で描く。UIKit の描画先では上下が反転する（今の挙動を固定する）。

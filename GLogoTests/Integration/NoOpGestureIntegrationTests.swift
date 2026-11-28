@@ -13,7 +13,6 @@ import UIKit
 
 /// ゼロ移動ジェスチャーの副作用を検証する結合テスト
 final class NoOpGestureIntegrationTests: XCTestCase {
-
     /// 実質ゼロ移動の開始/終了イベントでは project modified が立たないことを検証
     /// - Parameters: なし
     /// - Returns: なし

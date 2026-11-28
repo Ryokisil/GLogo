@@ -44,10 +44,10 @@ final class BackgroundBlurCoordinateIntegrationTests: XCTestCase {
             let resolver = BlurEditingResolver(proxy: proxy)
             var outputMask: Data?
             let viewModel = BackgroundBlurMaskEditViewModel(imageElement: element,
-                renderSessions: store, initialMaskData: nil,
-                blurRadius: 6, completion: { outputMask = $0 },
-                manualBackgroundBlurUseCase: AppComposition.makeManualBackgroundBlurUseCase(),
-                backgroundRemovalUseCase: AppComposition.makeBackgroundRemover(), imageSourceResolver: resolver)
+                                                            renderSessions: store, initialMaskData: nil,
+                                                            blurRadius: 6, completion: { outputMask = $0 },
+                                                            manualBackgroundBlurUseCase: AppComposition.makeManualBackgroundBlurUseCase(),
+                                                            backgroundRemovalUseCase: AppComposition.makeBackgroundRemover(), imageSourceResolver: resolver)
             let size = viewModel.originalImage.size
             let point = CGPoint(x: size.width * 0.7, y: size.height * 0.25)
             viewModel.setBrushSize(30)
@@ -70,11 +70,11 @@ final class BackgroundBlurCoordinateIntegrationTests: XCTestCase {
             let composite = try XCTUnwrap(ImageProcessingService().makeCompositeImage(baseElement: reloaded, project: project))
             try assertBlurLocation(composite, original: original)
             let reopened = BackgroundBlurMaskEditViewModel(imageElement: reloaded,
-                renderSessions: store,
-                initialMaskData: reloaded.backgroundBlurMaskData, blurRadius: 6,
-                completion: { _ in },
-                manualBackgroundBlurUseCase: AppComposition.makeManualBackgroundBlurUseCase(),
-                backgroundRemovalUseCase: AppComposition.makeBackgroundRemover(), imageSourceResolver: resolver)
+                                                           renderSessions: store,
+                                                           initialMaskData: reloaded.backgroundBlurMaskData, blurRadius: 6,
+                                                           completion: { _ in },
+                                                           manualBackgroundBlurUseCase: AppComposition.makeManualBackgroundBlurUseCase(),
+                                                           backgroundRemovalUseCase: AppComposition.makeBackgroundRemover(), imageSourceResolver: resolver)
             XCTAssertEqual(try XCTUnwrap(reopened.state.maskImage).size, reopened.originalImage.size)
             reopened.setBrushSize(30)
             reopened.toggleMode()
@@ -127,6 +127,7 @@ private struct BlurEditingResolver: ImageSourceResolving {
     func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
         ImageSourceResolver().resolveOriginalImage(imageData: imageData, fileName: fileName, url: url, path: path)
     }
+
     func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?, originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat, highResThresholdMP: CGFloat) -> UIImage? {
         guard proxy else { return originalImageProvider() }
         return ImageSourceResolver().resolveEditingImage(identifier: identifier, fileName: fileName, originalPath: originalPath, originalImageProvider: originalImageProvider, proxyTargetLongSide: 80, highResThresholdMP: 0)

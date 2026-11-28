@@ -28,7 +28,7 @@ final class ImageUpscaleConcurrencyTests: XCTestCase {
         let upscaler = CoreMLUpscaler(configuration: .init(compiledModelName: modelName))
         let request = makeRequest(size: CGSize(width: 8, height: 8), scale: .x2)
         let failureCount = await withTaskGroup(of: Bool.self) { group in
-            for _ in 0..<2 {
+            for _ in 0 ..< 2 {
                 group.addTask {
                     do {
                         _ = try await upscaler.upscale(request)

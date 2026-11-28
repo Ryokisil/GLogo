@@ -13,7 +13,6 @@ import UIKit
 
 /// ViewModelのメモリリーク検証テストクラス 継承させるためにfinal
 final class PhotoLibrarySaveTests: XCTestCase {
-
     /// 画像要素が存在しない場合の保存失敗テスト
     ///
     /// 目的
@@ -68,12 +67,13 @@ final class PhotoLibrarySaveTests: XCTestCase {
 
         // ImageElementを作成しフィルターを適用（現行は fitMode 廃止）
         let imageElement = ImageElementFactory().makeElement(imageData: imageData)
-        imageElement.saturationAdjustment = 2.0  // 彩度を大幅に上げる
-        imageElement.brightnessAdjustment = 0.5  // 明度も上げる
+        imageElement.saturationAdjustment = 2.0 // 彩度を大幅に上げる
+        imageElement.brightnessAdjustment = 0.5 // 明度も上げる
 
         // フィルター適用前後で画像が違うことを確認
         guard let originalImage = store.originalImage(of: imageElement),
-              let filteredImage = store.filteredImage(of: imageElement) else {
+              let filteredImage = store.filteredImage(of: imageElement)
+        else {
             XCTFail("画像の取得に失敗")
             return
         }
@@ -83,7 +83,8 @@ final class PhotoLibrarySaveTests: XCTestCase {
 
         // フィルター適用で画素値が変化していることを確認
         guard let originalData = originalImage.pngData(),
-              let filteredData = filteredImage.pngData() else {
+              let filteredData = filteredImage.pngData()
+        else {
             XCTFail("画像データの変換に失敗")
             return
         }
@@ -111,7 +112,8 @@ final class PhotoLibrarySaveTests: XCTestCase {
 
         guard let lowResData = lowResImage.pngData(),
               let midResData = midResImage.pngData(),
-              let highResData = highResImage.pngData() else {
+              let highResData = highResImage.pngData()
+        else {
             XCTFail("テスト画像データの作成に失敗")
             return
         }
@@ -226,13 +228,13 @@ final class PhotoLibrarySaveTests: XCTestCase {
             // グラデーション背景を作成（解像度テストに適した視覚的パターン）
             let colors = [UIColor.red.cgColor, UIColor.blue.cgColor]
             guard let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(),
-                                          colors: colors as CFArray,
-                                          locations: [0.0, 1.0]) else { return }
+                                            colors: colors as CFArray,
+                                            locations: [0.0, 1.0]) else { return }
 
             cgContext.drawLinearGradient(gradient,
-                                       start: CGPoint.zero,
-                                       end: CGPoint(x: size.width, y: size.height),
-                                       options: [])
+                                         start: CGPoint.zero,
+                                         end: CGPoint(x: size.width, y: size.height),
+                                         options: [])
 
             // 解像度確認用のグリッドパターンを追加
             cgContext.setStrokeColor(UIColor.white.cgColor)

@@ -77,7 +77,7 @@ final class ImageRenderSessionLifetimeTests: XCTestCase {
             editor.deleteSelectedElement()
         }
 
-        for index in 0..<99 {
+        for index in 0 ..< 99 {
             editor.updateProjectName("name\(index)")
         }
         XCTAssertNotNil(weakImage, "上限に達するまでは、削除のイベントが持つ")
@@ -292,7 +292,8 @@ private final class ProxyOnlySource: ImageSourceResolving, @unchecked Sendable {
 
     func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
                              originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+                             highResThresholdMP: CGFloat) -> UIImage?
+    {
         editingCalls += 1
         return proxy
     }
