@@ -18,7 +18,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
                 : ImageProcessingService().applyFilters(to: image))
             let completed = expectation(description: "保存完了")
             let completion: @MainActor @Sendable (PhotoLibrarySaveResult) -> Void = { result in
-                if case .failure(let error) = result { XCTFail("\(error)") }
+                if case let .failure(error) = result { XCTFail("\(error)") }
                 completed.fulfill()
             }
             if composite {
@@ -26,7 +26,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
             } else {
                 coordinator.save(project: project, completion: completion)
             }
-            image.replaceImageSource(with: snapshotImage(.blue).pngData()!, resetAdjustments: true)
+            try image.replaceImageSource(with: XCTUnwrap(snapshotImage(.blue).pngData()), resetAdjustments: true)
             image.showFrame = true
             image.size = CGSize(width: 3, height: 2)
             project.backgroundSettings.color = .green
@@ -47,7 +47,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
         defer { processor.resume() }
         let coordinator = SaveImageCoordinator(processingService: processor, writer: writer)
         let (project, base) = makeProject()
-        let overlay = ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!, importOrder: 2)
+        let overlay = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.blue).pngData()), importOrder: 2)
         overlay.imageRole = .overlay
         overlay.position = CGPoint(x: 4, y: 5)
         overlay.size = CGSize(width: 8, height: 8)
@@ -64,7 +64,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
         let expected = try XCTUnwrap(ImageProcessingService().makeCompositeImage(baseElement: base, project: project))
         let completed = expectation(description: "合成保存完了")
         coordinator.save(project: project) { result in
-            if case .failure(let error) = result { XCTFail("\(error)") }
+            if case let .failure(error) = result { XCTFail("\(error)") }
             completed.fulfill()
         }
         writer.authorize()
@@ -100,7 +100,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
         await fulfillment(of: [started], timeout: 3)
         let saved = expectation(description: "保存完了")
         editor.saveToPhotoLibrary { result in
-            if case .failure(let error) = result { XCTFail("\(error)") }
+            if case let .failure(error) = result { XCTFail("\(error)") }
             saved.fulfill()
         }
         XCTAssertTrue(editor.isSavingImage)
@@ -120,13 +120,13 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
     }
 
     @MainActor
-    func test_pendingSave_doesNotRetainSourceProject() async {
+    func test_pendingSave_doesNotRetainSourceProject() async throws {
         let writer = SnapshotWriter()
         var project: LogoProject? = makeProject().0
         weak var source = project
         let completed = expectation(description: "画面解放後の保存完了")
-        SaveImageCoordinator(processingService: ImageProcessingService(), writer: writer).save(project: project!) { result in
-            if case .failure(let error) = result { XCTFail("\(error)") }
+        try SaveImageCoordinator(processingService: ImageProcessingService(), writer: writer).save(project: XCTUnwrap(project)) { result in
+            if case let .failure(error) = result { XCTFail("\(error)") }
             completed.fulfill()
         }
         project = nil
@@ -149,7 +149,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
             let store = RenderSessionSpy(original: snapshotImage(.green))
             let completed = expectation(description: "保存完了")
             let completion: @MainActor @Sendable (PhotoLibrarySaveResult) -> Void = { result in
-                if case .failure(let error) = result { XCTFail("\(error)") }
+                if case let .failure(error) = result { XCTFail("\(error)") }
                 completed.fulfill()
             }
             if composite {
@@ -177,13 +177,13 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
             weak let weakStore = store
             let completed = expectation(description: "管理役の解放後の保存完了")
             let completion: @MainActor @Sendable (PhotoLibrarySaveResult) -> Void = { result in
-                if case .failure(let error) = result { XCTFail("\(error)") }
+                if case let .failure(error) = result { XCTFail("\(error)") }
                 completed.fulfill()
             }
             if composite {
-                coordinator.saveComposite(project: project, renderSessions: try XCTUnwrap(store), completion: completion)
+                try coordinator.saveComposite(project: project, renderSessions: XCTUnwrap(store), completion: completion)
             } else {
-                coordinator.save(project: project, renderSessions: try XCTUnwrap(store), completion: completion)
+                try coordinator.save(project: project, renderSessions: XCTUnwrap(store), completion: completion)
             }
             store = nil
             XCTAssertNil(weakStore, "権限待ちの間、保存の要求は管理役を持たない（合成: \(composite)）")
@@ -214,7 +214,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
         editor.addElement(image)
         let completed = expectation(description: "保存完了")
         editor.saveToPhotoLibrary { result in
-            if case .failure(let error) = result { XCTFail("\(error)") }
+            if case let .failure(error) = result { XCTFail("\(error)") }
             completed.fulfill()
         }
 
@@ -244,7 +244,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
 
         let result = try await save(project, composite: false, writer: writer)
 
-        guard case .failure(let failure) = result else { return XCTFail("失敗するべき") }
+        guard case let .failure(failure) = result else { return XCTFail("失敗するべき") }
         XCTAssertEqual(failure, .imageSelectionFailed)
         XCTAssertEqual(writer.writeCount, 0)
         XCTAssertEqual(broken.originalCalls, 2, "受付の1回と、選定での取得し直しの1回")
@@ -260,7 +260,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
 
         let result = try await save(project, composite: true, writer: writer)
 
-        guard case .failure(let failure) = result else { return XCTFail("失敗するべき") }
+        guard case let .failure(failure) = result else { return XCTFail("失敗するべき") }
         XCTAssertEqual(failure, .compositeGenerationFailed)
         XCTAssertEqual(writer.writeCount, 0)
         XCTAssertEqual(broken.originalCalls, 2, "受付の1回と、ベースの加工での取得し直しの1回")
@@ -313,7 +313,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
         let coordinator = SaveImageCoordinator(processingService: processing, writer: writer)
         let completed = expectation(description: "保存完了")
         let completion: @MainActor @Sendable (PhotoLibrarySaveResult) -> Void = { result in
-            if case .failure(let error) = result { XCTFail("\(error)") }
+            if case let .failure(error) = result { XCTFail("\(error)") }
             completed.fulfill()
         }
 
@@ -428,7 +428,7 @@ final class SaveSnapshotIntegrationTests: XCTestCase {
             let coordinator = SaveImageCoordinator(processingService: ImageProcessingService(), writer: writer)
             let completed = expectation(description: "\(entry)の完了")
             let completion: @MainActor @Sendable (PhotoLibrarySaveResult) -> Void = { result in
-                if case .failure(let error) = result { XCTFail("\(entry)：\(error)") }
+                if case let .failure(error) = result { XCTFail("\(entry)：\(error)") }
                 completed.fulfill()
             }
             if composite {
@@ -523,11 +523,12 @@ private final class SaveResultBox {
 
 /// 写真ライブラリの権限が拒否されている書き込み先。権限を求めず、書き込みも呼ばれない。
 private struct DeniedWriter: PhotoLibraryWriting {
-    func authorizationStatus(for accessLevel: PHAccessLevel) -> PHAuthorizationStatus { .denied }
-    func requestAuthorization(for accessLevel: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
+    func authorizationStatus(for _: PHAccessLevel) -> PHAuthorizationStatus { .denied }
+    func requestAuthorization(for _: PHAccessLevel, handler _: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
         XCTFail("拒否されているときは、権限を求めない")
     }
-    func performSave(of image: UIImage, format: SaveImageFormat) async throws {
+
+    func performSave(of _: UIImage, format _: SaveImageFormat) async throws {
         XCTFail("拒否されているときは、書き込まない")
     }
 }
@@ -539,25 +540,25 @@ private final class UnresolvedSourceResolver: ImageSourceResolving, @unchecked S
 
     var originalCalls: Int { lock.withLock { count } }
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         lock.withLock { count += 1 }
         return nil
     }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? { nil }
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider _: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage? { nil }
 }
 
 /// 常に同じ画像を返す取得先。不変の値だけを持つ。
 private struct FixedImageResolver: ImageSourceResolving {
     let image: UIImage
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? { image }
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? { image }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? { image }
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider _: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage? { image }
 }
 
 /// 返す元画像を途中で差し替えられる取得先。保存のタスクからも呼ばれうるため、ロックで守る。
@@ -574,28 +575,28 @@ private final class SwitchableResolver: ImageSourceResolving, @unchecked Sendabl
         set { lock.withLock { current = newValue } }
     }
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? { image }
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? { image }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? { image }
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider _: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage? { image }
 }
 
 /// 入力の画像をそのまま返す描画サービス。不変の値だけを持つ。
 private final class PassThroughPreview: ImagePreviewing, @unchecked Sendable {
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode _: ImageRenderMode) -> UIImage? {
         editingImage ?? originalImage
     }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func instantPreview(baseImage: UIImage?, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         baseImage
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func applyFilters(to image: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         image
     }
 
-    func applyFiltersAsync(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) async -> UIImage? {
+    func applyFiltersAsync(to image: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) async -> UIImage? {
         image
     }
 
@@ -610,17 +611,17 @@ private final class ReleaseSignalingPreview: ImagePreviewing, @unchecked Sendabl
         self.onRelease = onRelease
     }
 
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? { nil }
+    func generatePreviewImage(editingImage _: UIImage?, originalImage _: UIImage?, mode _: ImageRenderMode) -> UIImage? { nil }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func instantPreview(baseImage _: UIImage?, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         nil
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func applyFilters(to _: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         nil
     }
 
-    func applyFiltersAsync(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) async -> UIImage? {
+    func applyFiltersAsync(to _: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) async -> UIImage? {
         nil
     }
 
@@ -638,10 +639,11 @@ private final class SnapshotWriter: PhotoLibraryWriting, @unchecked Sendable {
 
     var savedImage: UIImage? { lock.withLock { image } }
     var writeCount: Int { lock.withLock { count } }
-    func authorizationStatus(for accessLevel: PHAccessLevel) -> PHAuthorizationStatus { .notDetermined }
-    func requestAuthorization(for accessLevel: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
+    func authorizationStatus(for _: PHAccessLevel) -> PHAuthorizationStatus { .notDetermined }
+    func requestAuthorization(for _: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
         lock.withLock { authorization = handler }
     }
+
     func authorize() {
         let handler = lock.withLock {
             let handler = authorization
@@ -651,7 +653,8 @@ private final class SnapshotWriter: PhotoLibraryWriting, @unchecked Sendable {
         XCTAssertNotNil(handler)
         handler?(.authorized)
     }
-    func performSave(of image: UIImage, format: SaveImageFormat) async throws {
+
+    func performSave(of image: UIImage, format _: SaveImageFormat) async throws {
         lock.withLock {
             self.image = image
             count += 1
@@ -695,10 +698,11 @@ private final class PausedSnapshotProcessing: ImageProcessing, @unchecked Sendab
     private let started: XCTestExpectation
     init(started: XCTestExpectation) { self.started = started }
     func resume() { gate.signal() }
-    func applyFilters(to imageElement: ImageElement, images: any SaveImageReading) -> UIImage? {
+    func applyFilters(to _: ImageElement, images _: any SaveImageReading) -> UIImage? {
         XCTFail("合成モードを維持するべき")
         return nil
     }
+
     func makeCompositeImage(baseElement: ImageElement, project: LogoProject, images: any SaveImageReading) -> UIImage? {
         started.fulfill()
         guard gate.wait(timeout: .now() + 5) == .success else {
@@ -714,12 +718,13 @@ private actor SaveBoundaryAIProcessor: BackgroundRemovalProcessing {
     let started: XCTestExpectation
     private var continuation: CheckedContinuation<UIImage, Never>?
     init(started: XCTestExpectation) { self.started = started }
-    func removeBackground(from image: UIImage) async throws -> UIImage {
+    func removeBackground(from _: UIImage) async throws -> UIImage {
         await withCheckedContinuation { continuation in
             self.continuation = continuation
             started.fulfill()
         }
     }
+
     func generateMask(from image: UIImage) async throws -> UIImage { image }
     func finish(_ image: UIImage) {
         continuation?.resume(returning: image)

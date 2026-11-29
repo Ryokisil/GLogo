@@ -25,7 +25,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             editor.deleteSelectedElement()
         }
 
-        for index in 0..<99 {
+        for index in 0 ..< 99 {
             editor.updateProjectName("name\(index)")
         }
         watched.assertAlive("上限の直前")
@@ -219,7 +219,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             watched.assertAlive("予約の期限の前・\(trigger)")
 
             // 期限は実時間で来るため、要素が解放されるまで待つ（取り消した予約は描画を始めない）。
-            for _ in 0..<100 where watched.element != nil {
+            for _ in 0 ..< 100 where watched.element != nil {
                 try await Task.sleep(nanoseconds: 20_000_000)
             }
             XCTAssertNil(watched.element, "予約の期限のあと・\(trigger)：要素")
@@ -393,7 +393,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             assertEmptyCache(editor.sessionStore, element, "警告の直後")
         }
 
-        for _ in 0..<150 where watched.element != nil {
+        for _ in 0 ..< 150 where watched.element != nil {
             try await Task.sleep(nanoseconds: 20_000_000)
         }
         XCTAssertNil(watched.element, "予約の期限のあと：要素")
@@ -468,7 +468,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
     /// 選択中の要素を削除し、その削除の履歴を上限で押し出す。
     private func deleteAndOverflow(_ editor: EditorViewModel) {
         editor.deleteSelectedElement()
-        for index in 0..<100 {
+        for index in 0 ..< 100 {
             editor.updateProjectName("name\(index)")
         }
     }
@@ -585,14 +585,15 @@ private final class FreshSource: ImageSourceResolving, @unchecked Sendable {
     private(set) var editingCalls = 0
     private(set) weak var lastProxy: UIImage?
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         originalCalls += 1
         return freshImage(.red)
     }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider _: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage?
+    {
         editingCalls += 1
         let proxy = freshImage(.blue)
         lastProxy = proxy
@@ -622,22 +623,22 @@ private final class FreshPreview: ImagePreviewing, @unchecked Sendable {
         continuation?.resume()
     }
 
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+    func generatePreviewImage(editingImage _: UIImage?, originalImage _: UIImage?, mode _: ImageRenderMode) -> UIImage? {
         generateCalls += 1
         let base = freshImage(.cyan)
         lastPreviewBase = base
         return base
     }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func instantPreview(baseImage _: UIImage?, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         freshImage(.magenta)
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func applyFilters(to _: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         freshImage(.green)
     }
 
-    func applyFiltersAsync(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) async -> UIImage? {
+    func applyFiltersAsync(to _: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) async -> UIImage? {
         if let onStart = lock.withLock({ onAsyncStart }) {
             await withCheckedContinuation { continuation in
                 lock.withLock { asyncContinuation = continuation }
@@ -661,10 +662,10 @@ private actor ReleaseTimingAIProcessor: BackgroundRemovalProcessing, ImageUpscal
         self.started = started
     }
 
-    func removeBackground(from image: UIImage) async throws -> UIImage { try await suspend("ai") }
-    func generateMask(from image: UIImage) async throws -> UIImage { try await suspend("ai") }
+    func removeBackground(from _: UIImage) async throws -> UIImage { try await suspend("ai") }
+    func generateMask(from _: UIImage) async throws -> UIImage { try await suspend("ai") }
 
-    func upscale(_ request: ImageUpscaleRequest) async throws -> ImageUpscaleResult {
+    func upscale(_: ImageUpscaleRequest) async throws -> ImageUpscaleResult {
         let image = try await suspend("upscale")
         return ImageUpscaleResult(image: image, appliedMethod: .lanczos, scaleFactor: .x2, actualScaleMultiplier: 2)
     }

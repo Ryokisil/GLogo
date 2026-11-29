@@ -8,12 +8,13 @@ import XCTest
 final class ImageAdjustmentViewModelTests: XCTestCase {
     @MainActor
     private func makeContext(refresh: ImageRenderRefreshUseCase? = nil) throws
-        -> (EditorViewModel, ElementViewModel, ImageElement) {
+        -> (EditorViewModel, ElementViewModel, ImageElement)
+    {
         let bitmap = UIGraphicsImageRenderer(size: CGSize(width: 8, height: 8)).image { context in
             UIColor.red.setFill()
             context.fill(CGRect(x: 0, y: 0, width: 8, height: 8))
         }
-        let image = ImageElementFactory().makeElement(imageData: try XCTUnwrap(bitmap.pngData()), importOrder: 0)
+        let image = try ImageElementFactory().makeElement(imageData: XCTUnwrap(bitmap.pngData()), importOrder: 0)
         let project = LogoProject()
         project.addElement(image)
         let editor = EditorViewModel(project: project)
@@ -61,7 +62,7 @@ final class ImageAdjustmentViewModelTests: XCTestCase {
     func test_selection_resetsStartValuesSynchronously() throws {
         let scheduler = ManualImageRenderScheduler()
         let (editor, parent, first) = try makeContext(refresh: ImageRenderRefreshUseCase(renderScheduler: scheduler))
-        let second = ImageElementFactory().makeElement(imageData: try XCTUnwrap(first.imageData), importOrder: 1)
+        let second = try ImageElementFactory().makeElement(imageData: XCTUnwrap(first.imageData), importOrder: 1)
         second.brightnessAdjustment = 0.3
         editor.project.addElement(second)
         let adjustment = parent.imageAdjustment
@@ -91,7 +92,7 @@ final class ImageAdjustmentViewModelTests: XCTestCase {
     @MainActor
     func test_manualEdits_invalidateRunningFilter() async throws {
         // 通常スライダー・予約付きカーブ・即時ティントの全経路で共有世代を使う。
-        for edit in 0..<3 {
+        for edit in 0 ..< 3 {
             let scheduler = ManualImageRenderScheduler()
             let renderer = ControlledImageRenderer()
             let refresh = ImageRenderRefreshUseCase(renderScheduler: scheduler, renderFullQuality: renderer.render)

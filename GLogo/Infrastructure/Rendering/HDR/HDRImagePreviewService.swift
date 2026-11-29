@@ -137,7 +137,8 @@ final class HDRImagePreviewService: ImagePreviewing, @unchecked Sendable {
         encoder.outputFormatting = .sortedKeys
 
         if let jsonData = try? encoder.encode(data),
-           let jsonString = String(data: jsonData, encoding: .utf8) {
+           let jsonString = String(data: jsonData, encoding: .utf8)
+        {
             return jsonString.hashValue
         }
         return "\(data.rgbPoints.count)_\(data.redPoints.count)_\(data.greenPoints.count)_\(data.bluePoints.count)".hashValue
@@ -242,20 +243,22 @@ final class HDRImagePreviewService: ImagePreviewing, @unchecked Sendable {
         if params.backgroundBlurRadius > 0,
            let maskData = params.backgroundBlurMaskData,
            let blurred = HDRImageFilterUtility.applyBackgroundBlur(
-            to: base,
-            maskData: maskData,
-            radius: params.backgroundBlurRadius
-           ) {
+               to: base,
+               maskData: maskData,
+               radius: params.backgroundBlurRadius
+           )
+        {
             base = blurred
         }
 
         // ティントカラーを適用（広色域版）
         if let tintColor = params.tintColor, params.tintIntensity > 0,
            let tinted = HDRImageFilterUtility.applyTintOverlay(
-            to: base,
-            color: tintColor,
-            intensity: params.tintIntensity
-           ) {
+               to: base,
+               color: tintColor,
+               intensity: params.tintIntensity
+           )
+        {
             return tinted
         }
 

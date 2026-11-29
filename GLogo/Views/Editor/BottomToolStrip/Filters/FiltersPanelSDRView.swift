@@ -39,11 +39,11 @@ struct FiltersPanelSDRView: View {
     private var filteredPresets: [FilterPreset] {
         switch selectedSection {
         case .favorites:
-            return FilterCatalog.allPresets.filter { favoriteIds.contains($0.id) }
+            FilterCatalog.allPresets.filter { favoriteIds.contains($0.id) }
         case .all:
-            return FilterCatalog.allPresets
-        case .category(let cat):
-            return FilterCatalog.presets(for: cat)
+            FilterCatalog.allPresets
+        case let .category(cat):
+            FilterCatalog.presets(for: cat)
         }
     }
 
@@ -136,7 +136,7 @@ struct FiltersPanelSDRView: View {
 
     private var presetCardsSection: some View {
         Group {
-            if filteredPresets.isEmpty && selectedSection == .favorites {
+            if filteredPresets.isEmpty, selectedSection == .favorites {
                 Text("filters.favorites.empty")
                     .font(.subheadline)
                     .foregroundColor(.secondary)

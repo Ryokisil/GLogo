@@ -19,7 +19,6 @@ struct ManualRemovalTargetOverlay<ViewModel: MaskEditingViewModeling>: View {
     let zoomScale: CGFloat
     /// 現在のパンオフセット
     let panOffset: CGSize
-    
 
     // 操作ポイント（ハンドル）の見た目と当たり判定
     private let handleOffset: CGFloat = 50
@@ -128,11 +127,10 @@ struct ManualRemovalTargetOverlay<ViewModel: MaskEditingViewModeling>: View {
         let imageAspect = imageSize.width / max(imageSize.height, 1)
         let containerAspect = containerSize.width / max(containerSize.height, 1)
 
-        let displaySize: CGSize
-        if imageAspect > containerAspect {
-            displaySize = CGSize(width: containerSize.width, height: containerSize.width / imageAspect)
+        let displaySize = if imageAspect > containerAspect {
+            CGSize(width: containerSize.width, height: containerSize.width / imageAspect)
         } else {
-            displaySize = CGSize(width: containerSize.height * imageAspect, height: containerSize.height)
+            CGSize(width: containerSize.height * imageAspect, height: containerSize.height)
         }
 
         let displayOrigin = CGPoint(
@@ -232,8 +230,7 @@ struct ManualRemovalTargetOverlay<ViewModel: MaskEditingViewModeling>: View {
             .onEnded { value in
                 let tapPoint = value.location
                 let distanceToHandle = hypot(tapPoint.x - handleScreen.x, tapPoint.y - handleScreen.y)
-                guard distanceToHandle > handleHitRadius else { return }
-                guard screenToImage(tapPoint, displayFrame: displayFrame, imageSize: imageSize) != nil else { return }
+                guard distanceToHandle > handleHitRadius, screenToImage(tapPoint, displayFrame: displayFrame, imageSize: imageSize) != nil else { return }
                 if let imagePoint = screenToImage(tapPoint, displayFrame: displayFrame, imageSize: imageSize) {
                     viewModel.setTargetPoint(imagePoint)
                     lastImagePoint = nil
@@ -256,8 +253,7 @@ struct ManualRemovalTargetOverlay<ViewModel: MaskEditingViewModeling>: View {
             .onEnded { value in
                 let tapPoint = value.location
                 let distanceToHandle = hypot(tapPoint.x - handleScreen.x, tapPoint.y - handleScreen.y)
-                guard distanceToHandle > handleHitRadius else { return }
-                guard screenToImage(tapPoint, displayFrame: displayFrame, imageSize: imageSize) != nil else { return }
+                guard distanceToHandle > handleHitRadius, screenToImage(tapPoint, displayFrame: displayFrame, imageSize: imageSize) != nil else { return }
                 NotificationCenter.default.post(name: .manualRemovalResetZoom, object: nil)
             }
     }
@@ -303,7 +299,7 @@ struct ZoomPanGestureView: UIViewRepresentable {
     ///   - uiView: 生成済みホストビュー
     ///   - coordinator: 生成済みコーディネータ
     /// - Returns: なし
-    static func dismantleUIView(_ uiView: ZoomPanGestureHostingView, coordinator: Coordinator) {
+    static func dismantleUIView(_: ZoomPanGestureHostingView, coordinator: Coordinator) {
         coordinator.attachGestures(to: nil)
     }
 
@@ -463,8 +459,8 @@ struct ZoomPanGestureView: UIViewRepresentable {
         ///   - otherGestureRecognizer: 同時認識対象のジェスチャー
         /// - Returns: 同時認識を許可するかどうか
         func gestureRecognizer(
-            _ gestureRecognizer: UIGestureRecognizer,
-            shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer
+            _: UIGestureRecognizer,
+            shouldRecognizeSimultaneouslyWith _: UIGestureRecognizer
         ) -> Bool {
             true
         }

@@ -21,8 +21,9 @@ final class EditorImageImportIntegrationTests: XCTestCase {
         XCTAssertEqual(importer.calls.count, 2)
         let first = try XCTUnwrap(importer.calls.first)
         let second = try XCTUnwrap(importer.calls.last)
-        guard case .imageData(let receivedData) = first.source,
-              case .uiImage(let receivedImage) = second.source else {
+        guard case let .imageData(receivedData) = first.source,
+              case let .uiImage(receivedImage) = second.source
+        else {
             return XCTFail("元データとクロップ済み画像の入力形式を保つ")
         }
         XCTAssertEqual(receivedData, data)
@@ -40,7 +41,7 @@ final class EditorImageImportIntegrationTests: XCTestCase {
     @MainActor
     func test_importSuccess_preservesSelectionHistoryAndCamera() throws {
         for cropped in [false, true] {
-            let element = ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!)
+            let element = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.blue).pngData()))
             element.position = CGPoint(x: 20, y: 30)
             element.size = CGSize(width: 80, height: 40)
             let importer = ImporterSpy(result: ImageImportResult(element: element, assetIdentifier: nil))
@@ -110,7 +111,7 @@ final class EditorImageImportIntegrationTests: XCTestCase {
         let viewport = CGSize(width: 320, height: 640)
         let editor = EditorViewModel(project: project, viewportSizeProvider: { viewport })
         let image = snapshotImage(.red)
-        editor.addImageElement(imageData: try XCTUnwrap(image.pngData()), position: .zero, assetIdentifier: "first")
+        try editor.addImageElement(imageData: XCTUnwrap(image.pngData()), position: .zero, assetIdentifier: "first")
         let first = try XCTUnwrap(editor.selectedImageElement)
         editor.addCroppedImageElement(image: image, assetIdentifier: "second")
         let second = try XCTUnwrap(editor.selectedImageElement)
@@ -144,13 +145,15 @@ private final class ImporterSpy: ImageImporting {
         let assetIdentifier: String?
         let canvasSize: CGSize?
     }
+
     private(set) var calls: [Call] = []
     private let result: ImageImportResult?
 
     init(result: ImageImportResult? = nil) { self.result = result }
 
     func importImage(source: ImageImportSource, project: LogoProject, viewportSize: CGSize,
-                     assetIdentifier: String?, canvasSize: CGSize?) -> ImageImportResult? {
+                     assetIdentifier: String?, canvasSize: CGSize?) -> ImageImportResult?
+    {
         calls.append(Call(source: source, project: project, viewportSize: viewportSize,
                           assetIdentifier: assetIdentifier, canvasSize: canvasSize))
         return result

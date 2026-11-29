@@ -6,13 +6,12 @@
 //  画像一覧レールの並べ替えロジックとイベントソーシングのテスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 @MainActor
 final class ImageReorderTests: XCTestCase {
-
     // MARK: - Helpers
 
     private func makeImage(size: CGSize = CGSize(width: 100, height: 100)) -> Data {
@@ -26,7 +25,7 @@ final class ImageReorderTests: XCTestCase {
 
     private func makeViewModel(imageCount: Int) -> EditorViewModel {
         let vm = EditorViewModel()
-        for _ in 0..<imageCount {
+        for _ in 0 ..< imageCount {
             let element = ImageElementFactory().makeElement(imageData: makeImage())
             vm.addElement(element)
         }
@@ -40,9 +39,9 @@ final class ImageReorderTests: XCTestCase {
         let images = vm.imageElements
 
         // 降順（前面→背面）であること
-        for i in 0..<(images.count - 1) {
+        for i in 0 ..< (images.count - 1) {
             XCTAssertGreaterThanOrEqual(images[i].zIndex, images[i + 1].zIndex,
-                "imageElements は zIndex 降順であるべき")
+                                        "imageElements は zIndex 降順であるべき")
         }
     }
 
@@ -71,7 +70,7 @@ final class ImageReorderTests: XCTestCase {
 
         let after = vm.imageElements.map(\.id)
         XCTAssertEqual(after, [before[1].id, before[2].id, draggedId, before[3].id],
-            "上から下へ移動した場合はターゲットの後ろへ入るべき")
+                       "上から下へ移動した場合はターゲットの後ろへ入るべき")
     }
 
     func testReorderImageElement_movesDraggedImageBeforeUpperTarget() {
@@ -84,7 +83,7 @@ final class ImageReorderTests: XCTestCase {
 
         let after = vm.imageElements.map(\.id)
         XCTAssertEqual(after, [before[0].id, draggedId, before[1].id, before[2].id],
-            "下から上へ移動した場合はターゲットの前へ入るべき")
+                       "下から上へ移動した場合はターゲットの前へ入るべき")
     }
 
     // MARK: - base image 不変テスト
@@ -134,7 +133,7 @@ final class ImageReorderTests: XCTestCase {
 
         // テキストのzIndexが変わっていないこと
         XCTAssertEqual(textElement?.zIndex, textZIndexBefore,
-            "画像並べ替えでテキスト要素の zIndex が変わってはいけない")
+                       "画像並べ替えでテキスト要素の zIndex が変わってはいけない")
     }
 
     // MARK: - undo/redo テスト

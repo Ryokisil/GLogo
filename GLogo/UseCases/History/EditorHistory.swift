@@ -43,7 +43,7 @@ class EditorHistory {
 
     /// イベントを記録して適用
     func recordAndApply(_ event: EditorEvent) {
-        guard let project = project else { return }
+        guard let project else { return }
 
         // イベントをプロジェクトに適用
         event.apply(to: project)
@@ -66,8 +66,7 @@ class EditorHistory {
     /// - Returns: 巻き戻し対象が存在した場合は `true`。
     @discardableResult
     func undo() -> Bool {
-
-        guard let project = project, let lastEvent = eventStack.popLast() else {
+        guard let project, let lastEvent = eventStack.popLast() else {
             return false
         }
         restorationRevision &+= 1
@@ -86,7 +85,7 @@ class EditorHistory {
     /// リドゥ操作
     @discardableResult
     func redo() -> Bool {
-        guard let project = project, let lastUndoneEvent = undoneEventStack.popLast() else {
+        guard let project, let lastUndoneEvent = undoneEventStack.popLast() else {
             return false
         }
         restorationRevision &+= 1
@@ -104,12 +103,12 @@ class EditorHistory {
 
     /// アンドゥ可能かどうか
     var canUndo: Bool {
-        return !eventStack.isEmpty
+        !eventStack.isEmpty
     }
 
     /// リドゥ可能かどうか
     var canRedo: Bool {
-        return !undoneEventStack.isEmpty
+        !undoneEventStack.isEmpty
     }
 
     /// 履歴をクリア
@@ -122,17 +121,17 @@ class EditorHistory {
 
     /// アンドゥスタックの深さ（履歴の数）
     var undoCount: Int {
-        return eventStack.count
+        eventStack.count
     }
 
     /// リドゥスタックの深さ
     var redoCount: Int {
-        return undoneEventStack.count
+        undoneEventStack.count
     }
 
     /// 履歴の説明を取得（UIに表示可能）
     func getHistoryDescriptions() -> [String] {
-        return eventStack.map { $0.description }
+        eventStack.map(\.description)
     }
 
     /// イベントが示す失効を、適用したプロジェクトで要素のインスタンスへ解決して、管理役に求める。
@@ -140,7 +139,7 @@ class EditorHistory {
         for invalidation in invalidations {
             guard let element = project.element(for: invalidation.elementId, as: ImageElement.self) else { continue }
             switch invalidation.scope {
-            case .cache(let scope):
+            case let .cache(scope):
                 renderSessions.invalidate(scope, of: element)
             case .sourceChange:
                 renderSessions.invalidateForSourceChange(of: element)

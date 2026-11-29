@@ -11,7 +11,7 @@ final class AIResultValidityIntegrationTests: XCTestCase {
     @MainActor
     func test_staleResults_preserveCurrentState() async throws {
         for operation in Operation.allCases {
-            for change in 0..<7 {
+            for change in 0 ..< 7 {
                 let started = expectation(description: "処理開始 \(operation) / \(change)")
                 let processor = DeferredImageProcessor(started: started)
                 let (editor, tools, image) = makeContext(processor)
@@ -39,7 +39,7 @@ final class AIResultValidityIntegrationTests: XCTestCase {
                     image.brightnessAdjustment = 0.3
                 case 5: editor.revertSelectedImageToInitialState()
                 default:
-                    let replacement = ImageElementFactory().makeElement(imageData: snapshotImage(.green).pngData()!)
+                    let replacement = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.green).pngData()))
                     replacement.id = image.id
                     editor.project.elements = [replacement]
                     editor.selectElement(replacement)
@@ -200,9 +200,9 @@ final class AIResultValidityIntegrationTests: XCTestCase {
         let editor = EditorViewModel(project: project)
         editor.selectElement(image)
         let tools = AIToolsViewModel(edits: editor.imageEdits, renderSessions: editor.renderSessions,
-                                    backgroundRemovalUseCase: processor,
-                                    imageUpscaleUseCase: ImageUpscaleUseCase(lanczosPipeline: processor, realESRGANPipeline: processor),
-                                    selection: editor.$selectedElement.eraseToAnyPublisher())
+                                     backgroundRemovalUseCase: processor,
+                                     imageUpscaleUseCase: ImageUpscaleUseCase(lanczosPipeline: processor, realESRGANPipeline: processor),
+                                     selection: editor.$selectedElement.eraseToAnyPublisher())
         return (editor, tools, image)
     }
 
@@ -230,18 +230,20 @@ private actor DeferredImageProcessor: BackgroundRemovalProcessing, ImageUpscalin
     private var continuations: [String: CheckedContinuation<UIImage, Error>] = [:]
     init(started: XCTestExpectation) { self.started = started }
     func setStarted(_ expectation: XCTestExpectation) { started = expectation }
-    func removeBackground(from image: UIImage) async throws -> UIImage { try await suspend("ai") }
-    func generateMask(from image: UIImage) async throws -> UIImage { try await suspend("ai") }
-    func upscale(_ request: ImageUpscaleRequest) async throws -> ImageUpscaleResult {
+    func removeBackground(from _: UIImage) async throws -> UIImage { try await suspend("ai") }
+    func generateMask(from _: UIImage) async throws -> UIImage { try await suspend("ai") }
+    func upscale(_: ImageUpscaleRequest) async throws -> ImageUpscaleResult {
         let image = try await suspend("upscale")
         return ImageUpscaleResult(image: image, appliedMethod: .lanczos, scaleFactor: .x2, actualScaleMultiplier: 2)
     }
+
     private func suspend(_ kind: String) async throws -> UIImage {
         try await withCheckedThrowingContinuation { continuation in
             continuations[kind] = continuation
             started.fulfill()
         }
     }
+
     func finish(_ kind: String, with result: Result<UIImage, Error>) {
         guard let continuation = continuations.removeValue(forKey: kind) else {
             XCTFail("未開始の処理: \(kind)")
@@ -249,6 +251,7 @@ private actor DeferredImageProcessor: BackgroundRemovalProcessing, ImageUpscalin
         }
         continuation.resume(with: result)
     }
+
     struct Failure: LocalizedError {
         var errorDescription: String? { "失効した要求のエラー" }
     }

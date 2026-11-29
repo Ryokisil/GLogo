@@ -1,14 +1,14 @@
 // 編集失効と所有者解放で中止を伝え、終了前の二重要求とキャンセルエラーの表示を防ぐ。
 
 import Combine
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 final class AICancellationIntegrationTests: XCTestCase {
     @MainActor
     func test_invalidEdit_cancelsAndAllowsRetry() async {
-        for operation in 0..<3 {
+        for operation in 0 ..< 3 {
             let started = expectation(description: "加工開始")
             let cancelled = expectation(description: "キャンセル到達")
             let processor = CancellationImageProcessor(started: started, cancelled: cancelled)
@@ -65,13 +65,13 @@ final class AICancellationIntegrationTests: XCTestCase {
     }
 
     @MainActor
-    func test_ownerRelease_cancelsRequest() async {
+    func test_ownerRelease_cancelsRequest() async throws {
         let started = expectation(description: "加工開始")
         let cancelled = expectation(description: "所有者解放で取消")
         let processor = CancellationImageProcessor(started: started, cancelled: cancelled)
         var context: (EditorViewModel, AIToolsViewModel, ImageElement)? = makeContext(processor)
         weak var owner = context?.1
-        context?.1.requestAIBackgroundRemoval(for: context!.2)
+        try context?.1.requestAIBackgroundRemoval(for: XCTUnwrap(context?.2))
         await fulfillment(of: [started], timeout: 1)
         context = nil
         XCTAssertNil(owner)
@@ -144,9 +144,9 @@ private actor CancellationImageProcessor: BackgroundRemovalProcessing, ImageUpsc
         return snapshotImage(.green)
     }
 
-    func removeBackground(from image: UIImage) async throws -> UIImage { try await process() }
-    func generateMask(from image: UIImage) async throws -> UIImage { try await process() }
-    func upscale(_ request: ImageUpscaleRequest) async throws -> ImageUpscaleResult {
-        ImageUpscaleResult(image: try await process(), appliedMethod: .lanczos, scaleFactor: .x2, actualScaleMultiplier: 2)
+    func removeBackground(from _: UIImage) async throws -> UIImage { try await process() }
+    func generateMask(from _: UIImage) async throws -> UIImage { try await process() }
+    func upscale(_: ImageUpscaleRequest) async throws -> ImageUpscaleResult {
+        try await ImageUpscaleResult(image: process(), appliedMethod: .lanczos, scaleFactor: .x2, actualScaleMultiplier: 2)
     }
 }

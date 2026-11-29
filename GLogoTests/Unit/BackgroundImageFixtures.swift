@@ -47,7 +47,7 @@ func makeBackgroundImageProject(fileName: String?, opacity: CGFloat = 1, imageCo
     format.scale = 1
     format.opaque = false
     let transparent = try XCTUnwrap(UIGraphicsImageRenderer(size: size, format: format).image { _ in }.pngData())
-    for index in 0..<imageCount {
+    for index in 0 ..< imageCount {
         let element = ImageElementFactory().makeElement(imageData: transparent, importOrder: index)
         element.position = .zero
         element.size = size
@@ -92,7 +92,7 @@ func assertRGBA(
     let x = Int(point.x * image.scale)
     let y = Int(point.y * image.scale)
     let offset = (y * width + x) * 4
-    let actual = buffer[offset..<(offset + 4)].map(Int.init)
+    let actual = buffer[offset ..< (offset + 4)].map(Int.init)
     let isClose = zip(actual, expected).allSatisfy { abs($0 - $1) <= 8 }
     XCTAssertTrue(isClose, "\(message)（期待: \(expected)、実際: \(actual)）", file: file, line: line)
 }

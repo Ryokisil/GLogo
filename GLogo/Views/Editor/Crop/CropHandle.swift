@@ -13,13 +13,13 @@ struct CropHandle: View {
     var onDragStarted: ((CGPoint) -> Void)?
     var onDragChanged: ((CGPoint) -> Void)?
     var onDragEnded: (() -> Void)?
-    
+
     var body: some View {
         ZStack {
             Circle()
                 .fill(Color.white)
                 .frame(width: radius * 2, height: radius * 2)
-            
+
             Circle()
                 .fill(Color.blue)
                 .frame(width: radius * 1.5, height: radius * 1.5)

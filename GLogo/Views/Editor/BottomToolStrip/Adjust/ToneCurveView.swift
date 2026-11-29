@@ -105,12 +105,12 @@ struct ToneCurveView: View {
                 .fill(Color.black.opacity(0.05))
 
             // グリッド線
-            Canvas { context, canvasSize in
+            Canvas { context, _ in
                 let gridCount = 4
                 let stepX = size.width / CGFloat(gridCount)
                 let stepY = size.height / CGFloat(gridCount)
 
-                for i in 0...gridCount {
+                for i in 0 ... gridCount {
                     let offsetX = stepX * CGFloat(i)
                     let offsetY = stepY * CGFloat(i)
 
@@ -139,12 +139,12 @@ struct ToneCurveView: View {
     private func curvePath(size: CGSize) -> some View {
         let points = curveData.points(for: selectedChannel)
 
-        return Canvas { context, canvasSize in
+        return Canvas { context, _ in
             var path = Path()
 
             // 曲線を描画（線形補間）
             let resolution = 100
-            for i in 0...resolution {
+            for i in 0 ... resolution {
                 let inputValue = CGFloat(i) / CGFloat(resolution)
                 let outputValue = interpolateOutput(input: inputValue, points: points)
 
@@ -260,13 +260,13 @@ struct ToneCurveView: View {
     private func channelColor(for channel: ToneCurveChannel) -> Color {
         switch channel {
         case .rgb:
-            return Color.gray
+            Color.gray
         case .red:
-            return Color.red
+            Color.red
         case .green:
-            return Color.green
+            Color.green
         case .blue:
-            return Color.blue
+            Color.blue
         }
     }
 }
@@ -277,10 +277,10 @@ struct ToneCurveView_Previews: PreviewProvider {
     static var previews: some View {
         PreviewWrapper()
     }
-    
+
     struct PreviewWrapper: View {
         @State private var curveData = ToneCurveData()
-        
+
         var body: some View {
             ToneCurveView(curveData: $curveData, layout: .compact)
                 .frame(height: 260) // プレビュー用の外枠高さ

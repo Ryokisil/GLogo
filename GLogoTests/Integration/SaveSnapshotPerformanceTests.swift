@@ -1,7 +1,7 @@
 // 保存受付時に MainActor で固定する入力の時間とメモリを、4K／8K・元画像キャッシュの有無で測定する。
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 final class SaveSnapshotPerformanceTests: XCTestCase {

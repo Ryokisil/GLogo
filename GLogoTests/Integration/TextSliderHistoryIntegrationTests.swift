@@ -7,13 +7,12 @@
 //  指を離した時に履歴へ1件だけ確定されることを検証する結合テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// テキストスライダー履歴の結合テスト
 final class TextSliderHistoryIntegrationTests: XCTestCase {
-
     /// メインループを短時間回して Combine 通知を反映する
     /// - Parameters: なし
     /// - Returns: なし

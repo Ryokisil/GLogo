@@ -6,12 +6,11 @@
 //  手動背景除去ユースケースのテストコード
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 class ManualBackgroundRemovalUseCaseTests: XCTestCase {
-
     var useCase: ManualBackgroundRemovalUseCase!
     var testImage: UIImage!
 
@@ -52,7 +51,7 @@ class ManualBackgroundRemovalUseCaseTests: XCTestCase {
         let color = getPixelColor(from: mask, at: CGPoint(x: 50, y: 50))
 
         XCTAssertNotNil(color, "ピクセルカラーが取得できるべき")
-        if let color = color {
+        if let color {
             var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
             color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
 
@@ -82,7 +81,7 @@ class ManualBackgroundRemovalUseCaseTests: XCTestCase {
         let color = getPixelColor(from: updatedMask, at: brushPoint)
 
         XCTAssertNotNil(color, "ピクセルカラーが取得できるべき")
-        if let color = color {
+        if let color {
             var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
             color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
 
@@ -118,7 +117,7 @@ class ManualBackgroundRemovalUseCaseTests: XCTestCase {
         let color = getPixelColor(from: restoredMask, at: brushPoint)
 
         XCTAssertNotNil(color, "ピクセルカラーが取得できるべき")
-        if let color = color {
+        if let color {
             var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
             color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
 
@@ -150,7 +149,7 @@ class ManualBackgroundRemovalUseCaseTests: XCTestCase {
         let color = getPixelColor(from: updatedMask, at: midPoint)
 
         XCTAssertNotNil(color, "ピクセルカラーが取得できるべき")
-        if let color = color {
+        if let color {
             var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
             color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
 
@@ -178,7 +177,7 @@ class ManualBackgroundRemovalUseCaseTests: XCTestCase {
         let color = getPixelColor(from: updatedMask, at: outsidePoint)
 
         XCTAssertNotNil(color, "ピクセルカラーが取得できるべき")
-        if let color = color {
+        if let color {
             var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
             color.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
 
@@ -204,7 +203,7 @@ class ManualBackgroundRemovalUseCaseTests: XCTestCase {
 
         XCTAssertNotNil(result, "マスク適用結果がnilでないべき")
 
-        if let result = result {
+        if let result {
             // 結果画像のサイズが元画像と一致することを確認
             XCTAssertEqual(result.size.width, testImage.size.width, accuracy: 0.01, "結果画像の幅が一致すべき")
             XCTAssertEqual(result.size.height, testImage.size.height, accuracy: 0.01, "結果画像の高さが一致すべき")
@@ -228,7 +227,7 @@ class ManualBackgroundRemovalUseCaseTests: XCTestCase {
 
         XCTAssertNotNil(result, "マスク適用結果がnilでないべき")
 
-        if let result = result {
+        if let result {
             // 角のピクセルが不透明であることを確認
             let cornerColor = getPixelColor(from: result, at: CGPoint(x: 10, y: 10))
             if let color = cornerColor {
@@ -258,7 +257,7 @@ class ManualBackgroundRemovalUseCaseTests: XCTestCase {
             }
             for orientation in orientations {
                 for scale: CGFloat in [1, 2, 3] {
-                    let image = UIImage(cgImage: try XCTUnwrap(source.cgImage), scale: scale, orientation: orientation)
+                    let image = try UIImage(cgImage: XCTUnwrap(source.cgImage), scale: scale, orientation: orientation)
                     let point = CGPoint(x: image.size.width * 0.7, y: image.size.height * 0.25)
                     let mask = useCase.drawBrush(on: useCase.createInitialMask(for: image), at: point,
                                                  size: min(image.size.width, image.size.height) * 0.2, mode: .erase)
@@ -273,7 +272,7 @@ class ManualBackgroundRemovalUseCaseTests: XCTestCase {
                             let sample = CGPoint(x: image.size.width * x, y: image.size.height * y)
                             let actual = displayPixel(in: result, at: sample)
                             let expected = displayPixel(in: image, at: sample)
-                            for channel in 0..<4 {
+                            for channel in 0 ..< 4 {
                                 XCTAssertEqual(Int(actual[channel]), Int(expected[channel]), accuracy: 3, label)
                             }
                         }

@@ -19,7 +19,7 @@ import UIKit
 /// 透明度は画像本体にかからない（`UIImage.draw(in:)` は描画先の透明度によらず不透明度 1 で描く。今の挙動）。
 ///
 /// 保存の合成が、メインスレッドの外（保存のタスク）から同期に呼ぶため、隔離なしのまま保つ（MainActor にしない）。
-struct ImageElementRenderer {
+enum ImageElementRenderer {
     private struct FrameLayout {
         let imageRect: CGRect
         let imageCornerRadius: CGFloat
@@ -33,7 +33,7 @@ struct ImageElementRenderer {
     ///   - image: 描画する画像（事前にプレビューサービスで加工済み想定）
     /// - Returns: なし
     static func draw(_ element: ImageElement, in context: CGContext, image: UIImage?) {
-        guard element.isVisible, let image = image else { return }
+        guard element.isVisible, let image else { return }
 
         context.saveGState()
         context.setAlpha(element.opacity)
@@ -447,7 +447,7 @@ struct ImageElementRenderer {
             let leftX = rect.minX + (laneWidth - holeWidth) / 2
             let rightX = rect.maxX - laneWidth + (laneWidth - holeWidth) / 2
 
-            for index in 0..<count {
+            for index in 0 ..< count {
                 let progress = CGFloat(index) / CGFloat(max(count - 1, 1))
                 let y = imageRect.minY + progress * max(imageRect.height - holeHeight, 0)
                 let leftHole = UIBezierPath(roundedRect: CGRect(x: leftX, y: y, width: holeWidth, height: holeHeight), cornerRadius: holeWidth / 2)
@@ -465,7 +465,7 @@ struct ImageElementRenderer {
             let topY = rect.minY + (laneHeight - holeHeight) / 2
             let bottomY = rect.maxY - laneHeight + (laneHeight - holeHeight) / 2
 
-            for index in 0..<count {
+            for index in 0 ..< count {
                 let progress = CGFloat(index) / CGFloat(max(count - 1, 1))
                 let x = imageRect.minX + progress * max(imageRect.width - holeWidth, 0)
                 let topHole = UIBezierPath(roundedRect: CGRect(x: x, y: topY, width: holeWidth, height: holeHeight), cornerRadius: holeHeight / 2)
@@ -493,35 +493,35 @@ struct ImageElementRenderer {
         func offset(_ progress: CGFloat, seed: CGFloat) -> CGFloat {
             amplitude * (
                 sin(progress * 7.1 + seed) * 0.62 +
-                sin(progress * 13.7 + seed * 1.9) * 0.38
+                    sin(progress * 13.7 + seed * 1.9) * 0.38
             )
         }
 
         let startPoint = CGPoint(x: rect.minX, y: rect.minY + offset(0, seed: 0.4))
         path.move(to: startPoint)
 
-        for index in 1...horizontalSteps {
+        for index in 1 ... horizontalSteps {
             let progress = CGFloat(index) / CGFloat(horizontalSteps)
             path.addLine(to: CGPoint(
                 x: rect.minX + rect.width * progress,
                 y: rect.minY + offset(progress, seed: 0.4)
             ))
         }
-        for index in 1...verticalSteps {
+        for index in 1 ... verticalSteps {
             let progress = CGFloat(index) / CGFloat(verticalSteps)
             path.addLine(to: CGPoint(
                 x: rect.maxX + offset(progress, seed: 1.2),
                 y: rect.minY + rect.height * progress
             ))
         }
-        for index in 1...horizontalSteps {
+        for index in 1 ... horizontalSteps {
             let progress = CGFloat(index) / CGFloat(horizontalSteps)
             path.addLine(to: CGPoint(
                 x: rect.maxX - rect.width * progress,
                 y: rect.maxY + offset(progress, seed: 2.0)
             ))
         }
-        for index in 1...verticalSteps {
+        for index in 1 ... verticalSteps {
             let progress = CGFloat(index) / CGFloat(verticalSteps)
             path.addLine(to: CGPoint(
                 x: rect.minX + offset(progress, seed: 2.8),

@@ -207,7 +207,7 @@ final class ImageRenderSessionRouteTests: XCTestCase {
 
     /// 要素の元画像は赤（偽物の管理役を通らない経路で描くと赤になる）。キャンバスの (10, 10) から 20×20 に置く。
     private func makeImageElement() throws -> ImageElement {
-        let element = ImageElementFactory().makeElement(imageData: try XCTUnwrap(snapshotImage(.red).pngData()))
+        let element = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()))
         element.position = CGPoint(x: 10, y: 10)
         element.size = CGSize(width: 20, height: 20)
         return element
@@ -216,7 +216,8 @@ final class ImageRenderSessionRouteTests: XCTestCase {
     /// 削除の前に問い合わせたかを調べるため、キャンバスに描く画像の問い合わせごとに、その時点で要素がプロジェクトにあったかを記録する。
     @MainActor
     private func recordMembership(of element: ImageElement, in editor: EditorViewModel,
-                                  spy: RenderSessionSpy) -> MembershipLog {
+                                  spy: RenderSessionSpy) -> MembershipLog
+    {
         let log = MembershipLog()
         spy.onRequest = { [weak editor] request, requested in
             guard request.kind == .drawingImage, requested === element, let editor else { return }
@@ -310,7 +311,7 @@ final class ImageRenderSessionRouteTests: XCTestCase {
         ), file: file, line: line)
         context.draw(cgImage, in: CGRect(x: 0, y: 0, width: width, height: height))
         let offset = (Int(point.y) * width + Int(point.x)) * 4
-        let actual = Array(buffer[offset..<(offset + 4)])
+        let actual = Array(buffer[offset ..< (offset + 4)])
 
         var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
         expected.getRed(&red, green: &green, blue: &blue, alpha: &alpha)
@@ -365,13 +366,14 @@ private struct RecordedFailure: LocalizedError {
 
 /// 編集用画像として、渡された元画像（管理役から受け取った画像）をそのまま返す。
 private struct ProviderPassingResolver: ImageSourceResolving {
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         nil
     }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage?
+    {
         originalImageProvider()
     }
 }

@@ -12,7 +12,6 @@ import XCTest
 
 /// フィルターローカライズの回帰テスト
 final class FilterLocalizationTests: XCTestCase {
-
     // MARK: - カテゴリ表示名
 
     /// 全カテゴリのローカライズキーが Localizable に存在する

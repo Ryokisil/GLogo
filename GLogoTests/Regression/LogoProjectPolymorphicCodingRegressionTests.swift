@@ -7,8 +7,8 @@
 //  復元されることを検証する回帰テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// LogoProject の多態 Codable 復元を検証する回帰テスト
@@ -225,53 +225,53 @@ final class LogoProjectPolymorphicCodingRegressionTests: XCTestCase {
 
     /// 新形式の画像要素。旧形式にない属性（blacksAdjustment・frameStyle・imageRole など）も持つ
     private static let imageJSON = """
-        {
-          "id": "6F9E1A52-0000-4000-8000-000000000001",
-          "name": "Photo", "isVisible": true, "isLocked": false, "zIndex": 2,
-          "positionX": 12, "positionY": 34, "width": 200, "height": 150, "rotation": 0.5, "opacity": 0.75,
-          "imageFileName": "fixture-photo",
-          "saturationAdjustment": 1.25, "brightnessAdjustment": 0.125, "contrastAdjustment": 1,
-          "highlightsAdjustment": 0, "shadowsAdjustment": 0, "hueAdjustment": 0, "sharpnessAdjustment": 0,
-          "gaussianBlurRadius": 0, "tintIntensity": 0,
-          "showFrame": true, "frameWidth": 6, "roundedCorners": false, "cornerRadius": 0,
-          "blacksAdjustment": 0.25, "frameStyle": "film", "imageRole": "base", "originalImportOrder": 1,
-          "hasAppliedUpscale": true
-        }
-        """
+    {
+      "id": "6F9E1A52-0000-4000-8000-000000000001",
+      "name": "Photo", "isVisible": true, "isLocked": false, "zIndex": 2,
+      "positionX": 12, "positionY": 34, "width": 200, "height": 150, "rotation": 0.5, "opacity": 0.75,
+      "imageFileName": "fixture-photo",
+      "saturationAdjustment": 1.25, "brightnessAdjustment": 0.125, "contrastAdjustment": 1,
+      "highlightsAdjustment": 0, "shadowsAdjustment": 0, "hueAdjustment": 0, "sharpnessAdjustment": 0,
+      "gaussianBlurRadius": 0, "tintIntensity": 0,
+      "showFrame": true, "frameWidth": 6, "roundedCorners": false, "cornerRadius": 0,
+      "blacksAdjustment": 0.25, "frameStyle": "film", "imageRole": "base", "originalImportOrder": 1,
+      "hasAppliedUpscale": true
+    }
+    """
 
     /// 旧形式の画像要素。保存を始めた時点からある属性だけを持つ（色は try? で読むため省く）
     private static let legacyImageJSON = """
-        {
-          "id": "6F9E1A52-0000-4000-8000-000000000001",
-          "name": "Photo", "isVisible": true, "isLocked": false, "zIndex": 2,
-          "positionX": 12, "positionY": 34, "width": 200, "height": 150, "rotation": 0.5, "opacity": 0.75,
-          "imageFileName": "fixture-photo",
-          "saturationAdjustment": 1.25, "brightnessAdjustment": 0.125, "contrastAdjustment": 1,
-          "highlightsAdjustment": 0, "shadowsAdjustment": 0, "hueAdjustment": 0, "sharpnessAdjustment": 0,
-          "gaussianBlurRadius": 0, "tintIntensity": 0,
-          "showFrame": true, "frameWidth": 6, "roundedCorners": false, "cornerRadius": 0
-        }
-        """
+    {
+      "id": "6F9E1A52-0000-4000-8000-000000000001",
+      "name": "Photo", "isVisible": true, "isLocked": false, "zIndex": 2,
+      "positionX": 12, "positionY": 34, "width": 200, "height": 150, "rotation": 0.5, "opacity": 0.75,
+      "imageFileName": "fixture-photo",
+      "saturationAdjustment": 1.25, "brightnessAdjustment": 0.125, "contrastAdjustment": 1,
+      "highlightsAdjustment": 0, "shadowsAdjustment": 0, "hueAdjustment": 0, "sharpnessAdjustment": 0,
+      "gaussianBlurRadius": 0, "tintIntensity": 0,
+      "showFrame": true, "frameWidth": 6, "roundedCorners": false, "cornerRadius": 0
+    }
+    """
 
     private static let textJSON = """
-        {
-          "id": "6F9E1A52-0000-4000-8000-000000000002",
-          "name": "Title", "isVisible": true, "isLocked": false, "zIndex": 3,
-          "positionX": 40, "positionY": 50, "width": 300, "height": 80, "rotation": 0, "opacity": 1,
-          "text": "GLogo", "fontName": "HelveticaNeue-Bold", "fontSize": 48,
-          "alignment": 2, "lineSpacing": 2, "letterSpacing": 1.5
-        }
-        """
+    {
+      "id": "6F9E1A52-0000-4000-8000-000000000002",
+      "name": "Title", "isVisible": true, "isLocked": false, "zIndex": 3,
+      "positionX": 40, "positionY": 50, "width": 300, "height": 80, "rotation": 0, "opacity": 1,
+      "text": "GLogo", "fontName": "HelveticaNeue-Bold", "fontSize": 48,
+      "alignment": 2, "lineSpacing": 2, "letterSpacing": 1.5
+    }
+    """
 
     private static let shapeJSON = """
-        {
-          "id": "6F9E1A52-0000-4000-8000-000000000003",
-          "name": "Badge", "isVisible": true, "isLocked": true, "zIndex": 1,
-          "positionX": 5, "positionY": 6, "width": 120, "height": 120, "rotation": 0.25, "opacity": 0.5,
-          "shapeType": "circle", "fillMode": "gradient", "strokeMode": "none",
-          "strokeWidth": 3, "cornerRadius": 0, "sides": 6, "gradientAngle": 45
-        }
-        """
+    {
+      "id": "6F9E1A52-0000-4000-8000-000000000003",
+      "name": "Badge", "isVisible": true, "isLocked": true, "zIndex": 1,
+      "positionX": 5, "positionY": 6, "width": 120, "height": 120, "rotation": 0.25, "opacity": 0.5,
+      "shapeType": "circle", "fillMode": "gradient", "strokeMode": "none",
+      "strokeWidth": 3, "cornerRadius": 0, "sides": 6, "gradientAngle": 45
+    }
+    """
 
     /// 新形式のプロジェクト。要素を type と payload で包む
     private static let envelopeProjectJSON = projectJSON(elements: [

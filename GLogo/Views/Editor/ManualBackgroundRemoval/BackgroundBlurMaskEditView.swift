@@ -111,7 +111,7 @@ struct BackgroundBlurMaskEditView: View {
                             zoomScale: zoomScale,
                             panOffset: panOffset
                         )
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
 
                         // 2本指ズーム/パン用の透明レイヤー
                         ZoomPanGestureView(
@@ -147,7 +147,8 @@ struct BackgroundBlurMaskEditView: View {
                         }
 
                         if let aiError = viewModel.state.aiMaskErrorMessage, !aiError.isEmpty,
-                           viewModel.state.isSourceImageAvailable, !viewModel.state.isProcessingAI {
+                           viewModel.state.isSourceImageAvailable, !viewModel.state.isProcessingAI
+                        {
                             VStack(spacing: 8) {
                                 Image(systemName: "exclamationmark.circle")
                                     .font(.title3)
@@ -193,7 +194,7 @@ struct BackgroundBlurMaskEditView: View {
                         Slider(value: Binding(
                             get: { viewModel.state.brushSize },
                             set: { viewModel.setBrushSize($0) }
-                        ), in: 5...50, step: 1)
+                        ), in: 5 ... 50, step: 1)
                     }
 
                     // 操作ボタン
@@ -250,7 +251,7 @@ struct BackgroundBlurMaskEditView: View {
                     stepIndex: $guideStepIndex,
                     steps: Self.blurGuideSteps
                 ) {}
-                .transition(.opacity)
+                    .transition(.opacity)
             }
         }
         .navigationBarTitleDisplayMode(.inline)

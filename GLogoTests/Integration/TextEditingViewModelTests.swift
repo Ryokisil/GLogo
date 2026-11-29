@@ -311,10 +311,10 @@ final class TextEditingViewModelTests: XCTestCase {
     }
 
     @MainActor
-    func test_childLifetime_doesNotRetainOwners() {
+    func test_childLifetime_doesNotRetainOwners() throws {
         var editor: EditorViewModel? = EditorViewModel()
-        var parent: ElementViewModel? = ElementViewModel(editorViewModel: editor!)
-        let child = parent!.textEditing
+        var parent: ElementViewModel? = try ElementViewModel(editorViewModel: XCTUnwrap(editor))
+        let child = try XCTUnwrap(parent?.textEditing)
         weak var weakEditor = editor
         weak var weakParent = parent
 

@@ -107,11 +107,10 @@ class BackgroundBlurMaskEditViewModel: ObservableObject, MaskEditingViewModeling
         self.state = initialState
 
         // 初期マスクの設定
-        let initialMask: UIImage
-        if let maskData = initialMaskData, let mask = UIImage(data: maskData) {
-            initialMask = manualBackgroundBlurUseCase.makeEditingMask(from: mask, for: originalImage)
+        let initialMask: UIImage = if let maskData = initialMaskData, let mask = UIImage(data: maskData) {
+            manualBackgroundBlurUseCase.makeEditingMask(from: mask, for: originalImage)
         } else {
-            initialMask = useCase.createInitialMask(for: originalImage)
+            useCase.createInitialMask(for: originalImage)
         }
         self.state.maskImage = initialMask
         self.state.baseMaskImage = initialMask
@@ -264,7 +263,8 @@ class BackgroundBlurMaskEditViewModel: ObservableObject, MaskEditingViewModeling
     /// - Returns: なし
     func complete() {
         if let outputMask = outputMaskImage(),
-           let maskData = outputMask.pngData() {
+           let maskData = outputMask.pngData()
+        {
             completion(maskData)
         } else {
             completion(nil)
@@ -287,7 +287,8 @@ class BackgroundBlurMaskEditViewModel: ObservableObject, MaskEditingViewModeling
         }
 
         if cachedBlurPreviewMaskUpdateId == state.maskUpdateId,
-           let cachedBlurPreviewImage {
+           let cachedBlurPreviewImage
+        {
             return cachedBlurPreviewImage
         }
 
@@ -367,5 +368,4 @@ class BackgroundBlurMaskEditViewModel: ObservableObject, MaskEditingViewModeling
         }
         return CGSize(width: image.size.width * image.scale, height: image.size.height * image.scale)
     }
-
 }

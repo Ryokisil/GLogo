@@ -8,7 +8,7 @@ import XCTest
 @MainActor
 final class ImageRenderInvalidationHistoryTests: XCTestCase {
     /// 27種すべてで、適用・Undo・Redo のたびに、対象の要素の表示画像だけを失効させる。
-    func test_appearanceEvents_invalidateRenderedOnEveryStep() throws {
+    func test_appearanceEvents_invalidateRenderedOnEveryStep() {
         let fixture = Fixture()
         let events = appearanceEvents(for: fixture.image.id)
         XCTAssertEqual(events.count, 27)

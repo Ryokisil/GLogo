@@ -32,14 +32,13 @@ final class ImageAssetRepository: EditingImageLoading, Sendable {
 
             let mp = (original.size.width * original.size.height) / 1_000_000.0
             if mp > highResThresholdMP {
-                let resized = resizeImage(original, targetLongSide: proxyTargetLongSide)
-                return resized
+                return resizeImage(original, targetLongSide: proxyTargetLongSide)
             }
             return original
         }
 
         // 2. オリジナルが取得できない場合のみ既存プロキシへフォールバック
-        let candidates: [String] = [fileName, identifier].compactMap { $0 }
+        let candidates: [String] = [fileName, identifier].compactMap(\.self)
         for key in candidates {
             if let proxy = AssetManager.shared.loadProxyImage(named: key) {
                 return proxy

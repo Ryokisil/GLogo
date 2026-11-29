@@ -78,7 +78,8 @@ struct ManualBackgroundRemovalUseCase {
         // ブラシ座標は UIImage の表示方向が基準。生の CGImage に合成してから
         // orientation を戻すと、マスクまで回転・反転されて消去位置がずれる。
         guard let originalImage = DisplayImageCoordinates.ciImage(from: image),
-              let maskCIImage = DisplayImageCoordinates.ciImage(from: mask) else {
+              let maskCIImage = DisplayImageCoordinates.ciImage(from: mask)
+        else {
             return nil
         }
 
@@ -105,5 +106,4 @@ struct ManualBackgroundRemovalUseCase {
         // 向きはピクセルへ反映済み。PNG 化や再編集でも同じ座標を維持する。
         return UIImage(cgImage: resultCGImage, scale: image.scale, orientation: .up)
     }
-
 }

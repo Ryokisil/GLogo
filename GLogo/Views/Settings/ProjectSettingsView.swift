@@ -8,7 +8,6 @@
 //  EditorViewから呼び出されるモーダルシートとして表示されます。
 //
 
-
 import SwiftUI
 
 /// プロジェクト設定ビュー
@@ -181,8 +180,9 @@ struct ProjectSettingsView: View {
     /// 入力が有効かどうかを検証
     private func hasValidInput() -> Bool {
         guard !projectName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-              let width = Int(canvasWidth), width >= 100 && width <= 5000,
-              let height = Int(canvasHeight), height >= 100 && height <= 5000 else {
+              let width = Int(canvasWidth), width >= 100, width <= 5000,
+              let height = Int(canvasHeight), height >= 100, height <= 5000
+        else {
             return false
         }
 
@@ -192,12 +192,13 @@ struct ProjectSettingsView: View {
     /// キャンバスサイズが変更されたかどうかを判定
     private func isCanvasSizeChanged() -> Bool {
         guard let width = Int(canvasWidth),
-              let height = Int(canvasHeight) else {
+              let height = Int(canvasHeight)
+        else {
             return false
         }
 
         return width != Int(viewModel.project.canvasSize.width) ||
-        height != Int(viewModel.project.canvasSize.height)
+            height != Int(viewModel.project.canvasSize.height)
     }
 
     /// 変更を適用

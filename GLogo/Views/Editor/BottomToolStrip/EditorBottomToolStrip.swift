@@ -23,34 +23,34 @@ enum EditorBottomTool: String, CaseIterable, Identifiable {
     var title: LocalizedStringKey {
         switch self {
         case .select:
-            return "bottomTool.text"
+            "bottomTool.text"
         case .adjust:
-            return "bottomTool.adjust"
+            "bottomTool.adjust"
         case .frame:
-            return "bottomTool.frame"
+            "bottomTool.frame"
         case .magicStudio:
-            return "bottomTool.aiTools"
+            "bottomTool.aiTools"
         case .filters:
-            return "bottomTool.filters"
+            "bottomTool.filters"
         case .effects:
-            return "bottomTool.effects"
+            "bottomTool.effects"
         }
     }
 
     var systemImageName: String {
         switch self {
         case .select:
-            return "textformat"
+            "textformat"
         case .adjust:
-            return "slider.horizontal.3"
+            "slider.horizontal.3"
         case .frame:
-            return "photo.artframe"
+            "photo.artframe"
         case .magicStudio:
-            return "sparkles"
+            "sparkles"
         case .filters:
-            return "camera.filters"
+            "camera.filters"
         case .effects:
-            return "fx"
+            "fx"
         }
     }
 }

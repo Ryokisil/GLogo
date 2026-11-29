@@ -6,12 +6,11 @@
 //  ImageSourceResolver の画像ソース優先順位と編集用画像解決を検証する。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 final class ImageSourceResolverTests: XCTestCase {
-
     /// path が imageData より優先されることを検証
     func test_resolveOriginalImage_pathWins() throws {
         let resolver = ImageSourceResolver()

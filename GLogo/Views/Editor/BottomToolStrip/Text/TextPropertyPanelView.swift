@@ -29,16 +29,16 @@ private enum TextPropertyTab: String, CaseIterable, Identifiable {
 
     var title: LocalizedStringKey {
         switch self {
-        case .content:  return "textPanel.tab.content"
-        case .font:     return "textPanel.tab.font"
-        case .size:     return "textPanel.tab.size"
-        case .color:    return "textPanel.tab.color"
-        case .align:    return "textPanel.tab.align"
-        case .spacing:  return "textPanel.tab.spacing"
-        case .shadow:   return "textPanel.tab.shadow"
-        case .stroke:   return "textPanel.tab.stroke"
-        case .glow:     return "textPanel.tab.glow"
-        case .gradient: return "textPanel.tab.gradient"
+        case .content: "textPanel.tab.content"
+        case .font: "textPanel.tab.font"
+        case .size: "textPanel.tab.size"
+        case .color: "textPanel.tab.color"
+        case .align: "textPanel.tab.align"
+        case .spacing: "textPanel.tab.spacing"
+        case .shadow: "textPanel.tab.shadow"
+        case .stroke: "textPanel.tab.stroke"
+        case .glow: "textPanel.tab.glow"
+        case .gradient: "textPanel.tab.gradient"
         }
     }
 }
@@ -54,7 +54,7 @@ struct TextPropertyPanelView: View {
     @State private var selectedTab: TextPropertyTab = .content
     @State private var isShowingAllFonts = false
     @State private var pendingSheetFontName: String = ""
-    
+
     // MARK: - Body
 
     var body: some View {
@@ -420,7 +420,7 @@ struct TextPropertyPanelView: View {
                             viewModel.previewTextFontSize(newSize)
                         }
                     ),
-                    in: 8...200,
+                    in: 8 ... 200,
                     step: 1,
                     onEditingChanged: { isEditing in
                         if isEditing {
@@ -568,7 +568,7 @@ struct TextPropertyPanelView: View {
                             get: { viewModel.textElement?.lineSpacing ?? 1.0 },
                             set: { viewModel.previewTextLineSpacing($0) }
                         ),
-                        in: 0...10,
+                        in: 0 ... 10,
                         step: 0.5,
                         onEditingChanged: { isEditing in
                             if isEditing {
@@ -603,7 +603,7 @@ struct TextPropertyPanelView: View {
                             get: { viewModel.textElement?.letterSpacing ?? 0.0 },
                             set: { viewModel.previewTextLetterSpacing($0) }
                         ),
-                        in: -5...10,
+                        in: -5 ... 10,
                         step: 0.5,
                         onEditingChanged: { isEditing in
                             if isEditing {
@@ -661,7 +661,7 @@ struct TextPropertyPanelView: View {
                             offset: shadowEffect.offset, blurRadius: newValue
                         )
                     }
-                ), range: 0...20, step: 0.5, format: "%.1f", onEditingChanged: { isEditing in
+                ), range: 0 ... 20, step: 0.5, format: "%.1f", onEditingChanged: { isEditing in
                     if isEditing {
                         viewModel.beginShadowEffectEditing(atIndex: index)
                     } else {
@@ -678,7 +678,7 @@ struct TextPropertyPanelView: View {
                             blurRadius: shadowEffect.blurRadius
                         )
                     }
-                ), range: -20...20, step: 0.5, format: "%.1f", onEditingChanged: { isEditing in
+                ), range: -20 ... 20, step: 0.5, format: "%.1f", onEditingChanged: { isEditing in
                     if isEditing {
                         viewModel.beginShadowEffectEditing(atIndex: index)
                     } else {
@@ -695,7 +695,7 @@ struct TextPropertyPanelView: View {
                             blurRadius: shadowEffect.blurRadius
                         )
                     }
-                ), range: -20...20, step: 0.5, format: "%.1f", onEditingChanged: { isEditing in
+                ), range: -20 ... 20, step: 0.5, format: "%.1f", onEditingChanged: { isEditing in
                     if isEditing {
                         viewModel.beginShadowEffectEditing(atIndex: index)
                     } else {
@@ -752,7 +752,7 @@ struct TextPropertyPanelView: View {
                             atIndex: index, color: strokeEffect.color, width: newValue
                         )
                     }
-                ), range: 0...20, step: 0.5, format: "%.1f", onEditingChanged: { isEditing in
+                ), range: 0 ... 20, step: 0.5, format: "%.1f", onEditingChanged: { isEditing in
                     if isEditing {
                         viewModel.beginStrokeEffectEditing(atIndex: index)
                     } else {
@@ -808,7 +808,7 @@ struct TextPropertyPanelView: View {
                             atIndex: index, color: glowEffect.color, radius: newValue
                         )
                     }
-                ), range: 0...30, step: 0.5, format: "%.1f", onEditingChanged: { isEditing in
+                ), range: 0 ... 30, step: 0.5, format: "%.1f", onEditingChanged: { isEditing in
                     if isEditing {
                         viewModel.beginGlowEffectEditing(atIndex: index)
                     } else {
@@ -872,7 +872,7 @@ struct TextPropertyPanelView: View {
                         set: { newValue in
                             viewModel.updateGradientFillAngle(atIndex: index, angle: newValue)
                         }
-                    ), range: 0...180, step: 15, format: "%.0f°", onEditingChanged: { isEditing in
+                    ), range: 0 ... 180, step: 15, format: "%.0f°", onEditingChanged: { isEditing in
                         if isEditing {
                             viewModel.beginGradientFillEffectEditing(atIndex: index)
                         } else {
@@ -885,7 +885,7 @@ struct TextPropertyPanelView: View {
                         set: { newValue in
                             viewModel.updateGradientFillOpacity(atIndex: index, opacity: newValue)
                         }
-                    ), range: 0...1, step: 0.01, format: "%.2f", onEditingChanged: { isEditing in
+                    ), range: 0 ... 1, step: 0.01, format: "%.2f", onEditingChanged: { isEditing in
                         if isEditing {
                             viewModel.beginGradientFillOpacityEditing(atIndex: index)
                         } else {
@@ -962,9 +962,9 @@ struct TextPropertyPanelView: View {
     }
 
     /// Effects タブ内のサブセクションを描画
-    private func effectSubsection<Content: View>(
+    private func effectSubsection(
         _ title: LocalizedStringKey,
-        @ViewBuilder content: () -> Content
+        @ViewBuilder content: () -> some View
     ) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)

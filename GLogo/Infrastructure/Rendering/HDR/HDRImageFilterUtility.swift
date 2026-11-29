@@ -7,12 +7,11 @@
 //  色空間非依存のCIFilter操作（applyBasicColorAdjustment等）はImageFilterUtilityを
 //  そのまま利用し、P3固有の変換のみをここで実装する。
 
-import UIKit
 import CoreImage
+import UIKit
 
 /// HDR（Display P3）用の画像フィルターユーティリティ
 class HDRImageFilterUtility {
-
     // MARK: - Properties
 
     /// P3用共有CIContext
@@ -48,7 +47,8 @@ class HDRImageFilterUtility {
         // マスクは表示座標で保存されるため、画像の向きを合成前に反映する。
         guard let ciImage = DisplayImageCoordinates.ciImage(from: image),
               let maskUIImage = UIImage(data: maskData),
-              let maskCIImage = DisplayImageCoordinates.ciImage(from: maskUIImage) else {
+              let maskCIImage = DisplayImageCoordinates.ciImage(from: maskUIImage)
+        else {
             return image
         }
 
@@ -72,7 +72,7 @@ class HDRImageFilterUtility {
     static func applyTintOverlay(to image: UIImage, color: UIColor, intensity: CGFloat) -> UIImage? {
         let format = UIGraphicsImageRendererFormat()
         format.scale = image.scale
-        format.preferredRange = .extended  // 広色域レンダリング
+        format.preferredRange = .extended // 広色域レンダリング
 
         let renderer = UIGraphicsImageRenderer(size: image.size, format: format)
         return renderer.image { context in

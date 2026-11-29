@@ -47,4 +47,4 @@ protocol ImageRenderSessionControlling: AnyObject {
 
 /// 読み取りと状態の変更の両方を使う側（エディタ・編集パネル・メモリ警告の解放）が受け取る管理役。
 /// 1つのインスタンスで両方を担う。View へは読み取り用（`ImageRenderSessionReading`）だけを渡す。
-typealias ImageRenderSessionManaging = ImageRenderSessionReading & ImageRenderSessionControlling
+typealias ImageRenderSessionManaging = ImageRenderSessionControlling & ImageRenderSessionReading

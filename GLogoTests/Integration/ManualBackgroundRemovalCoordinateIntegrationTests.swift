@@ -1,9 +1,9 @@
 // 手動除去の表示座標が、画像デコード・縮小編集・確定・PNG再読込を通して一致することを検証する。
 
-import XCTest
-import UIKit
 import ImageIO
+import UIKit
 import UniformTypeIdentifiers
+import XCTest
 @testable import GLogo
 
 final class ManualBackgroundRemovalCoordinateIntegrationTests: XCTestCase {
@@ -53,7 +53,7 @@ final class ManualBackgroundRemovalCoordinateIntegrationTests: XCTestCase {
         XCTAssertEqual(result.size.width * result.scale, source.size.width * source.scale, label)
 
         // エディタ確定と同じ PNG 差し替え経路を通し、通常の画像レンダラーも確認する。
-        let reloadedElement = ImageElementFactory().makeElement(imageData: try XCTUnwrap(result.pngData()))
+        let reloadedElement = try ImageElementFactory().makeElement(imageData: XCTUnwrap(result.pngData()))
         let reloaded = try XCTUnwrap(store.originalImage(of: reloadedElement))
         let rendered = try XCTUnwrap(store.filteredImage(of: reloadedElement))
         for image in [preview, result, reloaded, rendered] {
@@ -83,7 +83,7 @@ final class ManualBackgroundRemovalCoordinateIntegrationTests: XCTestCase {
         }
         let data = NSMutableData()
         let destination = try XCTUnwrap(CGImageDestinationCreateWithData(data, type.identifier as CFString, 1, nil))
-        CGImageDestinationAddImage(destination, try XCTUnwrap(image.cgImage), [
+        try CGImageDestinationAddImage(destination, XCTUnwrap(image.cgImage), [
             kCGImagePropertyOrientation: orientation,
             kCGImageDestinationLossyCompressionQuality: 1.0
         ] as CFDictionary)
@@ -102,9 +102,9 @@ final class ManualBackgroundRemovalCoordinateIntegrationTests: XCTestCase {
         }
         var bytes = [UInt8](repeating: 0, count: 4)
         let context = try XCTUnwrap(CGContext(data: &bytes, width: 1, height: 1, bitsPerComponent: 8,
-                                             bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
-                                             bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
-        context.draw(try XCTUnwrap(pixel.cgImage), in: CGRect(x: 0, y: 0, width: 1, height: 1))
+                                              bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(),
+                                              bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        try context.draw(XCTUnwrap(pixel.cgImage), in: CGRect(x: 0, y: 0, width: 1, height: 1))
         return CGFloat(bytes[3]) / 255
     }
 }
@@ -118,8 +118,9 @@ private struct EditingResolutionResolver: ImageSourceResolving {
     }
 
     func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+                             originalImageProvider: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage?
+    {
         guard usesProxy else { return originalImageProvider() }
         return ImageSourceResolver().resolveEditingImage(
             identifier: identifier, fileName: fileName, originalPath: originalPath,

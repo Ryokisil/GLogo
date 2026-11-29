@@ -32,7 +32,6 @@ final class TextEditUseCase: TextEditApplying {
 
     /// テキスト色の更新
     func updateTextColor(_ textElement: TextElement, newColor: UIColor) {
-
         // 現在と同じ色なら何もしない
         if textElement.textColor.isEqual(newColor) {
             return
@@ -47,12 +46,11 @@ final class TextEditUseCase: TextEditApplying {
 
         // イベントを履歴に記録して適用
         target?.applyEventAndRefreshSelection(event, elementId: textElement.id)
-
     }
 
     /// フォントの更新
     func updateFont(_ textElement: TextElement, fontName: String, fontSize: CGFloat) {
-        if textElement.fontName == fontName && textElement.fontSize == fontSize {
+        if textElement.fontName == fontName, textElement.fontSize == fontSize {
             return
         }
 
@@ -80,7 +78,7 @@ final class TextEditUseCase: TextEditApplying {
         oldFontSize: CGFloat,
         newFontSize: CGFloat
     ) {
-        if oldFontName == newFontName && oldFontSize == newFontSize {
+        if oldFontName == newFontName, oldFontSize == newFontSize {
             return
         }
 
@@ -152,7 +150,7 @@ final class TextEditUseCase: TextEditApplying {
         oldBlurRadius: CGFloat,
         newBlurRadius: CGFloat
     ) {
-        if oldOffset == newOffset && oldBlurRadius == newBlurRadius {
+        if oldOffset == newOffset, oldBlurRadius == newBlurRadius {
             return
         }
 

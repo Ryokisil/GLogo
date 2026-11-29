@@ -104,7 +104,7 @@ final class ImageRenderSessionStoreTests: XCTestCase {
     }
 
     /// 管理役が解放されると、要素が生きていても、管理役が持っていたセッションとキャッシュの画像は解放される。
-    func test_storeRelease_releasesSessions() throws {
+    func test_storeRelease_releasesSessions() {
         let element = ImageElement(
             source: .data(Data()), size: nil, sourceResolver: FreshImageSource(), previewService: CountingPreview()
         )
@@ -179,18 +179,18 @@ private final class CountingSource: ImageSourceResolving, @unchecked Sendable {
     private(set) var originalCount = 0
     private(set) var editingCount = 0
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         originalCount += 1
         return original
     }
 
     func resolveEditingImage(
-        identifier: String?,
-        fileName: String?,
-        originalPath: String?,
-        originalImageProvider: () -> UIImage?,
-        proxyTargetLongSide: CGFloat,
-        highResThresholdMP: CGFloat
+        identifier _: String?,
+        fileName _: String?,
+        originalPath _: String?,
+        originalImageProvider _: () -> UIImage?,
+        proxyTargetLongSide _: CGFloat,
+        highResThresholdMP _: CGFloat
     ) -> UIImage? {
         editingCount += 1
         return proxy
@@ -199,17 +199,17 @@ private final class CountingSource: ImageSourceResolving, @unchecked Sendable {
 
 /// 呼ぶたびに新しい元画像を返し、自分では持たない取得先。キャッシュの画像の解放を弱参照で確かめるのに使う。
 private final class FreshImageSource: ImageSourceResolving, @unchecked Sendable {
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         snapshotImage(.red)
     }
 
     func resolveEditingImage(
-        identifier: String?,
-        fileName: String?,
-        originalPath: String?,
+        identifier _: String?,
+        fileName _: String?,
+        originalPath _: String?,
         originalImageProvider: () -> UIImage?,
-        proxyTargetLongSide: CGFloat,
-        highResThresholdMP: CGFloat
+        proxyTargetLongSide _: CGFloat,
+        highResThresholdMP _: CGFloat
     ) -> UIImage? {
         originalImageProvider()
     }
@@ -233,22 +233,22 @@ private final class CountingPreview: ImagePreviewing, @unchecked Sendable {
     let instant = snapshotImage(.magenta)
     private(set) var counts = Counts()
 
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+    func generatePreviewImage(editingImage _: UIImage?, originalImage _: UIImage?, mode _: ImageRenderMode) -> UIImage? {
         counts.generatePreview += 1
         return previewBase
     }
 
     func instantPreview(
-        baseImage: UIImage?,
-        params: ImageFilterParams,
-        quality: RenderQuality,
-        mode: ImageRenderMode
+        baseImage _: UIImage?,
+        params _: ImageFilterParams,
+        quality _: RenderQuality,
+        mode _: ImageRenderMode
     ) -> UIImage? {
         counts.instant += 1
         return instant
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func applyFilters(to _: UIImage, params _: ImageFilterParams, quality: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         if quality == .full {
             counts.applyFull += 1
             return fullQuality
@@ -258,10 +258,10 @@ private final class CountingPreview: ImagePreviewing, @unchecked Sendable {
     }
 
     func applyFiltersAsync(
-        to image: UIImage,
-        params: ImageFilterParams,
+        to _: UIImage,
+        params _: ImageFilterParams,
         quality: RenderQuality,
-        mode: ImageRenderMode
+        mode _: ImageRenderMode
     ) async -> UIImage? {
         counts.applyAsync += 1
         return quality == .full ? fullQuality : previewQuality

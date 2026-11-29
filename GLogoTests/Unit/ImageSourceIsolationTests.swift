@@ -119,7 +119,7 @@ final class ImageSourceIsolationTests: XCTestCase {
     func test_projectDecode_isolatesResolverWithoutChangingFormat() throws {
         let store = ImageRenderSessionStore()
         let project = LogoProject()
-        project.addElement(ImageElementFactory().makeElement(imageData: snapshotImage(.green).pngData()!))
+        try project.addElement(ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.green).pngData())))
         let data = try JSONEncoder().encode(project)
         let firstResolver = SourceResolverSpy(image: snapshotImage(.red))
         let secondResolver = SourceResolverSpy(image: snapshotImage(.blue))
@@ -127,13 +127,13 @@ final class ImageSourceIsolationTests: XCTestCase {
         let secondDecoder = JSONDecoder.live(sourceResolver: secondResolver)
         let first = try firstDecoder.decode(LogoProject.self, from: data)
         let second = try secondDecoder.decode(LogoProject.self, from: data)
-        XCTAssertTrue(store.originalImage(of: try XCTUnwrap(first.elements.first as? ImageElement)) === firstResolver.image)
-        XCTAssertTrue(store.originalImage(of: try XCTUnwrap(second.elements.first as? ImageElement)) === secondResolver.image)
+        XCTAssertTrue(try store.originalImage(of: XCTUnwrap(first.elements.first as? ImageElement)) === firstResolver.image)
+        XCTAssertTrue(try store.originalImage(of: XCTUnwrap(second.elements.first as? ImageElement)) === secondResolver.image)
         let encoder = JSONEncoder()
         encoder.outputFormatting = .sortedKeys
         XCTAssertEqual(try encoder.encode(first), try encoder.encode(second), "取得依存を保存形式に混ぜない")
         let normal = try JSONDecoder.live().decode(LogoProject.self, from: data)
-        let normalImage = try XCTUnwrap(store.originalImage(of: try XCTUnwrap(normal.elements.first as? ImageElement)))
+        let normalImage = try XCTUnwrap(try store.originalImage(of: XCTUnwrap(normal.elements.first as? ImageElement)))
         XCTAssertFalse(normalImage === firstResolver.image)
         XCTAssertFalse(normalImage === secondResolver.image)
         XCTAssertEqual(firstResolver.originalCalls, 1)
@@ -145,10 +145,12 @@ final class ImageSourceIsolationTests: XCTestCase {
         for canvas in [nil, CGSize(width: 800, height: 600)] as [CGSize?] {
             let resolver = SourceResolverSpy(image: snapshotImage(.yellow))
             let coordinator = ImageImportCoordinator(useCase: ImageImportUseCase(
-                elementBuilder: ImageImportElementBuilder(elementFactory: ImageElementFactory(sourceResolver: resolver))))
-            let result = try XCTUnwrap(coordinator.importImage(
-                source: .imageData(snapshotImage(.red).pngData()!), project: LogoProject(),
-                viewportSize: CGSize(width: 320, height: 640), assetIdentifier: nil, canvasSize: canvas))
+                elementBuilder: ImageImportElementBuilder(elementFactory: ImageElementFactory(sourceResolver: resolver))
+            ))
+            let result = try XCTUnwrap(try coordinator.importImage(
+                source: .imageData(XCTUnwrap(snapshotImage(.red).pngData())), project: LogoProject(),
+                viewportSize: CGSize(width: 320, height: 640), assetIdentifier: nil, canvasSize: canvas
+            ))
             XCTAssertTrue(store.originalImage(of: result.element) === resolver.image)
             XCTAssertEqual(result.element.originalImportOrder, 1)
             XCTAssertEqual(result.element.imageRole, .base)
@@ -167,16 +169,17 @@ private final class SourceResolverSpy: ImageSourceResolving, @unchecked Sendable
 
     init(image: UIImage) { self.image = image }
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData: Data?, fileName _: String?, url _: URL?, path: String?) -> UIImage? {
         originalCalls += 1
         lastPath = path
         lastData = imageData
         return image
     }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
+    func resolveEditingImage(identifier: String?, fileName _: String?, originalPath _: String?,
                              originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+                             highResThresholdMP: CGFloat) -> UIImage?
+    {
         editingIdentifiers.append(identifier)
         XCTAssertEqual(proxyTargetLongSide, 1920)
         XCTAssertEqual(highResThresholdMP, 18)

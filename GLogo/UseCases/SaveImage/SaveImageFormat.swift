@@ -11,9 +11,9 @@ enum SaveImageFormat {
     var utType: UTType {
         switch self {
         case .heic:
-            return .heic
+            .heic
         case .png:
-            return .png
+            .png
         }
     }
 }

@@ -28,7 +28,7 @@ final class TextShapeDrawingTests: XCTestCase {
     func test_composite_drawsTextAndShape() throws {
         for (label, element) in makeElements() {
             let project = LogoProject(name: "Drawing", canvasSize: canvasSize)
-            let base = ImageElementFactory().makeElement(imageData: try whitePNG(), importOrder: 0)
+            let base = try ImageElementFactory().makeElement(imageData: whitePNG(), importOrder: 0)
             base.position = .zero
             base.size = canvasSize
             base.imageRole = .base
@@ -85,10 +85,10 @@ final class TextShapeDrawingTests: XCTestCase {
 
         let bounds = rect.intersection(CGRect(x: 0, y: 0, width: width, height: height))
         var count = 0
-        for y in Int(bounds.minY)..<Int(bounds.maxY) {
-            for x in Int(bounds.minX)..<Int(bounds.maxX) {
+        for y in Int(bounds.minY) ..< Int(bounds.maxY) {
+            for x in Int(bounds.minX) ..< Int(bounds.maxX) {
                 let offset = (y * width + x) * 4
-                if matches(Array(buffer[offset..<(offset + 4)])) { count += 1 }
+                if matches(Array(buffer[offset ..< (offset + 4)])) { count += 1 }
             }
         }
         return count

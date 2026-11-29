@@ -142,7 +142,7 @@ struct EditorIntroOverlay: View {
     /// ステップ進捗のドットインジケーター
     private var progressDots: some View {
         HStack(spacing: 8) {
-            ForEach(0..<steps.count, id: \.self) { index in
+            ForEach(0 ..< steps.count, id: \.self) { index in
                 Capsule()
                     .fill(index == stepIndex ? Color.blue : Color.primary.opacity(0.15))
                     .frame(width: index == stepIndex ? 20 : 8, height: 8)

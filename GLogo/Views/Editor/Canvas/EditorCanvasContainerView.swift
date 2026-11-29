@@ -75,7 +75,8 @@ struct EditorCanvasContainerView: View {
             // オーバーレイは選択モードのみ表示（作成モードでは入力を塞がない）
             if viewModel.editorMode == .select,
                !viewModel.isEditingText,
-               let selected = viewModel.selectedElement {
+               let selected = viewModel.selectedElement
+            {
                 ElementSelectionView(
                     element: selected,
                     onMagnifyChanged: { scale in
@@ -140,10 +141,8 @@ struct EditorCanvasContainerView: View {
                         DispatchQueue.main.async {
                             // まず最前面をヒットテスト
                             if let primary = hitTestElement(at: globalPoint, in: viewModel.project.elements) {
-                                if let selected = viewModel.selectedElement {
-                                    if primary.id == selected.id {
-                                        return // 同じ要素なら切り替えない
-                                    }
+                                if let selected = viewModel.selectedElement, primary.id == selected.id {
+                                    return // 同じ要素なら切り替えない
                                 }
                                 viewModel.selectElement(primary)
                             } else {
@@ -159,7 +158,8 @@ struct EditorCanvasContainerView: View {
             }
 
             if viewModel.isEditingText,
-               let editingElement = viewModel.editingTextElement {
+               let editingElement = viewModel.editingTextElement
+            {
                 TextEditDialog(
                     initialText: editingElement.text,
                     onEditComplete: { newText in
@@ -223,7 +223,7 @@ struct EditorCanvasContainerView: View {
         elements
             .sorted { $0.zIndex > $1.zIndex }
             .first { element in
-                if let excludeId = excludeId, element.id == excludeId { return false }
+                if let excludeId, element.id == excludeId { return false }
                 return element.hitTest(location)
             }
     }

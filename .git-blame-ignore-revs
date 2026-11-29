@@ -1,0 +1,21 @@
+# git blame で飛ばすコミット（SwiftFormat による機械的な整形だけのコミット）。
+# GitHub はこのファイルを自動で読む。手元では次を1回実行する:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Format app sources with SwiftFormat (whitespace only)
+6f2a7e846f36b6e1a173cd3c1bff8b2d7b4a791c
+
+# Format test sources with SwiftFormat (whitespace only)
+f6a17f7100719b3fcb766b93f485b20628873d2d
+
+# Apply SwiftFormat syntax simplification rules
+389b1b1ebb4ae72a0215e2e3746c7030d1f1878b
+
+# Apply SwiftFormat control-flow style rules
+6a0e5d9ab161a5a91759cf87c1b8f11d139b010b
+
+# Apply SwiftFormat declaration rules
+9525a6a7a81fd331434b50e6d437910a95c913d4
+
+# Apply SwiftFormat SwiftUI and test rules
+8245af653fdd622c692a322f591761832164a61d

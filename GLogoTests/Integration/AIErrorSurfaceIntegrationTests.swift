@@ -92,7 +92,7 @@ final class AIErrorSurfaceIntegrationTests: XCTestCase {
             UIColor.white.setFill()
             context.fill(CGRect(x: 0, y: 0, width: 16, height: 16))
         }
-        return ImageElementFactory().makeElement(imageData: try XCTUnwrap(image.pngData()))
+        return try ImageElementFactory().makeElement(imageData: XCTUnwrap(image.pngData()))
     }
 }
 
@@ -101,6 +101,6 @@ private struct AIProcessingTestError: LocalizedError {
 }
 
 private struct FailingAIProcessor: BackgroundRemovalProcessing {
-    func removeBackground(from image: UIImage) async throws -> UIImage { throw AIProcessingTestError() }
-    func generateMask(from image: UIImage) async throws -> UIImage { throw AIProcessingTestError() }
+    func removeBackground(from _: UIImage) async throws -> UIImage { throw AIProcessingTestError() }
+    func generateMask(from _: UIImage) async throws -> UIImage { throw AIProcessingTestError() }
 }

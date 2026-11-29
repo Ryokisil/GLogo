@@ -23,7 +23,8 @@ struct ImageRoleUseCase {
             for element in project.elements {
                 guard let otherImageElement = element as? ImageElement,
                       otherImageElement.id != imageElement.id,
-                      otherImageElement.imageRole == .base else {
+                      otherImageElement.imageRole == .base
+                else {
                     continue
                 }
 

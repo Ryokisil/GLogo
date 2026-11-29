@@ -2,8 +2,8 @@
 // 概要：保存フローのハブ。要素構成から保存モードを自動判定し、選定 → フィルター/合成 → 保存を呼び出す。
 //
 
-import UIKit
 import OSLog
+import UIKit
 
 struct SaveImageCoordinator: PhotoLibrarySaving, Sendable {
     private static let logger = Logger(subsystem: "com.silvia.GLogo", category: "Save")
@@ -47,7 +47,7 @@ struct SaveImageCoordinator: PhotoLibrarySaving, Sendable {
             switch authorizationResult {
             case .success:
                 performSave(snapshot: snapshot, mode: mode, completion: completion)
-            case .failure(let failure):
+            case let .failure(failure):
                 completion(.failure(failure))
             }
         }
@@ -68,7 +68,7 @@ struct SaveImageCoordinator: PhotoLibrarySaving, Sendable {
             switch authorizationResult {
             case .success:
                 performSave(snapshot: snapshot, mode: .composite, completion: completion)
-            case .failure(let failure):
+            case let .failure(failure):
                 completion(.failure(failure))
             }
         }
@@ -170,11 +170,11 @@ struct SaveImageCoordinator: PhotoLibrarySaving, Sendable {
     private static func resolveFormat(for image: UIImage, mode: SaveImageMode) -> SaveImageFormat {
         switch mode {
         case .individual:
-            return imageHasAlpha(image) ? .png : .heic
+            imageHasAlpha(image) ? .png : .heic
         case .composite:
-            return imageHasAlpha(image) ? .png : .heic
+            imageHasAlpha(image) ? .png : .heic
         case .failure:
-            return .heic
+            .heic
         }
     }
 

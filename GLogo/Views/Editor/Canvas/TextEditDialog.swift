@@ -67,7 +67,7 @@ struct TextEditDialog: View {
                             RoundedRectangle(cornerRadius: 6)
                                 .fill(Color(UIColor.systemGray6))
                         )
-                        .lineLimit(1...3)
+                        .lineLimit(1 ... 3)
                         .frame(height: 40)
                 }
                 .padding(.horizontal, 16)

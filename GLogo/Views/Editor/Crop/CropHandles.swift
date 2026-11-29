@@ -9,7 +9,7 @@ import SwiftUI
 
 struct CropHandles: View {
     @ObservedObject var viewModel: ImageCropViewModel
-    
+
     var body: some View {
         ZStack {
             ForEach(CropHandleType.allCases, id: \.self) { handleType in

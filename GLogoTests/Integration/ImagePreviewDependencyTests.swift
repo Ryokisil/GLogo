@@ -107,12 +107,14 @@ final class ImagePreviewDependencyTests: XCTestCase {
         let store = ImageRenderSessionStore()
         let service = PreviewDependencySpy(color: .yellow)
         let importer = ImageImportCoordinator(useCase: ImageImportUseCase(
-            elementBuilder: ImageImportElementBuilder(elementFactory: ImageElementFactory(previewService: service))))
+            elementBuilder: ImageImportElementBuilder(elementFactory: ImageElementFactory(previewService: service))
+        ))
         let data = try XCTUnwrap(snapshotImage(.green).pngData())
         for canvas in [nil, CGSize(width: 800, height: 600)] as [CGSize?] {
             let result = try XCTUnwrap(importer.importImage(
                 source: .imageData(data), project: LogoProject(), viewportSize: CGSize(width: 320, height: 640),
-                assetIdentifier: nil, canvasSize: canvas))
+                assetIdentifier: nil, canvasSize: canvas
+            ))
             XCTAssertTrue(result.element.previewService === service)
             XCTAssertTrue(store.displayImage(of: result.element) === service.output)
         }
@@ -203,8 +205,8 @@ final class ImagePreviewDependencyTests: XCTestCase {
         let injected = PreviewDependencySpy(color: .red, onReset: { released.fulfill() })
         let separate = PreviewDependencySpy(color: .blue, onReset: { released.fulfill() })
         let project = LogoProject()
-        project.addElement(try element(service: injected))
-        project.addElement(try element(service: separate))
+        try project.addElement(element(service: injected))
+        try project.addElement(element(service: separate))
         let editor = EditorViewModel(project: project, dependencies: .live(previewService: injected))
 
         NotificationCenter.default.post(name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
@@ -257,25 +259,28 @@ private final class PreviewDependencySpy: ImagePreviewing, @unchecked Sendable {
         self.onReset = onReset
     }
 
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode _: ImageRenderMode) -> UIImage? {
         editingImage ?? originalImage
     }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams,
-                        quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage? {
+    func instantPreview(baseImage _: UIImage?, params: ImageFilterParams,
+                        quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+    {
         record(params: params, quality: quality, mode: mode)
         return output
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams,
-                      quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage? {
+    func applyFilters(to _: UIImage, params: ImageFilterParams,
+                      quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+    {
         lock.withLock { storage.syncCalls += 1 }
         record(params: params, quality: quality, mode: mode)
         return output
     }
 
-    func applyFiltersAsync(to image: UIImage, params: ImageFilterParams,
-                           quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage? {
+    func applyFiltersAsync(to _: UIImage, params: ImageFilterParams,
+                           quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage?
+    {
         lock.withLock { storage.asyncCalls += 1 }
         record(params: params, quality: quality, mode: mode)
         return output

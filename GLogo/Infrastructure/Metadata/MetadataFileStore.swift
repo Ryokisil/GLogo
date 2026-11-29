@@ -3,9 +3,9 @@
 // メタデータとメタデータ履歴の永続化を担当するストア。
 //
 
+import CryptoKit
 import Foundation
 import OSLog
-import CryptoKit
 
 final class MetadataFileStore {
     private let logger = Logger(subsystem: "com.silvia.GLogo", category: "MetadataStore")
@@ -22,7 +22,8 @@ final class MetadataFileStore {
             let data = try encoder.encode(metadata)
 
             guard let baseURL = metadataDirectoryURL(),
-                  let fileURL = currentMetadataFileURL(for: identifier) else {
+                  let fileURL = currentMetadataFileURL(for: identifier)
+            else {
                 return false
             }
             try createDirectoryIfNeeded(at: baseURL)
@@ -66,7 +67,8 @@ final class MetadataFileStore {
             let data = try encoder.encode(history)
 
             guard let baseURL = historyDirectoryURL(),
-                  let fileURL = currentHistoryFileURL(for: identifier) else {
+                  let fileURL = currentHistoryFileURL(for: identifier)
+            else {
                 return false
             }
             try createDirectoryIfNeeded(at: baseURL)
@@ -145,7 +147,7 @@ final class MetadataFileStore {
         ]
 
         return candidates
-            .compactMap { $0 }
+            .compactMap(\.self)
             .first(where: { FileManager.default.fileExists(atPath: $0.path) })
     }
 
@@ -160,7 +162,7 @@ final class MetadataFileStore {
         ]
 
         return candidates
-            .compactMap { $0 }
+            .compactMap(\.self)
             .first(where: { FileManager.default.fileExists(atPath: $0.path) })
     }
 

@@ -10,7 +10,6 @@
 import XCTest
 
 final class EditorPanelUITests: XCTestCase {
-
     private var app: XCUIApplication!
 
     override func setUpWithError() throws {
@@ -42,7 +41,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// Frame パネルを開くとスタイルプリセットが表示される
     @MainActor
-    func testEditor_FramePanel_ShowsPresets() throws {
+    func testEditor_FramePanel_ShowsPresets() {
         launchApp(fixture: "selectedImage")
 
         let frameToolButton = app.buttons["editor.bottomTool.frame"]
@@ -56,7 +55,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// Frame パネルでスタイルを選択すると remove ボタンが有効化される
     @MainActor
-    func testEditor_FramePanel_SelectsPreset() throws {
+    func testEditor_FramePanel_SelectsPreset() {
         launchApp(fixture: "selectedImage")
 
         let frameButton = app.buttons["editor.bottomTool.frame"]
@@ -85,7 +84,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// フレームの数値変更と削除後の操作抑止が同じパネルへ反映される。
     @MainActor
-    func test_frameWidth_slider_updatesValue() throws {
+    func test_frameWidth_slider_updatesValue() {
         launchApp(fixture: "selectedImage")
         let frameButton = app.buttons["editor.bottomTool.frame"]
         XCTAssertTrue(frameButton.waitForExistence(timeout: 5))
@@ -114,7 +113,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// AI Tools パネルの Enhance タブが画像選択時に表示される
     @MainActor
-    func testEditor_AIToolsPanel_ShowsEnhanceForSelectedImage() throws {
+    func testEditor_AIToolsPanel_ShowsEnhanceForSelectedImage() {
         launchApp(fixture: "selectedImage")
 
         let aiToolButton = app.buttons["editor.bottomTool.magicStudio"]
@@ -137,7 +136,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// 高画質化済み画像では Enhance ボタンが無効化される
     @MainActor
-    func testEditor_EnhancedImage_DisablesEnhanceButton() throws {
+    func testEditor_EnhancedImage_DisablesEnhanceButton() {
         launchApp(fixture: "enhancedImage")
 
         let aiToolButton = app.buttons["editor.bottomTool.magicStudio"]
@@ -159,7 +158,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// AI Tools から手動背景除去の画面を開き、キャンセルで戻ったあと開き直せる
     @MainActor
-    func testEditor_ManualRemovalScreen_OpensAndCancels() throws {
+    func testEditor_ManualRemovalScreen_OpensAndCancels() {
         launchApp(fixture: "selectedImage")
         assertScreenOpensAndCancels(
             tab: "backgroundRemoval",
@@ -170,7 +169,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// AI Tools から背景ぼかしマスクの画面を開き、キャンセルで戻ったあと開き直せる
     @MainActor
-    func testEditor_BlurMaskScreen_OpensAndCancels() throws {
+    func testEditor_BlurMaskScreen_OpensAndCancels() {
         launchApp(fixture: "selectedImage")
         assertScreenOpensAndCancels(
             tab: "backgroundBlur",
@@ -182,7 +181,7 @@ final class EditorPanelUITests: XCTestCase {
     /// 編集画面を2回開いて閉じる。画面ごとの依存は開くたびに作られるため、開き直しも確認する。
     @MainActor
     private func assertScreenOpensAndCancels(tab: String, openButtonID: String, cancelButtonID: String) {
-        for attempt in 1...2 {
+        for attempt in 1 ... 2 {
             let openButton = app.buttons[openButtonID]
             if !openButton.exists {
                 openAIToolsTab(tab)
@@ -213,7 +212,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// Text ツールタップ後に主要タブが表示される
     @MainActor
-    func testEditor_TextPropertyPanel_ShowsPrimaryTabs() throws {
+    func testEditor_TextPropertyPanel_ShowsPrimaryTabs() {
         launchApp()
 
         let textToolButton = app.buttons["editor.bottomTool.select"]
@@ -236,7 +235,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// 分離したテキスト ViewModel の変更が、同じパネルの値表示へ反映される。
     @MainActor
-    func test_textSize_slider_updatesValue() throws {
+    func test_textSize_slider_updatesValue() {
         launchApp()
         let textTool = app.buttons["editor.bottomTool.select"]
         XCTAssertTrue(textTool.waitForExistence(timeout: 5))
@@ -264,7 +263,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// Adjust パネルが画像選択時に開く
     @MainActor
-    func testEditor_AdjustPanel_OpensForSelectedImage() throws {
+    func testEditor_AdjustPanel_OpensForSelectedImage() {
         launchApp(fixture: "selectedImage")
 
         let adjustButton = app.buttons["editor.bottomTool.adjust"]
@@ -278,7 +277,7 @@ final class EditorPanelUITests: XCTestCase {
     /// Adjust パネルで brightness control を選択できる
     /// （初期選択 contrast=1.00 → brightness=0.00 への切り替えで選択成功を検証）
     @MainActor
-    func testEditor_AdjustPanel_SelectsBrightnessControl() throws {
+    func testEditor_AdjustPanel_SelectsBrightnessControl() {
         launchApp(fixture: "selectedImage")
 
         let adjustButton = app.buttons["editor.bottomTool.adjust"]
@@ -307,7 +306,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// slider を動かすと値ラベルが更新される
     @MainActor
-    func testEditor_AdjustPanel_SliderValueChangesLive() throws {
+    func testEditor_AdjustPanel_SliderValueChangesLive() {
         launchApp(fixture: "selectedImage")
 
         let adjustButton = app.buttons["editor.bottomTool.adjust"]
@@ -338,7 +337,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// reset ボタンで初期状態に戻る
     @MainActor
-    func testEditor_AdjustPanel_ResetRestoresDefaultState() throws {
+    func testEditor_AdjustPanel_ResetRestoresDefaultState() {
         launchApp(fixture: "selectedImage")
 
         let adjustButton = app.buttons["editor.bottomTool.adjust"]
@@ -381,7 +380,7 @@ final class EditorPanelUITests: XCTestCase {
     /// Adjust パネルでカテゴリをまたいで control を切り替えられる
     /// （Light/contrast=1.00 → Color/temperature=0 への cross-category 切替を検証）
     @MainActor
-    func testEditor_AdjustPanel_CategorySwitchesControls() throws {
+    func testEditor_AdjustPanel_CategorySwitchesControls() {
         launchApp(fixture: "selectedImage")
 
         let adjustButton = app.buttons["editor.bottomTool.adjust"]
@@ -412,7 +411,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// Effects パネルを開いて slider 操作で値が変化する
     @MainActor
-    func testEditor_EffectsPanel_OpensAndSliderChangesValue() throws {
+    func testEditor_EffectsPanel_OpensAndSliderChangesValue() {
         launchApp(fixture: "selectedImage")
 
         let effectsButton = app.buttons["editor.bottomTool.effects"]
@@ -440,7 +439,7 @@ final class EditorPanelUITests: XCTestCase {
 
     /// Filters パネルを開いてプリセット選択で reset が有効化される
     @MainActor
-    func testEditor_FiltersPanel_OpensAndSelectsPreset() throws {
+    func testEditor_FiltersPanel_OpensAndSelectsPreset() {
         launchApp(fixture: "selectedImage")
 
         let filtersButton = app.buttons["editor.bottomTool.filters"]

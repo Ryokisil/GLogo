@@ -6,16 +6,17 @@
 import UIKit
 
 // MARK: - Image Import Source
+
 enum ImageImportSource {
     case imageData(Data)
     case uiImage(UIImage)
 
     func resolveImageData() -> Data? {
         switch self {
-        case .imageData(let data):
-            return data
-        case .uiImage(let image):
-            return image.pngData()
+        case let .imageData(data):
+            data
+        case let .uiImage(image):
+            image.pngData()
         }
     }
 }

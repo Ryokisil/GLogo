@@ -1,7 +1,7 @@
 // 実機の Vision／Core ML に取消を要求してからの復帰時間と、取消後の再実行を測定する。
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 final class DeviceCancellationPerformanceTests: XCTestCase {
@@ -44,7 +44,7 @@ final class DeviceCancellationPerformanceTests: XCTestCase {
                 stopMeasuring()
                 switch result {
                 case .failure(is CancellationError): break
-                case .failure(let error): XCTFail("取消以外の失敗: \(error)")
+                case let .failure(error): XCTFail("取消以外の失敗: \(error)")
                 case .success: didFinishBeforeCancellation = true
                 }
                 finished.fulfill()
@@ -72,7 +72,7 @@ final class DeviceCancellationPerformanceTests: XCTestCase {
 
     private func requireDevice() throws {
         #if targetEnvironment(simulator)
-        throw XCTSkip("実機の推論応答・物理メモリを測るテスト。Simulator の値は採用しない。")
+            throw XCTSkip("実機の推論応答・物理メモリを測るテスト。Simulator の値は採用しない。")
         #endif
     }
 

@@ -30,17 +30,17 @@ enum FilterCategory: String, CaseIterable, Identifiable {
     var displayName: String {
         switch self {
         case .basic:
-            return "Basic"
+            "Basic"
         case .portrait:
-            return "Portrait"
+            "Portrait"
         case .cinematic:
-            return "Cinematic"
+            "Cinematic"
         case .vintage:
-            return "Vintage"
+            "Vintage"
         case .mood:
-            return "Mood"
+            "Mood"
         case .mono:
-            return "Mono"
+            "Mono"
         }
     }
 

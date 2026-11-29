@@ -8,7 +8,7 @@ struct ProjectNameChangedEvent: EditorEvent {
     let newName: String
 
     var description: String {
-        return "プロジェクト名を「\(newName)」に変更しました"
+        "プロジェクト名を「\(newName)」に変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -26,7 +26,7 @@ struct CanvasSizeChangedEvent: EditorEvent {
     let newSize: CGSize
 
     var description: String {
-        return "キャンバスサイズを変更しました"
+        "キャンバスサイズを変更しました"
     }
 
     func apply(to project: LogoProject) {

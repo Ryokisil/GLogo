@@ -5,10 +5,10 @@
 import UIKit
 @testable import GLogo
 
+@MainActor
 extension EditorDependencies {
     /// アプリと同じ実装で組み立て、指定した依存だけを差し替える。
     /// 指定しなかった依存は、以前の既定値と同じく必要になったものだけを作る。
-    @MainActor
     static func live(
         photoLibrarySaver: (any PhotoLibrarySaving)? = nil,
         imageImporter: (any ImageImporting)? = nil,

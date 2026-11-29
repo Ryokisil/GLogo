@@ -10,7 +10,6 @@
 import XCTest
 
 final class EditorChromeUITests: XCTestCase {
-
     private var app: XCUIApplication!
 
     override func setUpWithError() throws {
@@ -33,7 +32,7 @@ final class EditorChromeUITests: XCTestCase {
 
     /// エディタ画面の基本 chrome（TopBar, OverlayToolbar, BottomToolStrip）が表示される
     @MainActor
-    func testEditorScreen_LaunchesAndShowsCoreChrome() throws {
+    func testEditorScreen_LaunchesAndShowsCoreChrome() {
         launchApp()
         let saveButton = app.buttons["editor.topBar.saveButton"]
         XCTAssertTrue(saveButton.waitForExistence(timeout: 5), "保存ボタンが表示されるべき")
@@ -48,7 +47,7 @@ final class EditorChromeUITests: XCTestCase {
 
     /// 設定ボタンから AppSettingsView シートが開閉できる
     @MainActor
-    func testEditor_AppSettingsSheet_OpenAndDismiss() throws {
+    func testEditor_AppSettingsSheet_OpenAndDismiss() {
         launchApp()
         let settingsButton = app.buttons["editor.overlay.settingsButton"]
         XCTAssertTrue(settingsButton.waitForExistence(timeout: 5))
@@ -68,7 +67,7 @@ final class EditorChromeUITests: XCTestCase {
 
     /// Text ツールタップで TextPropertyPanel が表示される
     @MainActor
-    func testEditor_TextTool_ShowsTextPropertyPanel() throws {
+    func testEditor_TextTool_ShowsTextPropertyPanel() {
         launchApp()
         let textToolButton = app.buttons["editor.bottomTool.select"]
         XCTAssertTrue(textToolButton.waitForExistence(timeout: 5), "テキストツールボタンが表示されるべき")
@@ -82,7 +81,7 @@ final class EditorChromeUITests: XCTestCase {
 
     /// 画像追加ボタンで picker シートが開始される
     @MainActor
-    func testEditor_ImageAddFlow_PresentsPicker() throws {
+    func testEditor_ImageAddFlow_PresentsPicker() {
         launchApp()
         let addImageButton = app.buttons["editor.overlay.addImageButton"]
         XCTAssertTrue(addImageButton.waitForExistence(timeout: 5), "画像追加ボタンが表示されるべき")

@@ -120,15 +120,15 @@ final class ElementTransformViewModelTests: XCTestCase {
     }
 
     @MainActor
-    func test_sharedChild_notifiesAndDoesNotRetainEditor() {
+    func test_sharedChild_notifiesAndDoesNotRetainEditor() throws {
         var editor: EditorViewModel? = EditorViewModel()
-        let panel = ElementViewModel(editorViewModel: editor!)
+        let panel = try ElementViewModel(editorViewModel: XCTUnwrap(editor))
         let transform = panel.transform
         XCTAssertTrue(transform === editor?.transform)
         let shape = ShapeElement(shapeType: .rectangle)
         editor?.addElement(shape)
         var notifications = 0
-        let observation = editor!.objectWillChange.sink { notifications += 1 }
+        let observation = try XCTUnwrap(editor?.objectWillChange.sink { notifications += 1 })
         transform.applyGestureTransform(
             kind: .move, translation: CGSize(width: 10, height: 0), scale: nil, rotation: nil, ended: false
         )
@@ -642,7 +642,7 @@ final class ElementTransformViewModelTests: XCTestCase {
     }
 
     private func makeImageElement() throws -> ImageElement {
-        ImageElementFactory().makeElement(imageData: try XCTUnwrap(makeImage().pngData()))
+        try ImageElementFactory().makeElement(imageData: XCTUnwrap(makeImage().pngData()))
     }
 
     private func makeImage() -> UIImage {

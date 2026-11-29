@@ -9,7 +9,7 @@ final class AppCompositionTests: XCTestCase {
     func test_editorImport_usesSharedPreviewService() throws {
         let editor = AppComposition.makeEditorViewModel()
 
-        editor.addImageElement(imageData: try XCTUnwrap(snapshotImage(.green).pngData()), position: .zero)
+        try editor.addImageElement(imageData: XCTUnwrap(snapshotImage(.green).pngData()), position: .zero)
 
         // 要素間で描画キャッシュを共有するため、取り込んだ画像は共有の描画サービスを使う。
         let image = try XCTUnwrap(editor.project.elements.compactMap { $0 as? ImageElement }.last)
@@ -19,7 +19,7 @@ final class AppCompositionTests: XCTestCase {
     /// 描画の更新は呼ぶたびに別の描画スケジューラを持つ。一方の取り消しは、他方の予約を消さない。
     @MainActor
     func test_renderRefresh_hasIndependentScheduler() async throws {
-        let image = ImageElementFactory().makeElement(imageData: try XCTUnwrap(snapshotImage(.red).pngData()))
+        let image = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()))
         let project = LogoProject()
         project.addElement(image)
         let editor = EditorViewModel(project: project, dependencies: .live())

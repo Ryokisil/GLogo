@@ -53,7 +53,7 @@ final class ImageSaveViewModel: ObservableObject {
         operation { [weak self] result in
             guard let self else { return }
             self.isSaving = false
-            if case .failure(let failure) = result {
+            if case let .failure(failure) = result {
                 self.lastFailure = failure
             }
             completion(result)

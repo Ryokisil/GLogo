@@ -15,7 +15,6 @@
 import XCTest
 
 final class EditorDeleteFlowUITests: XCTestCase {
-
     private var app: XCUIApplication!
 
     override func setUpWithError() throws {
@@ -39,7 +38,7 @@ final class EditorDeleteFlowUITests: XCTestCase {
 
     /// 選択済み画像に対して delete ボタンをタップすると確認ダイアログが表示される
     @MainActor
-    func testEditor_DeleteFlow_ShowsConfirmationForSelectedImage() throws {
+    func testEditor_DeleteFlow_ShowsConfirmationForSelectedImage() {
         launchApp(fixture: "selectedImage")
 
         let deleteButton = app.buttons["editor.overlay.deleteButton"]
@@ -57,7 +56,7 @@ final class EditorDeleteFlowUITests: XCTestCase {
     /// 確認ダイアログで OK をタップすると画像が削除される
     /// （削除後に再度 delete タップで確認ダイアログが出ないことで、選択要素の消失を検証）
     @MainActor
-    func testEditor_DeleteFlow_ConfirmRemovesSelectedImage() throws {
+    func testEditor_DeleteFlow_ConfirmRemovesSelectedImage() {
         launchApp(fixture: "selectedImage")
 
         // delete → 確認ダイアログ → OK
@@ -94,7 +93,7 @@ final class EditorDeleteFlowUITests: XCTestCase {
     /// 確認ダイアログをキャンセルすると選択状態が維持される
     /// （confirmationDialog の .cancel role ボタンは XCUI ツリーに出ないため、スワイプダウンで閉じる）
     @MainActor
-    func testEditor_DeleteFlow_CancelKeepsSelection() throws {
+    func testEditor_DeleteFlow_CancelKeepsSelection() {
         launchApp(fixture: "selectedImage")
 
         // delete → 確認ダイアログ表示

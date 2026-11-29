@@ -6,6 +6,7 @@
 import UIKit
 
 // MARK: - Image Import Use Case
+
 struct ImageImportUseCase {
     private let elementBuilder: ImageImportElementBuilder
     private let placementCalculator: ImageImportPlacementCalculator

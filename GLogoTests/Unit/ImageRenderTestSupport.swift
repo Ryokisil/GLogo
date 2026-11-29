@@ -26,7 +26,7 @@ final class ControlledImageRenderer {
     var onReturn: (() -> Void)?
     private var nextID = 0
 
-    func render(_ image: ImageElement) async -> UIImage? {
+    func render(_: ImageElement) async -> UIImage? {
         let id = nextID
         nextID += 1
         let result = await withCheckedContinuation { continuation in

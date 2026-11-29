@@ -1,8 +1,8 @@
 // 選択中の要素と種類を保持し、要素種別ごとの機能別 ViewModel を組み立てて画面へ提供する。
 
+import Combine
 import Foundation
 import UIKit
-import Combine
 
 /// 要素編集ビューモデル - 選択された要素の編集機能を提供
 @MainActor
@@ -134,13 +134,13 @@ class ElementViewModel: ObservableObject {
 
     /// AI背景除去をリクエスト（ワンタップ）
     func requestAIBackgroundRemoval() {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
         aiTools.requestAIBackgroundRemoval(for: imageElement)
     }
 
     /// AI背景ぼかしをリクエスト
     func requestAIBackgroundBlur() {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
         aiTools.requestAIBackgroundBlur(for: imageElement)
     }
 
@@ -148,7 +148,7 @@ class ElementViewModel: ObservableObject {
     /// - Parameters: なし
     /// - Returns: なし
     func requestImageUpscale() {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
         aiTools.requestImageUpscale(for: imageElement)
     }
 
@@ -171,14 +171,13 @@ class ElementViewModel: ObservableObject {
 
     /// 背景ぼかしマスク編集をリクエスト
     func requestBackgroundBlurMaskEdit() {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
         aiTools.requestBackgroundBlurMaskEdit(for: imageElement)
     }
 
     /// 背景ぼかしマスクを削除（AI 状態の所有者へ委譲）
     func removeBackgroundBlurMask() {
-        guard let imageElement = imageElement else { return }
+        guard let imageElement else { return }
         aiTools.removeBackgroundBlurMask(from: imageElement)
     }
-
 }

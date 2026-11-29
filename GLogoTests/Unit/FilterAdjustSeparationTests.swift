@@ -6,8 +6,8 @@
 //  Filter と Adjust の状態分離、およびフィルタープリセット履歴の整合性を検証するテスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// Filter と Adjust の分離仕様を検証するテスト
@@ -20,46 +20,43 @@ final class FilterAdjustSeparationTests: XCTestCase {
             var applyFiltersCallCount: Int = 0
             var applyFiltersAsyncCallCount: Int = 0
             var resetCacheCallCount: Int = 0
-            var lastMode: ImageRenderMode? = nil
-            var nextImage: UIImage? = nil
+            var lastMode: ImageRenderMode?
+            var nextImage: UIImage?
             var queuedAsyncImages: [UIImage] = []
             var asyncDelayNanoseconds: UInt64 = 0
         }
+
         private let lock = NSLock()
         private var state = State()
 
-        var generatePreviewImageCallCount: Int {
-            get { lock.withLock { state.generatePreviewImageCallCount } }
-        }
-        var instantPreviewCallCount: Int {
-            get { lock.withLock { state.instantPreviewCallCount } }
-        }
-        var applyFiltersCallCount: Int {
-            get { lock.withLock { state.applyFiltersCallCount } }
-        }
-        var applyFiltersAsyncCallCount: Int {
-            get { lock.withLock { state.applyFiltersAsyncCallCount } }
-        }
-        var resetCacheCallCount: Int {
-            get { lock.withLock { state.resetCacheCallCount } }
-        }
-        var lastMode: ImageRenderMode? {
-            get { lock.withLock { state.lastMode } }
-        }
+        var generatePreviewImageCallCount: Int { lock.withLock { state.generatePreviewImageCallCount } }
+
+        var instantPreviewCallCount: Int { lock.withLock { state.instantPreviewCallCount } }
+
+        var applyFiltersCallCount: Int { lock.withLock { state.applyFiltersCallCount } }
+
+        var applyFiltersAsyncCallCount: Int { lock.withLock { state.applyFiltersAsyncCallCount } }
+
+        var resetCacheCallCount: Int { lock.withLock { state.resetCacheCallCount } }
+
+        var lastMode: ImageRenderMode? { lock.withLock { state.lastMode } }
+
         var nextImage: UIImage? {
             get { lock.withLock { state.nextImage } }
             set { lock.withLock { state.nextImage = newValue } }
         }
+
         var queuedAsyncImages: [UIImage] {
             get { lock.withLock { state.queuedAsyncImages } }
             set { lock.withLock { state.queuedAsyncImages = newValue } }
         }
+
         var asyncDelayNanoseconds: UInt64 {
             get { lock.withLock { state.asyncDelayNanoseconds } }
             set { lock.withLock { state.asyncDelayNanoseconds = newValue } }
         }
 
-        func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+        func generatePreviewImage(editingImage _: UIImage?, originalImage _: UIImage?, mode: ImageRenderMode) -> UIImage? {
             lock.withLock {
                 state.generatePreviewImageCallCount += 1
                 state.lastMode = mode
@@ -67,8 +64,9 @@ final class FilterAdjustSeparationTests: XCTestCase {
             }
         }
 
-        func instantPreview(baseImage: UIImage?, params: ImageFilterParams,
-                            quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage? {
+        func instantPreview(baseImage _: UIImage?, params _: ImageFilterParams,
+                            quality _: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+        {
             lock.withLock {
                 state.instantPreviewCallCount += 1
                 state.lastMode = mode
@@ -76,8 +74,9 @@ final class FilterAdjustSeparationTests: XCTestCase {
             }
         }
 
-        func applyFilters(to image: UIImage, params: ImageFilterParams,
-                          quality: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage? {
+        func applyFilters(to _: UIImage, params _: ImageFilterParams,
+                          quality _: ToneCurveFilter.Quality, mode: ImageRenderMode) -> UIImage?
+        {
             lock.withLock {
                 state.applyFiltersCallCount += 1
                 state.lastMode = mode
@@ -85,8 +84,9 @@ final class FilterAdjustSeparationTests: XCTestCase {
             }
         }
 
-        func applyFiltersAsync(to image: UIImage, params: ImageFilterParams,
-                               quality: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage? {
+        func applyFiltersAsync(to _: UIImage, params _: ImageFilterParams,
+                               quality _: ToneCurveFilter.Quality, mode: ImageRenderMode) async -> UIImage?
+        {
             let delay = lock.withLock {
                 state.applyFiltersAsyncCallCount += 1
                 state.lastMode = mode
@@ -181,7 +181,7 @@ final class FilterAdjustSeparationTests: XCTestCase {
     @discardableResult
     private func waitUntil(timeout: TimeInterval, condition: () -> Bool) -> Bool {
         let deadline = Date().addingTimeInterval(timeout)
-        while !condition() && Date() < deadline {
+        while !condition(), Date() < deadline {
             RunLoop.main.run(until: Date().addingTimeInterval(0.01))
         }
         return condition()

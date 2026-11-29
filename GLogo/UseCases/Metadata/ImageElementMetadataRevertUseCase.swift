@@ -62,7 +62,8 @@ struct ImageElementMetadataRevertUseCase {
 
         let result = store.revertMetadata(for: identifier, to: nil)
         guard case .success = result,
-              let metadata = store.getMetadata(for: identifier) else {
+              let metadata = store.getMetadata(for: identifier)
+        else {
             return result
         }
 
@@ -79,12 +80,14 @@ struct ImageElementMetadataRevertUseCase {
     /// - Returns: なし
     private func applyFrameProperties(from metadata: ImageMetadata, to imageElement: ImageElement) {
         if let frameWidthString = metadata.additionalMetadata["frameWidth"],
-           let frameWidthValue = Double(frameWidthString) {
+           let frameWidthValue = Double(frameWidthString)
+        {
             imageElement.frameWidth = CGFloat(frameWidthValue)
         }
 
         if let frameStyleString = metadata.additionalMetadata["frameStyle"],
-           let decodedFrameStyle = ImageFrameStyle(rawValue: frameStyleString) {
+           let decodedFrameStyle = ImageFrameStyle(rawValue: frameStyleString)
+        {
             imageElement.frameStyle = decodedFrameStyle
         }
 
@@ -93,7 +96,8 @@ struct ImageElementMetadataRevertUseCase {
         }
 
         if let cornerRadiusString = metadata.additionalMetadata["cornerRadius"],
-           let cornerRadiusValue = Double(cornerRadiusString) {
+           let cornerRadiusValue = Double(cornerRadiusString)
+        {
             imageElement.cornerRadius = CGFloat(cornerRadiusValue)
         }
 
@@ -102,7 +106,8 @@ struct ImageElementMetadataRevertUseCase {
         }
 
         if let frameColorString = metadata.additionalMetadata["frameColor"],
-           let frameColor = UIColor(rgbaHex: frameColorString) ?? UIColor(hex: frameColorString) {
+           let frameColor = UIColor(rgbaHex: frameColorString) ?? UIColor(hex: frameColorString)
+        {
             imageElement.frameColor = frameColor
         }
     }

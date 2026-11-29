@@ -125,8 +125,7 @@ final class ImageRenderSession {
             let instant = instantPreview(of: element)
             let fallbackEditing = editingImage(of: element)
             let fallbackOriginal = originalImage(of: element)
-            let resolved = instant ?? fallbackEditing ?? fallbackOriginal
-            return resolved
+            return instant ?? fallbackEditing ?? fallbackOriginal
         }
 
         if let renderedImage = cache.renderedImage {

@@ -6,6 +6,7 @@
 import UIKit
 
 // MARK: - Image Placement Calculator
+
 struct ImageImportPlacementCalculator {
     func centeredPosition(for element: ImageElement, viewportSize: CGSize) -> CGPoint {
         let viewportCenter = CGPoint(

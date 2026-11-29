@@ -1,8 +1,8 @@
 // 表示方向の画像座標を、マスク合成で共通に利用する。
 
-import UIKit
 import CoreImage
 import ImageIO
+import UIKit
 
 enum DisplayImageCoordinates {
     /// UIImage の向きは CGImage に含まれないため、表示座標への変換を明示する。

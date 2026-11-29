@@ -10,8 +10,8 @@ final class SaveProjectSnapshotTests: XCTestCase {
         // 編集元の観察と受付には同じ管理役を使う。描画サービスは品質ごとに別の画像を返し、複製の状態を見分ける。
         let store = ImageRenderSessionStore()
         let preview = QualityPreviewService()
-        let image = ImageElementFactory(previewService: preview)
-            .makeElement(imageData: snapshotImage(.red).pngData()!, importOrder: 7)
+        let image = try ImageElementFactory(previewService: preview)
+            .makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()), importOrder: 7)
         image.imageRole = .base
         image.zIndex = 155
         image.name = "Base"
@@ -133,7 +133,7 @@ final class SaveProjectSnapshotTests: XCTestCase {
         let copy = try XCTUnwrap(snapshot.project.elements.first as? ImageElement)
         let frozen = try XCTUnwrap(snapshot.originalImage(of: copy))
         try FileManager.default.removeItem(at: url)
-        image.replaceImageSource(with: snapshotImage(.blue).pngData()!, resetAdjustments: true)
+        try image.replaceImageSource(with: XCTUnwrap(snapshotImage(.blue).pngData()), resetAdjustments: true)
         // 編集元の失効は、差し替えのイベントの範囲で履歴が管理役に求める。
         store.invalidateForSourceChange(of: image)
         XCTAssertTrue(snapshot.originalImage(of: copy) === frozen)
@@ -144,7 +144,7 @@ final class SaveProjectSnapshotTests: XCTestCase {
     @MainActor
     func test_snapshot_preservesOrientationAndColorSpace() throws {
         let base = snapshotImage(.red)
-        let oriented = UIImage(cgImage: try XCTUnwrap(base.cgImage), scale: 2, orientation: .leftMirrored)
+        let oriented = try UIImage(cgImage: XCTUnwrap(base.cgImage), scale: 2, orientation: .leftMirrored)
         let image = ImageElementFactory(sourceResolver: SnapshotSourceResolver(image: oriented))
             .makeElement(imageData: Data(), importOrder: 1)
         let store = ImageRenderSessionStore()
@@ -200,8 +200,8 @@ final class SaveProjectSnapshotTests: XCTestCase {
     /// 受付では、画像要素ごとに要素の順で1回ずつ、エディタの管理役から元画像だけを受け取って固定する。
     @MainActor
     func test_snapshot_readsOriginalsThroughStore() throws {
-        let first = ImageElementFactory().makeElement(imageData: snapshotImage(.red).pngData()!)
-        let second = ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!)
+        let first = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()))
+        let second = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.blue).pngData()))
         let project = LogoProject()
         project.elements = [first, TextElement(text: "A", fontSize: 12), second]
         // 要素自身の画像（赤・青）と別の画像を返し、固定した画像の出どころを見分ける。
@@ -222,7 +222,7 @@ final class SaveProjectSnapshotTests: XCTestCase {
     /// 範囲は自分の複製にだけ画像を返す。編集元の要素と、同じ ID を持つ別の保存要求の複製には返さない。
     @MainActor
     func test_snapshot_servesOnlyOwnCopies() throws {
-        let image = ImageElementFactory().makeElement(imageData: snapshotImage(.red).pngData()!)
+        let image = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()))
         let project = LogoProject()
         project.addElement(image)
         let store = ImageRenderSessionStore()
@@ -321,6 +321,7 @@ final class SaveProjectSnapshotTests: XCTestCase {
     }
 
     // MARK: - 背景画像の固定（第26回）
+
     // 合成の出力で確かめる。合成は背景のあとに画像要素を描くため、画像要素を透明にし、背景の画素がそのまま出るようにする。
 
     /// 受付のあと、最初の合成より前にファイルを更新しても、受付の時点の画像で合成する（取得漏れ・取得の遅れ・取り直しを見分ける）。
@@ -334,7 +335,7 @@ final class SaveProjectSnapshotTests: XCTestCase {
 
         file.write(snapshotImage(.blue))
 
-        try assertRGBA(of: try compositeBackground(of: snapshot), at: CGPoint(x: 20, y: 20),
+        try assertRGBA(of: compositeBackground(of: snapshot), at: CGPoint(x: 20, y: 20),
                        equals: BackgroundPixel.red, "受付の時点の画像（赤）で合成する")
     }
 
@@ -349,9 +350,9 @@ final class SaveProjectSnapshotTests: XCTestCase {
         file.write(snapshotImage(.blue))
         let second = SaveProjectSnapshot(project: project, renderSessions: ImageRenderSessionStore())
 
-        try assertRGBA(of: try compositeBackground(of: second), at: CGPoint(x: 20, y: 20),
+        try assertRGBA(of: compositeBackground(of: second), at: CGPoint(x: 20, y: 20),
                        equals: BackgroundPixel.blue, "B は B の受付の時点の画像（青）")
-        try assertRGBA(of: try compositeBackground(of: first), at: CGPoint(x: 20, y: 20),
+        try assertRGBA(of: compositeBackground(of: first), at: CGPoint(x: 20, y: 20),
                        equals: BackgroundPixel.red, "A は A の受付の時点の画像（赤）。あとの受付の画像に替わらない")
     }
 
@@ -365,11 +366,11 @@ final class SaveProjectSnapshotTests: XCTestCase {
 
         file.write(snapshotImage(.red))
 
-        try assertRGBA(of: try compositeBackground(of: missing), at: CGPoint(x: 20, y: 20),
+        try assertRGBA(of: compositeBackground(of: missing), at: CGPoint(x: 20, y: 20),
                        equals: BackgroundPixel.clear, "受付のときになかった背景は描かない")
         // ファイルは読める状態になっている（あとの受付では描く）。
         let later = SaveProjectSnapshot(project: project, renderSessions: ImageRenderSessionStore())
-        try assertRGBA(of: try compositeBackground(of: later), at: CGPoint(x: 20, y: 20),
+        try assertRGBA(of: compositeBackground(of: later), at: CGPoint(x: 20, y: 20),
                        equals: BackgroundPixel.red, "あとの受付では、できたファイル（赤）で描く")
     }
 
@@ -408,7 +409,7 @@ final class SaveProjectSnapshotTests: XCTestCase {
             XCTAssertEqual(loader.calledOnMainThread, [true], label)
             XCTAssertTrue(snapshot.backgroundImage === image, "\(label)：取得先が返した画像を固定する")
             _ = snapshot.backgroundImage
-            try assertRGBA(of: try compositeBackground(of: snapshot), at: CGPoint(x: 20, y: 20),
+            try assertRGBA(of: compositeBackground(of: snapshot), at: CGPoint(x: 20, y: 20),
                            equals: image == nil ? BackgroundPixel.clear : BackgroundPixel.magenta,
                            "\(label)：固定した画像で合成する")
             XCTAssertEqual(loader.requestedNames, ["background_a"], "\(label)：読む・合成するときは取り直さない")
@@ -454,10 +455,10 @@ final class SaveProjectSnapshotTests: XCTestCase {
 /// UIImage の向きや scale をエンコードで失わず、そのまま保存入力へ渡すための代替解決器。
 private struct SnapshotSourceResolver: ImageSourceResolving {
     let image: UIImage
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? { image }
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? { image }
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? { image }
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider _: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage? { image }
 }
 
 /// 画像データを持つ要素にだけ画像を返し、元画像の取得の回数を数える取得先。
@@ -471,14 +472,14 @@ private final class DataOnlySourceResolver: ImageSourceResolving, @unchecked Sen
         self.image = image
     }
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         originalCalls += 1
         return imageData == nil ? nil : image
     }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? { nil }
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider _: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage? { nil }
 }
 
 /// 品質ごとに別の画像を返し、フル品質の加工の回数を数える描画サービス。テストのスレッドから同期にだけ呼ばれる。
@@ -487,20 +488,20 @@ private final class QualityPreviewService: ImagePreviewing, @unchecked Sendable 
     let instant = snapshotImage(.magenta)
     private(set) var fullCalls = 0
 
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode _: ImageRenderMode) -> UIImage? {
         editingImage ?? originalImage
     }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func instantPreview(baseImage _: UIImage?, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         instant
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func applyFilters(to _: UIImage, params _: ImageFilterParams, quality: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         if quality == .full { fullCalls += 1 }
         return fullQuality
     }
 
-    func applyFiltersAsync(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) async -> UIImage? {
+    func applyFiltersAsync(to _: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) async -> UIImage? {
         fullQuality
     }
 

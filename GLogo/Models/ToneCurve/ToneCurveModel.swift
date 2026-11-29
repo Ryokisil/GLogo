@@ -8,8 +8,8 @@
 //  入力輝度値から出力輝度値へのマッピングを提供します。
 //
 
-import Foundation
 import CoreGraphics
+import Foundation
 
 // MARK: - 制御点
 
@@ -23,13 +23,13 @@ struct CurvePoint: Codable, Equatable {
 
     /// イニシャライザ
     init(input: CGFloat, output: CGFloat) {
-        self.input = min(max(input, 0.0), 1.0)   // 0.0 〜 1.0 にクランプ
+        self.input = min(max(input, 0.0), 1.0) // 0.0 〜 1.0 にクランプ
         self.output = min(max(output, 0.0), 1.0) // 0.0 〜 1.0 にクランプ
     }
 
     /// デフォルト（対角線上の点）
     static func diagonal(at position: CGFloat) -> CurvePoint {
-        return CurvePoint(input: position, output: position)
+        CurvePoint(input: position, output: position)
     }
 }
 
@@ -53,9 +53,9 @@ struct ToneCurveData: Codable, Equatable {
     init() {
         // 各チャンネルに3つの制御点を配置（シャドウ、中間、ハイライト）
         self.rgbPoints = [
-            CurvePoint.diagonal(at: 0.0),   // シャドウ（左下）
-            CurvePoint.diagonal(at: 0.5),   // 中間
-            CurvePoint.diagonal(at: 1.0)    // ハイライト（右上）
+            CurvePoint.diagonal(at: 0.0), // シャドウ（左下）
+            CurvePoint.diagonal(at: 0.5), // 中間
+            CurvePoint.diagonal(at: 1.0) // ハイライト（右上）
         ]
         self.redPoints = self.rgbPoints
         self.greenPoints = self.rgbPoints
@@ -106,7 +106,7 @@ struct ToneCurveData: Codable, Equatable {
 
     /// 制御点配列の各要素を0.0〜1.0の範囲内にクランプ
     private func clampPoints(_ points: [CurvePoint]) -> [CurvePoint] {
-        return points.map { point in
+        points.map { point in
             let clampedOutput = max(0.0, min(point.output, 1.0))
 
             if abs(clampedOutput - point.output) > 0.001 {
@@ -126,13 +126,13 @@ struct ToneCurveData: Codable, Equatable {
     func points(for channel: ToneCurveChannel) -> [CurvePoint] {
         switch channel {
         case .rgb:
-            return rgbPoints
+            rgbPoints
         case .red:
-            return redPoints
+            redPoints
         case .green:
-            return greenPoints
+            greenPoints
         case .blue:
-            return bluePoints
+            bluePoints
         }
     }
 
@@ -156,7 +156,7 @@ struct ToneCurveData: Codable, Equatable {
     /// 制御点を更新（指定インデックス）
     mutating func updatePoint(at index: Int, to newPoint: CurvePoint, for channel: ToneCurveChannel) {
         var currentPoints = points(for: channel)
-        guard index >= 0 && index < currentPoints.count else { return }
+        guard index >= 0, index < currentPoints.count else { return }
 
         currentPoints[index] = newPoint
         setPoints(currentPoints, for: channel)

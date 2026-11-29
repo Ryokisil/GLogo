@@ -39,7 +39,7 @@ class ManualBackgroundRemovalViewModel: ObservableObject, @MainActor MaskEditing
 
     /// マスク適用プレビューのキャッシュ
     private var cachedMaskedImage: UIImage?
-    
+
     /// キャッシュに対応するマスク更新ID
     private var cachedMaskedImageMaskUpdateId: UUID?
 
@@ -111,9 +111,9 @@ class ManualBackgroundRemovalViewModel: ObservableObject, @MainActor MaskEditing
             context.cgContext.fill(CGRect(origin: .zero, size: CGSize(width: 1, height: 1)))
         }
     }
-    
+
     // MARK: - ブラシ編集
-    
+
     /// 指定座標にブラシストロークを適用
     func applyBrushStroke(at point: CGPoint) {
         guard let currentMask = state.maskImage else { return }
@@ -128,11 +128,11 @@ class ManualBackgroundRemovalViewModel: ObservableObject, @MainActor MaskEditing
         state.maskImage = updatedMask
         state.maskUpdateId = UUID()
     }
-    
+
     /// 2点間に線を描画
     func applyBrushLine(from startPoint: CGPoint, to endPoint: CGPoint) {
         guard let currentMask = state.maskImage else { return }
-        
+
         let updatedMask = useCase.drawLine(
             on: currentMask,
             from: startPoint,
@@ -144,35 +144,35 @@ class ManualBackgroundRemovalViewModel: ObservableObject, @MainActor MaskEditing
         state.maskImage = updatedMask
         state.maskUpdateId = UUID()
     }
-    
+
     /// ブラシサイズを変更
     func setBrushSize(_ size: CGFloat) {
         state.brushSize = max(5, min(50, size))
     }
-    
+
     /// 編集モードを切り替え
     func toggleMode() {
         state.mode = state.mode == .erase ? .restore : .erase
     }
-    
+
     /// プレビューモードを切り替え
     func togglePreview() {
         state.isShowingPreview.toggle()
     }
-    
+
     // MARK: - 履歴管理（Undo/Redo）
-    
+
     /// 履歴に追加
     private func addToHistory(_ image: UIImage) {
         // 現在位置より後の履歴を削除（新しい分岐）
         if state.historyIndex < state.history.count - 1 {
             state.history.removeSubrange((state.historyIndex + 1)...)
         }
-        
+
         // 新しい状態を追加
         state.history.append(image)
         state.historyIndex = state.history.count - 1
-        
+
         // 履歴サイズ制限（メモリ管理）
         let maxHistorySize = 20
         if state.history.count > maxHistorySize {
@@ -181,29 +181,29 @@ class ManualBackgroundRemovalViewModel: ObservableObject, @MainActor MaskEditing
             state.historyIndex -= removeCount
         }
     }
-    
+
     /// Undo実行
     func undo() {
         guard state.canUndo else { return }
-        
+
         state.historyIndex -= 1
         state.editedImage = state.history[state.historyIndex]
-        
+
         // マスクも再生成
         regenerateMaskFromImage()
     }
-    
+
     /// Redo実行
     func redo() {
         guard state.canRedo else { return }
-        
+
         state.historyIndex += 1
         state.editedImage = state.history[state.historyIndex]
-        
+
         // マスクも再生成
         regenerateMaskFromImage()
     }
-    
+
     /// リセット（初期状態に戻す）
     func reset() {
         if let baseMask = state.baseMaskImage {
@@ -216,13 +216,14 @@ class ManualBackgroundRemovalViewModel: ObservableObject, @MainActor MaskEditing
         state.history = [originalImage]
         state.historyIndex = 0
     }
-    
+
     // MARK: - 完了・キャンセル
 
     /// 編集完了
     func complete() {
         if let outputMask = outputMaskImage(),
-           let finalImage = useCase.applyMask(outputMask, to: fullResolutionImage) {
+           let finalImage = useCase.applyMask(outputMask, to: fullResolutionImage)
+        {
             completion(finalImage)
         } else {
             completion(fullResolutionImage)
@@ -238,7 +239,8 @@ class ManualBackgroundRemovalViewModel: ObservableObject, @MainActor MaskEditing
     func getMaskedImage() -> UIImage? {
         guard let maskImage = state.maskImage else { return nil }
         if cachedMaskedImageMaskUpdateId == state.maskUpdateId,
-           let cachedMaskedImage {
+           let cachedMaskedImage
+        {
             return cachedMaskedImage
         }
 
@@ -269,9 +271,9 @@ class ManualBackgroundRemovalViewModel: ObservableObject, @MainActor MaskEditing
     func setTargetPoint(_ point: CGPoint) {
         state.targetPoint = clampedImagePoint(point)
     }
-    
+
     // MARK: - プライベートメソッド
-    
+
     /// 編集済み画像からマスクを再生成
     private func regenerateMaskFromImage() {
         // 実装の簡略化のため、履歴管理時は既存マスクを維持

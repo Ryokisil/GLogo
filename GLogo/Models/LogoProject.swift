@@ -55,14 +55,14 @@ class LogoProject: Codable {
         /// - Returns: 復元された要素
         var element: LogoElement {
             switch self {
-            case .image(let image):
-                return image
-            case .text(let text):
-                return text
-            case .shape(let shape):
-                return shape
-            case .base(let base):
-                return base
+            case let .image(image):
+                image
+            case let .text(text):
+                text
+            case let .shape(shape):
+                shape
+            case let .base(base):
+                base
             }
         }
 
@@ -74,16 +74,16 @@ class LogoProject: Codable {
             var container = encoder.container(keyedBy: CodingKeys.self)
 
             switch self {
-            case .image(let image):
+            case let .image(image):
                 try container.encode(ElementType.image, forKey: .type)
                 try container.encode(image, forKey: .payload)
-            case .text(let text):
+            case let .text(text):
                 try container.encode(ElementType.text, forKey: .type)
                 try container.encode(text, forKey: .payload)
-            case .shape(let shape):
+            case let .shape(shape):
                 try container.encode(ElementType.shape, forKey: .type)
                 try container.encode(shape, forKey: .payload)
-            case .base(let base):
+            case let .base(base):
                 try container.encode(ElementType.base, forKey: .type)
                 try container.encode(base, forKey: .payload)
             }
@@ -99,13 +99,13 @@ class LogoProject: Codable {
 
             switch type {
             case .image:
-                self = .image(try container.decode(ImageElement.self, forKey: .payload))
+                self = try .image(container.decode(ImageElement.self, forKey: .payload))
             case .text:
-                self = .text(try container.decode(TextElement.self, forKey: .payload))
+                self = try .text(container.decode(TextElement.self, forKey: .payload))
             case .shape:
-                self = .shape(try container.decode(ShapeElement.self, forKey: .payload))
+                self = try .shape(container.decode(ShapeElement.self, forKey: .payload))
             case .base:
-                self = .base(try container.decode(LogoElement.self, forKey: .payload))
+                self = try .base(container.decode(LogoElement.self, forKey: .payload))
             }
         }
     }
@@ -127,7 +127,8 @@ class LogoProject: Codable {
             }
 
             if container.contains(AnyCodingKey("text")),
-               container.contains(AnyCodingKey("fontName")) {
+               container.contains(AnyCodingKey("fontName"))
+            {
                 element = try TextElement(from: decoder)
                 return
             }
@@ -136,7 +137,8 @@ class LogoProject: Codable {
                 || container.contains(AnyCodingKey("imageFileName"))
                 || container.contains(AnyCodingKey("originalImageIdentifier"))
                 || container.contains(AnyCodingKey("originalImagePath"))
-                || container.contains(AnyCodingKey("originalImageURL")) {
+                || container.contains(AnyCodingKey("originalImageURL"))
+            {
                 element = try ImageElement(from: decoder)
                 return
             }
@@ -168,31 +170,31 @@ class LogoProject: Codable {
 
     /// プロジェクト名
     var name: String = ""
-    
+
     /// プロジェクトのすべての要素
     var elements: [LogoElement] = []
-    
+
     /// 背景設定
-    var backgroundSettings: BackgroundSettings = BackgroundSettings()
-    
+    var backgroundSettings: BackgroundSettings = .init()
+
     /// キャンバスサイズ
-    var canvasSize: CGSize = CGSize(width: 3840, height: 2160)
-    
+    var canvasSize: CGSize = .init(width: 3840, height: 2160)
+
     /// 作成日時
-    var createdAt: Date = Date()
-    
+    var createdAt: Date = .init()
+
     /// 最終更新日時
-    var updatedAt: Date = Date()
-    
+    var updatedAt: Date = .init()
+
     /// プロジェクトのユニークID
     var id = UUID()
-    
+
     /// エンコード用のコーディングキー
     /// - Note: `elements` は type/payload 付きの新形式で保存する。デコードは旧形式をフォールバック対応。
     enum CodingKeys: String, CodingKey {
         case name, elements, backgroundSettings, canvasSize, createdAt, updatedAt, id
     }
-    
+
     /// カスタムエンコーダー（CGSizeのエンコード対応）
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
@@ -203,12 +205,12 @@ class LogoProject: Codable {
         try container.encode(createdAt, forKey: .createdAt)
         try container.encode(updatedAt, forKey: .updatedAt)
         try container.encode(id, forKey: .id)
-        
+
         // CGSizeのエンコード
         let sizeDict = ["width": canvasSize.width, "height": canvasSize.height]
         try container.encode(sizeDict, forKey: .canvasSize)
     }
-    
+
     /// カスタムデコーダー（CGSizeのデコード対応）
     required init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -217,7 +219,7 @@ class LogoProject: Codable {
         do {
             let wrappedElements = try container.decode([ElementEnvelope].self, forKey: .elements)
             elements = wrappedElements.map(\.element)
-        } catch DecodingError.keyNotFound(let missingKey, _) where missingKey.stringValue == "type" {
+        } catch let DecodingError.keyNotFound(missingKey, _) where missingKey.stringValue == "type" {
             let legacyElements = try container.decode([LegacyElementEnvelope].self, forKey: .elements)
             elements = legacyElements.map(\.element)
         } catch {
@@ -227,18 +229,18 @@ class LogoProject: Codable {
         createdAt = try container.decode(Date.self, forKey: .createdAt)
         updatedAt = try container.decode(Date.self, forKey: .updatedAt)
         id = try container.decode(UUID.self, forKey: .id)
-        
+
         // CGSizeのデコード
         let sizeDict = try container.decode([String: CGFloat].self, forKey: .canvasSize)
         canvasSize = CGSize(width: sizeDict["width"] ?? 1024, height: sizeDict["height"] ?? 1024)
     }
-    
+
     /// 新しいプロジェクトの初期化
     init(name: String = "", canvasSize: CGSize = CGSize(width: 3840, height: 2160)) {
         self.name = name
         self.canvasSize = canvasSize
     }
-    
+
     /// プロジェクトに要素を追加
     func addElement(_ element: LogoElement) {
         elements.append(element)
@@ -258,16 +260,16 @@ class LogoProject: Codable {
     ///   - id: 要素ID
     ///   - type: 取得したい要素の型
     /// - Returns: 型変換に成功した要素（存在しない場合はnil）
-    func element<T: LogoElement>(for id: UUID, as type: T.Type) -> T? {
+    func element<T: LogoElement>(for id: UUID, as _: T.Type) -> T? {
         element(for: id) as? T
     }
-    
+
     /// 指定したIDの要素を削除
     func removeElement(withId id: UUID) {
         elements.removeAll { $0.id == id }
         updatedAt = Date()
     }
-    
+
     /// プロジェクトの複製を作成
     func duplicate(withName newName: String? = nil) -> LogoProject {
         let copy = LogoProject(name: newName ?? "\(name) Copy", canvasSize: canvasSize)

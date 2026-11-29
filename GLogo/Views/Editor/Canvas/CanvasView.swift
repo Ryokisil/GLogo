@@ -8,14 +8,14 @@
 //  ズーム/パンは撤廃し、描画専用サーフェスとして動作します。
 //  UIViewRepresentable を通じて SwiftUI と統合しています。
 
-import UIKit
 import SwiftUI
+import UIKit
 
 /// キャンバスビュー - ロゴ要素を描画・編集するためのUIKitビュー
 @MainActor
 class CanvasView: UIView {
     // MARK: - プロパティ
-    
+
     /// プロジェクト参照。同じインスタンスを設定し直したときも再描画を要求する。
     /// 要素の変更は、updateUIView のたびの設定し直しで描画に反映されるため、同一判定で省かないこと。
     var project: LogoProject? {
@@ -23,10 +23,10 @@ class CanvasView: UIView {
             setNeedsDisplay()
         }
     }
-    
+
     /// エディタモード
     var editorMode: EditorMode = .select
-    
+
     /// タッチ開始時のポイント
     private var touchStartPoint: CGPoint = .zero
 
@@ -35,7 +35,7 @@ class CanvasView: UIView {
 
     /// 新しい要素を作成するときのコールバック
     var onCreateElement: (@MainActor (CGPoint) -> Void)?
-    
+
     /// 要素の削除を実行するときのコールバック
     var onElementDelete: (@MainActor () -> Void)?
 
@@ -49,77 +49,77 @@ class CanvasView: UIView {
     /// 背景画像の取得先（エディタの依存）。CanvasViewRepresentable が設定する。
     /// 描くたびに取得し、ファイルの更新を次の描画に出す（保存は受付で固定した画像を使う）。設定されるまでは背景画像を描かない。
     var backgroundImages: (any BackgroundImageLoading)?
-    
+
     /// グリッドのサイズ
     private let gridSize: CGFloat = 20.0
-    
+
     /// グリッド表示フラグ
     var showGrid: Bool = true {
         didSet {
             setNeedsDisplay()
         }
     }
-    
+
     /// グリッドにスナップするフラグ
     var snapToGrid: Bool = false
-    
+
     /// グリッドの色
-    private let gridColor: UIColor = UIColor.gray.withAlphaComponent(0.3)
-    
+    private let gridColor: UIColor = .gray.withAlphaComponent(0.3)
+
     // MARK: - イニシャライザ
-    
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupView()
     }
-    
+
     required init?(coder: NSCoder) {
         super.init(coder: coder)
         setupView()
     }
-    
+
     // MARK: - セットアップ
-    
+
     private func setupView() {
         backgroundColor = .systemGray6
         isMultipleTouchEnabled = true
     }
-    
+
     // MARK: - 描画
 
-    override func draw(_ rect: CGRect) {
+    override func draw(_: CGRect) {
         guard let context = UIGraphicsGetCurrentContext() else { return }
 
         // 背景の描画
         drawBackground(in: context)
-        
+
         // グリッドの描画
         if showGrid {
             drawGrid(in: context)
         }
-        
+
         // プロジェクトと画像の受け取り先が設定されていない場合は終了
-        guard let project = project, let renderSessions = renderSessions else { return }
-        
+        guard let project, let renderSessions else { return }
+
         // キャンバスの境界を描画
         drawCanvasBoundary(in: context, size: project.canvasSize)
-        
+
         // キャンバスの領域を設定
         context.saveGState()
         let canvasRect = CGRect(origin: .zero, size: project.canvasSize)
         context.clip(to: canvasRect)
-        
+
         // 背景設定の描画（背景画像は、描くたびに取得する）
         let background = project.backgroundSettings
         let backgroundImage = background.imageNameToDraw.flatMap { backgroundImages?.loadBackgroundImage(named: $0) }
         background.draw(in: context, rect: canvasRect, image: backgroundImage)
-        
+
         // すべての要素を描画（編集中のテキスト要素は除く）
         // zIndexでソートしてから描画（小さい値から大きい値へ、奥から手前へ）
         let sortedElements = project.elements
-            .filter { $0.isVisible }
+            .filter(\.isVisible)
             .sorted { $0.zIndex < $1.zIndex }
-        
+
         for element in sortedElements {
             // 編集中の要素は描画しない（ID一致のみで判定し、要素種別への依存を避ける）
             if let editingId = editingTextElementId, element.id == editingId {
@@ -127,75 +127,75 @@ class CanvasView: UIView {
             }
             element.drawOnCanvas(in: context, renderSessions: renderSessions)
         }
-        
+
         context.restoreGState()
     }
-    
+
     /// 背景の描画
     private func drawBackground(in context: CGContext) {
         // ビュー全体を背景色で塗りつぶし
         context.setFillColor(backgroundColor?.cgColor ?? UIColor.white.cgColor)
         context.fill(bounds)
     }
-    
+
     /// グリッドの描画
     private func drawGrid(in context: CGContext) {
-        guard let project = project else { return }
-        
+        guard let project else { return }
+
         context.saveGState()
-        
+
         // グリッド線の色と幅を設定
         context.setStrokeColor(gridColor.cgColor)
         context.setLineWidth(0.5)
-        
+
         // 縦線を描画
         for x in stride(from: 0, through: project.canvasSize.width, by: gridSize) {
             context.move(to: CGPoint(x: x, y: 0))
             context.addLine(to: CGPoint(x: x, y: project.canvasSize.height))
         }
-        
+
         // 横線を描画
         for y in stride(from: 0, through: project.canvasSize.height, by: gridSize) {
             context.move(to: CGPoint(x: 0, y: y))
             context.addLine(to: CGPoint(x: project.canvasSize.width, y: y))
         }
-        
+
         context.strokePath()
         context.restoreGState()
     }
-    
+
     /// キャンバスの境界を描画
     private func drawCanvasBoundary(in context: CGContext, size: CGSize) {
         context.saveGState()
-        
+
         // キャンバスの境界線を描画
         context.setStrokeColor(UIColor.darkGray.cgColor)
         context.setLineWidth(1.0)
-        
+
         let rect = CGRect(origin: .zero, size: size)
         context.stroke(rect)
-        
+
         // キャンバスの外側に影を描画（任意）
         let shadowPath = UIBezierPath(rect: rect.insetBy(dx: -5, dy: -5))
         shadowPath.append(UIBezierPath(rect: rect))
         shadowPath.usesEvenOddFillRule = true
-        
+
         context.setShadow(offset: CGSize(width: 0, height: 0), blur: 5, color: UIColor.black.withAlphaComponent(0.3).cgColor)
         UIColor.clear.setFill()
         shadowPath.fill()
-        
+
         context.restoreGState()
     }
-    
+
     // MARK: - タッチイベント処理
-    
+
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesBegan(touches, with: event)
-        
+
         guard let touch = touches.first else { return }
         let location = touch.location(in: self)
         touchStartPoint = location
-        
+
         // エディタモードに応じた処理（操作ジェスチャーは別レイヤーに委譲）
         switch editorMode {
         case .select:
@@ -206,7 +206,7 @@ class CanvasView: UIView {
             handleDeleteTouchBegan(at: location)
         }
     }
-    
+
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
         super.touchesEnded(touches, with: event)
 
@@ -214,7 +214,6 @@ class CanvasView: UIView {
         let location = touch.location(in: self)
 
         let distance = hypot(touchStartPoint.x - location.x, touchStartPoint.y - location.y)
-
 
         guard distance < 5 else { return }
 
@@ -228,9 +227,9 @@ class CanvasView: UIView {
             break
         }
     }
-    
+
     // MARK: - タッチイベントハンドラ
-    
+
     /// 削除モードのタッチ開始処理
     private func handleDeleteTouchBegan(at location: CGPoint) {
         // 位置にある要素を選択して削除
@@ -245,26 +244,26 @@ class CanvasView: UIView {
             }
         }
     }
-    
+
     // MARK: - ヒットテスト　ユーザーのタッチが要素に当たったかを判定
-    
+
     /// 指定された位置にある要素を検索
     private func hitTestElement(at point: CGPoint) -> LogoElement? {
-        guard let project = project else { return nil }
-        
+        guard let project else { return nil }
+
         // グリッドスナップが有効な場合は座標を補正
         let testPoint = snapToGrid ? snapPointToGrid(point) : point
-        
+
         // Z-Index順（大きい値から小さい値へ、前面から奥へ）でヒットテスト
         let sortedElements = project.elements
             .filter { !$0.isLocked && $0.isVisible }
             .sorted { $0.zIndex > $1.zIndex }
-        
+
         return sortedElements.first { $0.hitTest(testPoint) }
     }
 
     // MARK: - ユーティリティ
-    
+
     /// ポイントをグリッドにスナップ
     private func snapPointToGrid(_ point: CGPoint) -> CGPoint {
         let x = round(point.x / gridSize) * gridSize
@@ -288,28 +287,28 @@ struct CanvasViewRepresentable: UIViewRepresentable {
 
     /// 削除エフェクト状態のバインディング
     @Binding var deleteEffect: DeleteEffectState
-    
+
     /// コーディネータークラス - UIKitの委託パターンをSwiftUIに橋渡し
     @MainActor
     class Coordinator: NSObject {
         var parent: CanvasViewRepresentable
-        
+
         init(_ parent: CanvasViewRepresentable) {
             self.parent = parent
         }
-        
+
         // コールバック設定
         func setupCallbacks(canvasView: CanvasView) {
             // 要素選択時のコールバック
             canvasView.onElementSelected = { [viewModel = parent.viewModel] element in
                 // 要素が選択された場合は明示的に設定
-                if let element = element {
+                if let element {
                     viewModel.selectElement(element)
                 } else {
                     viewModel.clearSelection()
                 }
             }
-            
+
             // 要素作成時のコールバック
             canvasView.onCreateElement = { [viewModel = parent.viewModel] point in
                 switch viewModel.editorMode {
@@ -321,11 +320,11 @@ struct CanvasViewRepresentable: UIViewRepresentable {
                 default:
                     break
                 }
-                
+
                 // 要素を作成したら選択モードに戻る
                 viewModel.editorMode = .select
             }
-            
+
             // 要素削除時のコールバック（フェードアウトエフェクト付き）
             canvasView.onElementDelete = { [weak self] in
                 guard let self else { return }
@@ -340,21 +339,21 @@ struct CanvasViewRepresentable: UIViewRepresentable {
             }
         }
     }
-    
+
     /// UIViewの作成
     func makeUIView(context: Context) -> CanvasView {
         let canvasView = CanvasView(frame: .zero)
         canvasView.showGrid = showGrid
         canvasView.snapToGrid = snapToGrid
-        
+
         // コールバックの設定
         context.coordinator.setupCallbacks(canvasView: canvasView)
-        
+
         return canvasView
     }
-    
+
     /// UIViewの更新
-    func updateUIView(_ canvasView: CanvasView, context: Context) {
+    func updateUIView(_ canvasView: CanvasView, context _: Context) {
         // 同じプロジェクトでも毎回設定し直し、再描画を要求する（要素の変更を描画に反映するため）。
         // editingTextElementId は自身では再描画を要求せず、この要求で反映される。
         // 画像の受け取り先と背景画像の取得先も同じく、プロジェクトの設定し直しで求める再描画より前に設定する。
@@ -367,7 +366,7 @@ struct CanvasViewRepresentable: UIViewRepresentable {
         // 編集中のテキスト要素IDを同期
         canvasView.editingTextElementId = viewModel.editingTextElement?.id
     }
-    
+
     /// コーディネーターの作成
     func makeCoordinator() -> Coordinator {
         Coordinator(self)

@@ -6,13 +6,12 @@
 //  プレビューキャッシュが別画像へ誤ヒットしないことを検証する回帰テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// プレビューキャッシュの画像分離を検証する回帰テスト
 final class PreviewCacheRegressionTests: XCTestCase {
-
     // MARK: - SDR / HDR
 
     /// SDRプレビューで同一調整値かつ別ベース画像の場合に誤キャッシュしないことを検証

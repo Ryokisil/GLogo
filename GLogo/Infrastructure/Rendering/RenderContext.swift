@@ -6,8 +6,8 @@
 //  共有するCIContextと色空間をまとめたレンダリング用コンテキスト。
 //  パイプラインから再利用し、色管理とパフォーマンスを統一する。
 
-import CoreImage
 import CoreGraphics
+import CoreImage
 
 /// レンダリング時に共有したいリソースや色空間をまとめる。
 struct RenderContext {

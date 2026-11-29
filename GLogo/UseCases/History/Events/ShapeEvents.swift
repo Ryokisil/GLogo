@@ -9,7 +9,7 @@ struct ShapeTypeChangedEvent: EditorEvent {
     let newType: ShapeType
 
     var description: String {
-        return "図形タイプを変更しました"
+        "図形タイプを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -32,7 +32,7 @@ struct ShapeFillColorChangedEvent: EditorEvent {
     let newColor: UIColor
 
     var description: String {
-        return "図形の塗りつぶし色を変更しました"
+        "図形の塗りつぶし色を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -55,7 +55,7 @@ struct ShapeFillModeChangedEvent: EditorEvent {
     let newMode: FillMode
 
     var description: String {
-        return "図形の塗りつぶしモードを変更しました"
+        "図形の塗りつぶしモードを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -78,7 +78,7 @@ struct ShapeStrokeColorChangedEvent: EditorEvent {
     let newColor: UIColor
 
     var description: String {
-        return "図形の枠線色を変更しました"
+        "図形の枠線色を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -101,7 +101,7 @@ struct ShapeStrokeWidthChangedEvent: EditorEvent {
     let newWidth: CGFloat
 
     var description: String {
-        return "図形の枠線太さを変更しました"
+        "図形の枠線太さを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -124,7 +124,7 @@ struct ShapeStrokeModeChangedEvent: EditorEvent {
     let newMode: StrokeMode
 
     var description: String {
-        return "図形の枠線モードを変更しました"
+        "図形の枠線モードを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -147,7 +147,7 @@ struct ShapeCornerRadiusChangedEvent: EditorEvent {
     let newRadius: CGFloat
 
     var description: String {
-        return "図形の角丸半径を変更しました"
+        "図形の角丸半径を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -170,7 +170,7 @@ struct ShapeSidesChangedEvent: EditorEvent {
     let newSides: Int
 
     var description: String {
-        return "図形の辺の数を変更しました"
+        "図形の辺の数を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -195,7 +195,7 @@ struct ShapeGradientColorsChangedEvent: EditorEvent {
     let newEndColor: UIColor
 
     var description: String {
-        return "図形のグラデーション色を変更しました"
+        "図形のグラデーション色を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -220,7 +220,7 @@ struct ShapeGradientAngleChangedEvent: EditorEvent {
     let newAngle: CGFloat
 
     var description: String {
-        return "図形のグラデーション角度を変更しました"
+        "図形のグラデーション角度を変更しました"
     }
 
     func apply(to project: LogoProject) {

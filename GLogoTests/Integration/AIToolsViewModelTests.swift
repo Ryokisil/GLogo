@@ -198,7 +198,7 @@ final class AIToolsViewModelTests: XCTestCase {
     }
 
     private func makeElement() throws -> ImageElement {
-        ImageElementFactory().makeElement(imageData: try XCTUnwrap(makeImage(.white).pngData()))
+        try ImageElementFactory().makeElement(imageData: XCTUnwrap(makeImage(.white).pngData()))
     }
 
     private func makeImage(_ color: UIColor) -> UIImage {
@@ -218,11 +218,11 @@ private actor SuspendedAIProcessor: BackgroundRemovalProcessing {
 
     init(started: XCTestExpectation) { self.started = started }
 
-    func removeBackground(from image: UIImage) async throws -> UIImage {
+    func removeBackground(from _: UIImage) async throws -> UIImage {
         try await suspend("remove")
     }
 
-    func generateMask(from image: UIImage) async throws -> UIImage {
+    func generateMask(from _: UIImage) async throws -> UIImage {
         try await suspend("mask")
     }
 
@@ -243,7 +243,7 @@ private actor SuspendedAIProcessor: BackgroundRemovalProcessing {
 private struct FailingUpscalePipeline: ImageUpscalingPipeline {
     var method: ImageUpscaleMethod { .lanczos }
     var isAvailable: Bool { true }
-    func upscale(_ request: ImageUpscaleRequest) async throws -> ImageUpscaleResult { throw Failure() }
+    func upscale(_: ImageUpscaleRequest) async throws -> ImageUpscaleResult { throw Failure() }
 
     private struct Failure: LocalizedError {
         var errorDescription: String? { "高画質化のテスト失敗" }

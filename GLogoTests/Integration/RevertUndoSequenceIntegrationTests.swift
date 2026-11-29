@@ -6,13 +6,12 @@
 //  Revert後のUndo挙動が直感に沿うこと（1回目でRevert前の調整へ戻る）を検証する結合テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// RevertとUndoの連続操作を検証する結合テスト
 final class RevertUndoSequenceIntegrationTests: XCTestCase {
-
     /// 手順:
     /// 1) 画像追加
     /// 2) 彩度を2.0へ変更

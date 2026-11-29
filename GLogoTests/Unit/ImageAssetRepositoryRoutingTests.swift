@@ -7,18 +7,17 @@
 //  色空間と解像度条件に応じた original / proxy の選択が変わらないことを担保する。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 final class ImageAssetRepositoryRoutingTests: XCTestCase {
-
     /// 非sRGB高解像度画像は original 優先で返却されることを検証
     func testLoadEditingImage_HighResolutionNonSRGB_ReturnsOriginal() throws {
         let repository = ImageAssetRepository.shared
         let original = try makeSolidImage(
             size: CGSize(width: 4284, height: 5712),
-            colorSpace: try XCTUnwrap(CGColorSpace(name: CGColorSpace.displayP3))
+            colorSpace: XCTUnwrap(CGColorSpace(name: CGColorSpace.displayP3))
         )
 
         let resolved = try XCTUnwrap(
@@ -45,7 +44,7 @@ final class ImageAssetRepositoryRoutingTests: XCTestCase {
         let repository = ImageAssetRepository.shared
         let original = try makeSolidImage(
             size: CGSize(width: 4284, height: 5712),
-            colorSpace: try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
+            colorSpace: XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
         )
 
         let resolved = try XCTUnwrap(
@@ -77,7 +76,7 @@ final class ImageAssetRepositoryRoutingTests: XCTestCase {
         let repository = ImageAssetRepository.shared
         let original = try makeSolidImage(
             size: CGSize(width: 1920, height: 1080),
-            colorSpace: try XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
+            colorSpace: XCTUnwrap(CGColorSpace(name: CGColorSpace.sRGB))
         )
 
         let resolved = try XCTUnwrap(

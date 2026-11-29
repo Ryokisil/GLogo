@@ -85,7 +85,7 @@ final class ImageRenderSessionControlRouteTests: XCTestCase {
         let edits = context.editor.imageEdits
 
         // 新しい予約で古くなった結果
-        for index in 0..<2 {
+        for index in 0 ..< 2 {
             let started = expectation(description: "描画開始 \(index)")
             renderer.onStart = { started.fulfill() }
             refresh.scheduleFullQualityRefresh(for: image, edits: edits, renderSessions: context.spy) {}
@@ -112,11 +112,11 @@ final class ImageRenderSessionControlRouteTests: XCTestCase {
 
     /// Revert の適用と Redo は、調整値の初期化の範囲（`.adjustments`）と初期状態への戻しの範囲（`.revert`）を、Undo は表示画像だけを失効させる。
     /// 失効させない範囲（Undo の元画像・プロキシ・プレビュー元画像、適用のプロキシ）は、取得し直さないことで確かめる。
-    func test_revertHistory_invalidatesScopesThroughStore() {
+    func test_revertHistory_invalidatesScopesThroughStore() throws {
         let source = CountingSource()
         let preview = CountingPreview()
-        let context = makeContext(image: ImageElementFactory(sourceResolver: source, previewService: preview)
-            .makeElement(imageData: snapshotImage(.red).pngData()!))
+        let context = try makeContext(image: ImageElementFactory(sourceResolver: source, previewService: preview)
+            .makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData())))
         let image = context.image
         image.saturationAdjustment = 0.5
         warm(image, context.spy.forwarding)
@@ -168,9 +168,9 @@ final class ImageRenderSessionControlRouteTests: XCTestCase {
     }
 
     /// 保存の準備では、プロジェクトのすべての画像要素の編集中を終える。
-    func test_savePreparation_endsEditingThroughStore() {
+    func test_savePreparation_endsEditingThroughStore() throws {
         let context = makeContext()
-        let second = ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!)
+        let second = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.blue).pngData()))
         context.editor.addElement(second)
         context.spy.removeAllRequests()
 
@@ -180,10 +180,10 @@ final class ImageRenderSessionControlRouteTests: XCTestCase {
     }
 
     /// メモリ警告では、プロジェクトの画像要素ごとに、管理役ですべてのキャッシュを消し、描画サービスを引き当てる。
-    func test_memoryWarning_releasesThroughStore() async {
+    func test_memoryWarning_releasesThroughStore() async throws {
         let released = expectation(description: "既定の描画サービスの解放")
         let context = makeContext(defaultService: ReleaseSignalingService { released.fulfill() })
-        let second = ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!)
+        let second = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.blue).pngData()))
         context.editor.addElement(second)
         context.spy.removeAllRequests()
 
@@ -198,10 +198,10 @@ final class ImageRenderSessionControlRouteTests: XCTestCase {
 
     /// メモリ警告では、削除した要素（プロジェクトにない要素）も、管理役で元画像のキャッシュを確かめて範囲を決めて消し、
     /// 描画サービスを引き当てる（第22回）。元画像を中の管理役のキャッシュに載せたデータの要素なので、すべてのキャッシュを消す。
-    func test_memoryWarning_releasesDetachedThroughStore() async {
+    func test_memoryWarning_releasesDetachedThroughStore() async throws {
         let released = expectation(description: "既定の描画サービスの解放")
         let context = makeContext(defaultService: ReleaseSignalingService { released.fulfill() })
-        let deleted = ImageElementFactory().makeElement(imageData: snapshotImage(.blue).pngData()!)
+        let deleted = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.blue).pngData()))
         context.editor.addElement(deleted)
         warm(deleted, context.spy.forwarding)
         context.editor.selectElement(deleted)
@@ -269,7 +269,7 @@ final class ImageRenderSessionControlRouteTests: XCTestCase {
     }
 
     private func waitUntil(_ condition: () -> Bool) async {
-        for _ in 0..<200 where !condition() {
+        for _ in 0 ..< 200 where !condition() {
             try? await Task.sleep(nanoseconds: 5_000_000)
         }
     }
@@ -280,14 +280,15 @@ private final class CountingSource: ImageSourceResolving, @unchecked Sendable {
     private(set) var originalCalls = 0
     private(set) var editingCalls = 0
 
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData _: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         originalCalls += 1
         return snapshotImage(.red)
     }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider _: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage?
+    {
         editingCalls += 1
         return snapshotImage(.blue)
     }
@@ -298,21 +299,21 @@ private final class CountingPreview: ImagePreviewing, @unchecked Sendable {
     private(set) var generateCalls = 0
     private(set) var fullCalls = 0
 
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? {
+    func generatePreviewImage(editingImage _: UIImage?, originalImage _: UIImage?, mode _: ImageRenderMode) -> UIImage? {
         generateCalls += 1
         return snapshotImage(.cyan)
     }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func instantPreview(baseImage: UIImage?, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         baseImage
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func applyFilters(to image: UIImage, params _: ImageFilterParams, quality: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         if quality == .full { fullCalls += 1 }
         return image
     }
 
-    func applyFiltersAsync(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) async -> UIImage? {
+    func applyFiltersAsync(to image: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) async -> UIImage? {
         image
     }
 
@@ -327,17 +328,17 @@ private final class ReleaseSignalingService: ImagePreviewing, @unchecked Sendabl
         self.onRelease = onRelease
     }
 
-    func generatePreviewImage(editingImage: UIImage?, originalImage: UIImage?, mode: ImageRenderMode) -> UIImage? { nil }
+    func generatePreviewImage(editingImage _: UIImage?, originalImage _: UIImage?, mode _: ImageRenderMode) -> UIImage? { nil }
 
-    func instantPreview(baseImage: UIImage?, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func instantPreview(baseImage _: UIImage?, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         nil
     }
 
-    func applyFilters(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) -> UIImage? {
+    func applyFilters(to _: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) -> UIImage? {
         nil
     }
 
-    func applyFiltersAsync(to image: UIImage, params: ImageFilterParams, quality: RenderQuality, mode: ImageRenderMode) async -> UIImage? {
+    func applyFiltersAsync(to _: UIImage, params _: ImageFilterParams, quality _: RenderQuality, mode _: ImageRenderMode) async -> UIImage? {
         nil
     }
 

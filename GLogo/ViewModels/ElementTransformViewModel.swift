@@ -192,7 +192,8 @@ final class ElementTransformViewModel: ObservableObject {
         guard ongoingGestureKinds.remove(kind) != nil else { return }
         clearGestureBase(for: kind)
         if activeGestureKinds.remove(kind) != nil, activeGestureKinds.isEmpty,
-           let imageElement = element as? ImageElement {
+           let imageElement = element as? ImageElement
+        {
             imageEditingSessionUseCase.applyManipulationState(to: imageElement, ended: true)
         }
         guard ongoingGestureKinds.isEmpty, gestureSession != nil else { return }

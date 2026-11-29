@@ -25,7 +25,8 @@ struct SaveImagePolicy: Sendable {
         }
 
         if let singleVisibleImageElement = visibleImageElements.first,
-           requiresRenderedComposite(for: singleVisibleImageElement) {
+           requiresRenderedComposite(for: singleVisibleImageElement)
+        {
             return .composite
         }
 
@@ -35,9 +36,9 @@ struct SaveImagePolicy: Sendable {
     /// 単画像でも individual 保存では再現できない見た目を持つかを判定する
     private func requiresRenderedComposite(for imageElement: ImageElement) -> Bool {
         imageElement.showFrame ||
-        imageElement.roundedCorners ||
-        abs(imageElement.rotation) > .ulpOfOne ||
-        imageElement.opacity < 0.999
+            imageElement.roundedCorners ||
+            abs(imageElement.rotation) > .ulpOfOne ||
+            imageElement.opacity < 0.999
     }
 }
 

@@ -80,7 +80,6 @@ struct EditorOverlayToolbarView: View {
             }
             .accessibilityIdentifier("editor.overlay.imageListButton")
             .help("editor.help.imageList")
-
         }
     }
 

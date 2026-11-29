@@ -54,7 +54,7 @@ final class HDRFilterPipeline {
                 let newSize = CGSize(width: w * scale, height: h * scale)
                 let format = UIGraphicsImageRendererFormat()
                 format.scale = 1.0
-                format.preferredRange = .extended  // 広色域を維持
+                format.preferredRange = .extended // 広色域を維持
                 let renderer = UIGraphicsImageRenderer(size: newSize, format: format)
                 return renderer.image { _ in
                     baseImage.draw(in: CGRect(origin: .zero, size: newSize))

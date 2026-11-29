@@ -46,10 +46,10 @@ final class MaskEditingScreenDependencyTests: XCTestCase {
     // MARK: - 検証
 
     @MainActor
-    private func assertCreatesPerOpen<Screen: View>(
+    private func assertCreatesPerOpen(
         counter: ScreenFactoryCounter,
         perOpen: Counts,
-        makeScreen: () -> Screen,
+        makeScreen: () -> some View,
         file: StaticString = #filePath, line: UInt = #line
     ) throws {
         var windows: [UIWindow] = []
@@ -91,7 +91,7 @@ final class MaskEditingScreenDependencyTests: XCTestCase {
     }
 
     private func makeElement() throws -> ImageElement {
-        ImageElementFactory().makeElement(imageData: try XCTUnwrap(snapshotImage(.red).pngData()))
+        try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()))
     }
 }
 
@@ -144,13 +144,14 @@ private final class ScreenFactoryCounter {
 
 /// 編集用画像として元画像をそのまま返す。アセットの読み込みやキャッシュに触れない。
 private struct OriginalImageResolver: ImageSourceResolving {
-    func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
+    func resolveOriginalImage(imageData: Data?, fileName _: String?, url _: URL?, path _: String?) -> UIImage? {
         imageData.flatMap(UIImage.init(data:))
     }
 
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?,
-                             originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat,
-                             highResThresholdMP: CGFloat) -> UIImage? {
+    func resolveEditingImage(identifier _: String?, fileName _: String?, originalPath _: String?,
+                             originalImageProvider: () -> UIImage?, proxyTargetLongSide _: CGFloat,
+                             highResThresholdMP _: CGFloat) -> UIImage?
+    {
         originalImageProvider()
     }
 }

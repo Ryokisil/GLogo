@@ -7,8 +7,8 @@
 //  並行保存/読込/削除で整合性を保てることを検証する。
 //
 
-import XCTest
 import CoreGraphics
+import XCTest
 @testable import GLogo
 
 /// ProjectStorage の async I/O 整合性検証
@@ -41,7 +41,7 @@ final class ProjectStorageAsyncConcurrencyIntegrationTests: XCTestCase {
     /// - Returns: なし
     func testSaveProjectAsync_ConcurrentRoundTripForMultipleProjects() async throws {
         let storage = ProjectStorage.shared
-        let descriptors = (0..<6).map { index in
+        let descriptors = (0 ..< 6).map { index in
             let project = makeProject(index: index)
             return (
                 id: project.id,

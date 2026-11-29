@@ -15,7 +15,6 @@
 import XCTest
 
 final class EditorGestureUndoUITests: XCTestCase {
-
     private var app: XCUIApplication!
 
     override func setUpWithError() throws {

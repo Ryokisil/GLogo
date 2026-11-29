@@ -6,14 +6,13 @@
 //  写真保存フロー全体（フィルター適用・最高解像度選択・破損データ・キャッシュ無視）を結合レベルで検証する。
 //
 
-import XCTest
 import Photos
-@testable import GLogo
 import UIKit
+import XCTest
+@testable import GLogo
 
 /// ViewModelのメモリリーク検証テストクラス 継承させるためにfinal
 final class PhotoLibrarySaveTests: XCTestCase {
-
     /// 画像要素が存在しない場合の保存失敗テスト
     ///
     /// 目的
@@ -35,7 +34,7 @@ final class PhotoLibrarySaveTests: XCTestCase {
         let completed = expectation(description: "画像なしの保存が終了")
         viewModel.saveToPhotoLibrary { result in
             defer { completed.fulfill() }
-            guard case .failure(let failure) = result else {
+            guard case let .failure(failure) = result else {
                 XCTFail("画像要素がない場合は保存が失敗すべき")
                 return
             }
@@ -68,12 +67,13 @@ final class PhotoLibrarySaveTests: XCTestCase {
 
         // ImageElementを作成しフィルターを適用（現行は fitMode 廃止）
         let imageElement = ImageElementFactory().makeElement(imageData: imageData)
-        imageElement.saturationAdjustment = 2.0  // 彩度を大幅に上げる
-        imageElement.brightnessAdjustment = 0.5  // 明度も上げる
+        imageElement.saturationAdjustment = 2.0 // 彩度を大幅に上げる
+        imageElement.brightnessAdjustment = 0.5 // 明度も上げる
 
         // フィルター適用前後で画像が違うことを確認
         guard let originalImage = store.originalImage(of: imageElement),
-              let filteredImage = store.filteredImage(of: imageElement) else {
+              let filteredImage = store.filteredImage(of: imageElement)
+        else {
             XCTFail("画像の取得に失敗")
             return
         }
@@ -83,7 +83,8 @@ final class PhotoLibrarySaveTests: XCTestCase {
 
         // フィルター適用で画素値が変化していることを確認
         guard let originalData = originalImage.pngData(),
-              let filteredData = filteredImage.pngData() else {
+              let filteredData = filteredImage.pngData()
+        else {
             XCTFail("画像データの変換に失敗")
             return
         }
@@ -111,7 +112,8 @@ final class PhotoLibrarySaveTests: XCTestCase {
 
         guard let lowResData = lowResImage.pngData(),
               let midResData = midResImage.pngData(),
-              let highResData = highResImage.pngData() else {
+              let highResData = highResImage.pngData()
+        else {
             XCTFail("テスト画像データの作成に失敗")
             return
         }
@@ -146,7 +148,7 @@ final class PhotoLibrarySaveTests: XCTestCase {
     /// - 保存処理が無限ループに陥る
     /// - 適切なエラーが返されない
     @MainActor
-    func testHandlesCorruptedImageData() async {
+    func testHandlesCorruptedImageData() {
         let viewModel = EditorViewModel()
 
         // 破損した画像データを作成（無効なPNGデータ）
@@ -226,13 +228,13 @@ final class PhotoLibrarySaveTests: XCTestCase {
             // グラデーション背景を作成（解像度テストに適した視覚的パターン）
             let colors = [UIColor.red.cgColor, UIColor.blue.cgColor]
             guard let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(),
-                                          colors: colors as CFArray,
-                                          locations: [0.0, 1.0]) else { return }
+                                            colors: colors as CFArray,
+                                            locations: [0.0, 1.0]) else { return }
 
             cgContext.drawLinearGradient(gradient,
-                                       start: CGPoint.zero,
-                                       end: CGPoint(x: size.width, y: size.height),
-                                       options: [])
+                                         start: CGPoint.zero,
+                                         end: CGPoint(x: size.width, y: size.height),
+                                         options: [])
 
             // 解像度確認用のグリッドパターンを追加
             cgContext.setStrokeColor(UIColor.white.cgColor)
@@ -256,14 +258,14 @@ final class PhotoLibrarySaveTests: XCTestCase {
 
 /// 画像なしの検証では権限要求も書き込みも発生しないことを保証する。
 private struct NoImagePhotoWriter: PhotoLibraryWriting {
-    func authorizationStatus(for accessLevel: PHAccessLevel) -> PHAuthorizationStatus { .authorized }
+    func authorizationStatus(for _: PHAccessLevel) -> PHAuthorizationStatus { .authorized }
 
-    func requestAuthorization(for accessLevel: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
+    func requestAuthorization(for _: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
         XCTFail("許可済みのWriterに権限要求を行わない")
         handler(.authorized)
     }
 
-    func performSave(of image: UIImage, format: SaveImageFormat) async throws {
+    func performSave(of _: UIImage, format _: SaveImageFormat) async throws {
         XCTFail("画像がない場合は書き込みを行わない")
     }
 }

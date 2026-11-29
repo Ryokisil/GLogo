@@ -21,7 +21,7 @@ struct UpscaleMemoryPolicy {
     /// - Returns: 生成されたポリシー
     init(
         maxOutputPixelCount: CGFloat = 24_000_000,
-        maxOutputLongSide: CGFloat = 6_144
+        maxOutputLongSide: CGFloat = 6144
     ) {
         self.maxOutputPixelCount = maxOutputPixelCount
         self.maxOutputLongSide = maxOutputLongSide

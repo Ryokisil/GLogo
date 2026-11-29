@@ -52,20 +52,20 @@ final class MetadataStoreSpy: ImageMetadataStoring {
     var revertResult: MetadataOperationResult = .noChanges
     var history = false
 
-    func getMetadata(for identifier: String) -> ImageMetadata? { storedMetadata }
+    func getMetadata(for _: String) -> ImageMetadata? { storedMetadata }
 
     func saveMetadata(_ metadata: ImageMetadata, for identifier: String) -> Bool {
         saved.append((metadata, identifier))
         return true
     }
 
-    func hasEditHistory(for identifier: String) -> Bool { history }
+    func hasEditHistory(for _: String) -> Bool { history }
 
-    func addToEditHistory(identifier: String, operation: MetadataEditOperation) {
+    func addToEditHistory(identifier _: String, operation: MetadataEditOperation) {
         operations.append(operation)
     }
 
-    func revertMetadata(for identifier: String, to operationId: UUID?) -> MetadataOperationResult {
+    func revertMetadata(for _: String, to _: UUID?) -> MetadataOperationResult {
         revertResult
     }
 }

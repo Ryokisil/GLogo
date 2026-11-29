@@ -7,20 +7,19 @@
 //  空メタデータが返ることを検証する回帰テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// ImageMetadataManager の壊れたデータ耐性を検証する回帰テスト
 final class MetadataCorruptedDataRegressionTests: XCTestCase {
-
     // MARK: - extractMetadata（公開 API）
 
     /// 完全にランダムなデータで extractMetadata がクラッシュしないこと
     /// - Note: CGImageSourceCreateWithData はランダムデータでもソースを生成し得るため、
     ///   戻り値は nil または空メタデータのどちらもあり得る。主検証はクラッシュ非発生。
     func testExtractMetadata_RandomData_DoesNotCrash() {
-        let randomData = Data((0..<256).map { _ in UInt8.random(in: 0...255) })
+        let randomData = Data((0 ..< 256).map { _ in UInt8.random(in: 0 ... 255) })
 
         // クラッシュしなければ成功（戻り値は nil or 空メタデータ）
         _ = ImageMetadataManager.shared.extractMetadata(from: randomData)

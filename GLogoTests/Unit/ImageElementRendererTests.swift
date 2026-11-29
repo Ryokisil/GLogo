@@ -556,7 +556,7 @@ private struct Pixels {
     /// 上からの座標の画素
     func rgba(x: Int, y: Int) -> [Int] {
         let offset = (y * width + x) * 4
-        return buffer[offset..<(offset + 4)].map(Int.init)
+        return buffer[offset ..< (offset + 4)].map(Int.init)
     }
 
     func assertColor(
@@ -586,8 +586,8 @@ private struct Pixels {
         }
         var mismatches = 0
         var first: String?
-        for y in 0..<height {
-            for x in 0..<width {
+        for y in 0 ..< height {
+            for x in 0 ..< width {
                 let actual = rgba(x: x, y: y)
                 let expected = other.rgba(x: x, y: y)
                 guard zip(actual, expected).contains(where: { abs($0 - $1) > tolerance }) else { continue }

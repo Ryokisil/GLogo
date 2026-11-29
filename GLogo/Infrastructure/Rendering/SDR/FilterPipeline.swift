@@ -14,7 +14,7 @@ import UIKit
 final class FilterPipeline {
     private let toneCurveStage = ToneCurveStage()
 
-    func applyAllFilters(to image: UIImage,toneCurveData: ToneCurveData,policy: RenderPolicy,context: RenderContext = .shared,adjustments: (inout CIImage) -> Void) -> UIImage? {
+    func applyAllFilters(to image: UIImage, toneCurveData: ToneCurveData, policy: RenderPolicy, context: RenderContext = .shared, adjustments: (inout CIImage) -> Void) -> UIImage? {
         guard let cgImage = image.cgImage else { return image }
 
         var ciImage = CIImage(

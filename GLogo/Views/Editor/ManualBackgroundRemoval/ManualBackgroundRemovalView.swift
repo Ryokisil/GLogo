@@ -59,7 +59,7 @@ struct ManualBackgroundRemovalView: View {
             // 明るい背景
             Color.white
                 .edgesIgnoringSafeArea(.all)
-            
+
             VStack(spacing: 0) {
                 // 編集エリア
                 GeometryReader { geometry in
@@ -71,7 +71,7 @@ struct ManualBackgroundRemovalView: View {
                     ZStack {
                         // チェッカーボード背景（透明パターン）
                         CheckerboardPattern()
-                        
+
                         // マスク適用済み画像を表示
                         ZStack {
                             if let previewImage = viewModel.getMaskedImage() {
@@ -86,7 +86,7 @@ struct ManualBackgroundRemovalView: View {
                                     .aspectRatio(contentMode: .fit)
                                     .frame(maxWidth: geometry.size.width, maxHeight: geometry.size.height)
                             }
-                            
+
                             // 除去領域の可視化オーバーレイ（赤）
                             if let maskImage = viewModel.state.maskImage {
                                 Image(uiImage: maskImage)
@@ -96,20 +96,20 @@ struct ManualBackgroundRemovalView: View {
                                     .colorInvert()
                                     .colorMultiply(.red)
                                     .blendMode(.screen)
-                                    .opacity(0.35)  // 半透明
+                                    .opacity(0.35) // 半透明
                                     .id(viewModel.state.maskUpdateId)
                             }
                         }
                         .scaleEffect(zoomScale, anchor: .center)
                         .offset(panOffset)
-                        
+
                         // ターゲット操作用オーバーレイ
                         ManualRemovalTargetOverlay(
                             viewModel: viewModel,
                             zoomScale: zoomScale,
                             panOffset: panOffset
                         )
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
 
                         // 2本指ズーム/パン用の透明レイヤー
                         ZoomPanGestureView(
@@ -145,7 +145,8 @@ struct ManualBackgroundRemovalView: View {
                         }
 
                         if let aiError = viewModel.state.aiMaskErrorMessage, !aiError.isEmpty,
-                           viewModel.state.isSourceImageAvailable, !viewModel.state.isProcessingAI {
+                           viewModel.state.isSourceImageAvailable, !viewModel.state.isProcessingAI
+                        {
                             VStack(spacing: 8) {
                                 Image(systemName: "exclamationmark.circle")
                                     .font(.title3)
@@ -163,131 +164,131 @@ struct ManualBackgroundRemovalView: View {
                     .allowsHitTesting(viewModel.state.isSourceImageAvailable)
                 }
                 .frame(maxHeight: .infinity)
-                
+
                 // ツールバー
                 VStack(spacing: 16) {
-                        Divider()
-                        
-                        // モード切り替え
-                        HStack(spacing: 12) {
-                            Text("manualRemoval.mode")
-                                .font(.headline)
-                            
-                            Picker("manualRemoval.mode", selection: $viewModel.state.mode) {
-                                ForEach(RemovalMode.allCases, id: \.self) { mode in
-                                    Text(LocalizedStringKey(mode.localizationKey)).tag(mode)
-                                }
-                            }
-                            .pickerStyle(SegmentedPickerStyle())
-                            
-                            Spacer()
-                        }
-                        
-                        // ブラシサイズ
-                        HStack {
-                            Text("manualRemoval.brushSize")
-                                .font(.subheadline)
-                            
-                            Slider(value: Binding(
-                                get: { viewModel.state.brushSize },
-                                set: { viewModel.setBrushSize($0) }
-                            ), in: 5...50, step: 1)
-                        }
-                        
-                        // 操作ボタン
-                        HStack(spacing: 20) {
-                            // Undo
-                            Button(action: viewModel.undo) {
-                                Image(systemName: "arrow.uturn.backward")
-                                    .font(.title2)
-                            }
-                            .disabled(!viewModel.state.canUndo)
-                            
-                            // Redo
-                            Button(action: viewModel.redo) {
-                                Image(systemName: "arrow.uturn.forward")
-                                    .font(.title2)
-                            }
-                            .disabled(!viewModel.state.canRedo)
+                    Divider()
 
-                            // AI背景除去
-                            Button("manualRemoval.aiRemove") {
-                                Task {
-                                    await viewModel.applyAIMask()
-                                }
-                            }
-                            .disabled(!viewModel.state.isSourceImageAvailable || viewModel.state.isProcessingAI)
-                            
-                            Spacer()
-                            
-                            // リセット
-                            Button("common.reset") {
-                                viewModel.reset()
-                            }
-                            .foregroundColor(.red)
-                            .disabled(!viewModel.state.isSourceImageAvailable)
+                    // モード切り替え
+                    HStack(spacing: 12) {
+                        Text("manualRemoval.mode")
+                            .font(.headline)
 
-                            // 完了
-                            Button("common.done") {
-                                viewModel.complete()
-                                presentationMode.wrappedValue.dismiss()
+                        Picker("manualRemoval.mode", selection: $viewModel.state.mode) {
+                            ForEach(RemovalMode.allCases, id: \.self) { mode in
+                                Text(LocalizedStringKey(mode.localizationKey)).tag(mode)
                             }
-                            .foregroundColor(.blue)
-                            .fontWeight(.semibold)
-                            .disabled(!viewModel.state.isSourceImageAvailable)
                         }
+                        .pickerStyle(SegmentedPickerStyle())
+
+                        Spacer()
                     }
-                    .padding()
-                    .background(Color(.systemBackground))
+
+                    // ブラシサイズ
+                    HStack {
+                        Text("manualRemoval.brushSize")
+                            .font(.subheadline)
+
+                        Slider(value: Binding(
+                            get: { viewModel.state.brushSize },
+                            set: { viewModel.setBrushSize($0) }
+                        ), in: 5 ... 50, step: 1)
+                    }
+
+                    // 操作ボタン
+                    HStack(spacing: 20) {
+                        // Undo
+                        Button(action: viewModel.undo) {
+                            Image(systemName: "arrow.uturn.backward")
+                                .font(.title2)
+                        }
+                        .disabled(!viewModel.state.canUndo)
+
+                        // Redo
+                        Button(action: viewModel.redo) {
+                            Image(systemName: "arrow.uturn.forward")
+                                .font(.title2)
+                        }
+                        .disabled(!viewModel.state.canRedo)
+
+                        // AI背景除去
+                        Button("manualRemoval.aiRemove") {
+                            Task {
+                                await viewModel.applyAIMask()
+                            }
+                        }
+                        .disabled(!viewModel.state.isSourceImageAvailable || viewModel.state.isProcessingAI)
+
+                        Spacer()
+
+                        // リセット
+                        Button("common.reset") {
+                            viewModel.reset()
+                        }
+                        .foregroundColor(.red)
+                        .disabled(!viewModel.state.isSourceImageAvailable)
+
+                        // 完了
+                        Button("common.done") {
+                            viewModel.complete()
+                            presentationMode.wrappedValue.dismiss()
+                        }
+                        .foregroundColor(.blue)
+                        .fontWeight(.semibold)
+                        .disabled(!viewModel.state.isSourceImageAvailable)
+                    }
                 }
+                .padding()
+                .background(Color(.systemBackground))
             }
-            .overlay {
-                if isShowingGuide {
-                    EditorIntroOverlay(
-                        isPresented: $isShowingGuide,
-                        stepIndex: $guideStepIndex,
-                        steps: Self.removalGuideSteps
-                    ) {}
+        }
+        .overlay {
+            if isShowingGuide {
+                EditorIntroOverlay(
+                    isPresented: $isShowingGuide,
+                    stepIndex: $guideStepIndex,
+                    steps: Self.removalGuideSteps
+                ) {}
                     .transition(.opacity)
-                }
             }
-            .navigationBarTitleDisplayMode(.inline)
-            .navigationBarBackButtonHidden(true)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarLeading) {
-                    Button("common.cancel") {
-                        viewModel.cancel()
-                        presentationMode.wrappedValue.dismiss()
-                    }
-                    .accessibilityIdentifier("editor.manualRemoval.cancelButton")
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationBarBackButtonHidden(true)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button("common.cancel") {
+                    viewModel.cancel()
+                    presentationMode.wrappedValue.dismiss()
                 }
+                .accessibilityIdentifier("editor.manualRemoval.cancelButton")
+            }
 
-                ToolbarItem(placement: .principal) {
-                    Text("manualRemoval.backgroundRemoval.title")
-                        .font(.headline)
-                        .foregroundStyle(Color(uiColor: .label))
-                }
+            ToolbarItem(placement: .principal) {
+                Text("manualRemoval.backgroundRemoval.title")
+                    .font(.headline)
+                    .foregroundStyle(Color(uiColor: .label))
+            }
 
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button {
-                        guideStepIndex = 0
-                        withAnimation(.easeInOut(duration: 0.3)) {
-                            isShowingGuide = true
-                        }
-                    } label: {
-                        Image(systemName: "questionmark.circle")
-                            .foregroundColor(.primary)
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    guideStepIndex = 0
+                    withAnimation(.easeInOut(duration: 0.3)) {
+                        isShowingGuide = true
                     }
+                } label: {
+                    Image(systemName: "questionmark.circle")
+                        .foregroundColor(.primary)
                 }
             }
-            .toolbarBackground(Color(uiColor: .systemBackground), for: .navigationBar)
-            .toolbarBackground(.visible, for: .navigationBar)
-            .onReceive(NotificationCenter.default.publisher(for: .manualRemovalResetZoom)) { _ in
-                withAnimation(.easeOut(duration: 0.2)) {
-                    zoomScale = 1.0
-                    panOffset = .zero
-                }
+        }
+        .toolbarBackground(Color(uiColor: .systemBackground), for: .navigationBar)
+        .toolbarBackground(.visible, for: .navigationBar)
+        .onReceive(NotificationCenter.default.publisher(for: .manualRemovalResetZoom)) { _ in
+            withAnimation(.easeOut(duration: 0.2)) {
+                zoomScale = 1.0
+                panOffset = .zero
             }
+        }
     }
 
     // MARK: - ガイドステップ定義

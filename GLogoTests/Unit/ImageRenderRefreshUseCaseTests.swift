@@ -40,7 +40,7 @@ final class ImageRenderRefreshUseCaseTests: XCTestCase {
         let (image, editor) = makeContext()
         defer { withExtendedLifetime(editor) {} }
         var updates = 0
-        for index in 0..<2 {
+        for index in 0 ..< 2 {
             let started = expectation(description: "描画開始 \(index)")
             renderer.onStart = { started.fulfill() }
             refresh.scheduleFullQualityRefresh(for: image, edits: editor.imageEdits, renderSessions: editor.managedRenderSessions) { updates += 1 }

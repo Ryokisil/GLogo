@@ -36,9 +36,9 @@ final class ImagePreviewService: ImagePreviewing {
     private func service(for mode: ImageRenderMode) -> ImagePreviewing {
         switch mode {
         case .sdr:
-            return sdrService
+            sdrService
         case .hdr:
-            return hdrService
+            hdrService
         }
     }
 

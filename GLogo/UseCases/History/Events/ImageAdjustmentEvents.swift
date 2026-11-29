@@ -12,7 +12,7 @@ struct ImageSaturationChangedEvent: ImageAppearanceEvent {
     let newSaturation: CGFloat
 
     var description: String {
-        return "画像の彩度を変更しました"
+        "画像の彩度を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -35,7 +35,7 @@ struct ImageBrightnessChangedEvent: ImageAppearanceEvent {
     let newBrightness: CGFloat
 
     var description: String {
-        return "画像の明度を変更しました"
+        "画像の明度を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -58,7 +58,7 @@ struct ImageContrastChangedEvent: ImageAppearanceEvent {
     let newContrast: CGFloat
 
     var description: String {
-        return "画像のコントラストを変更しました"
+        "画像のコントラストを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -81,7 +81,7 @@ struct ImageHighlightsChangedEvent: ImageAppearanceEvent {
     let newHighlights: CGFloat
 
     var description: String {
-        return "画像のハイライトを変更しました"
+        "画像のハイライトを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -104,7 +104,7 @@ struct ImageShadowsChangedEvent: ImageAppearanceEvent {
     let newShadows: CGFloat
 
     var description: String {
-        return "画像のシャドウを変更しました"
+        "画像のシャドウを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -127,7 +127,7 @@ struct ImageBlacksChangedEvent: ImageAppearanceEvent {
     let newBlacks: CGFloat
 
     var description: String {
-        return "画像の黒レベルを変更しました"
+        "画像の黒レベルを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -150,7 +150,7 @@ struct ImageWhitesChangedEvent: ImageAppearanceEvent {
     let newWhites: CGFloat
 
     var description: String {
-        return "画像の白レベルを変更しました"
+        "画像の白レベルを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -173,7 +173,7 @@ struct ImageWarmthChangedEvent: ImageAppearanceEvent {
     let newWarmth: CGFloat
 
     var description: String {
-        return "画像の色温度を変更しました"
+        "画像の色温度を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -196,7 +196,7 @@ struct ImageVibranceChangedEvent: ImageAppearanceEvent {
     let newVibrance: CGFloat
 
     var description: String {
-        return "画像のヴィブランスを変更しました"
+        "画像のヴィブランスを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -219,7 +219,7 @@ struct ImageHueChangedEvent: ImageAppearanceEvent {
     let newHue: CGFloat
 
     var description: String {
-        return "画像の色相を変更しました"
+        "画像の色相を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -242,7 +242,7 @@ struct ImageSharpnessChangedEvent: ImageAppearanceEvent {
     let newSharpness: CGFloat
 
     var description: String {
-        return "画像のシャープネスを変更しました"
+        "画像のシャープネスを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -265,7 +265,7 @@ struct ImageGaussianBlurChangedEvent: ImageAppearanceEvent {
     let newRadius: CGFloat
 
     var description: String {
-        return "画像のガウシアンブラーを変更しました"
+        "画像のガウシアンブラーを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -288,7 +288,7 @@ struct ImageVignetteChangedEvent: ImageAppearanceEvent {
     let newIntensity: CGFloat
 
     var description: String {
-        return "画像のビネットを変更しました"
+        "画像のビネットを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -311,7 +311,7 @@ struct ImageBloomChangedEvent: ImageAppearanceEvent {
     let newIntensity: CGFloat
 
     var description: String {
-        return "画像のブルームを変更しました"
+        "画像のブルームを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -334,7 +334,7 @@ struct ImageGrainChangedEvent: ImageAppearanceEvent {
     let newIntensity: CGFloat
 
     var description: String {
-        return "画像のグレインを変更しました"
+        "画像のグレインを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -357,7 +357,7 @@ struct ImageFadeChangedEvent: ImageAppearanceEvent {
     let newIntensity: CGFloat
 
     var description: String {
-        return "画像のフェードを変更しました"
+        "画像のフェードを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -380,7 +380,7 @@ struct ImageChromaticAberrationChangedEvent: ImageAppearanceEvent {
     let newIntensity: CGFloat
 
     var description: String {
-        return "画像の色収差を変更しました"
+        "画像の色収差を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -407,7 +407,7 @@ struct ImageTintColorChangedEvent: ImageAppearanceEvent {
     let newIntensity: CGFloat
 
     var description: String {
-        return "画像のティントカラーを変更しました"
+        "画像のティントカラーを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -435,9 +435,9 @@ struct ImageBackgroundBlurMaskChangedEvent: ImageAppearanceEvent {
 
     var description: String {
         if newMaskData != nil {
-            return "背景ぼかしマスクを設定しました"
+            "背景ぼかしマスクを設定しました"
         } else {
-            return "背景ぼかしマスクを削除しました"
+            "背景ぼかしマスクを削除しました"
         }
     }
 
@@ -461,7 +461,7 @@ struct ImageBackgroundBlurRadiusChangedEvent: ImageAppearanceEvent {
     let newRadius: CGFloat
 
     var description: String {
-        return "背景ぼかしの強度を変更しました"
+        "背景ぼかしの強度を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -489,9 +489,9 @@ struct FilterPresetChangedEvent: ImageAppearanceEvent {
 
     var description: String {
         if newPresetId != nil {
-            return "フィルタープリセットを変更しました"
+            "フィルタープリセットを変更しました"
         } else {
-            return "フィルタープリセットを解除しました"
+            "フィルタープリセットを解除しました"
         }
     }
 

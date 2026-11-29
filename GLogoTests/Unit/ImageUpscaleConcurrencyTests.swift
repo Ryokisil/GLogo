@@ -1,7 +1,7 @@
 // MainActor から共有した高画質化処理を複数タスクで利用できることを検証する。
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 final class ImageUpscaleConcurrencyTests: XCTestCase {
@@ -28,12 +28,12 @@ final class ImageUpscaleConcurrencyTests: XCTestCase {
         let upscaler = CoreMLUpscaler(configuration: .init(compiledModelName: modelName))
         let request = makeRequest(size: CGSize(width: 8, height: 8), scale: .x2)
         let failureCount = await withTaskGroup(of: Bool.self) { group in
-            for _ in 0..<2 {
+            for _ in 0 ..< 2 {
                 group.addTask {
                     do {
                         _ = try await upscaler.upscale(request)
                         return false
-                    } catch ImageUpscaleError.modelNotFound(let name) {
+                    } catch let ImageUpscaleError.modelNotFound(name) {
                         return name == modelName
                     } catch {
                         return false

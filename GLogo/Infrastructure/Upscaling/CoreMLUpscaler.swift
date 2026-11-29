@@ -18,7 +18,7 @@ actor CoreMLUpscaler {
     private let configuration: RealESRGANPipelineConfiguration
     private let context = CIContext()
     private let memoryPolicy = UpscaleMemoryPolicy()
-    private let highResolutionLongSideThreshold: CGFloat = 2_000
+    private let highResolutionLongSideThreshold: CGFloat = 2000
     private var cachedModel: MLModel?
     private var cachedInterface: CoreMLImageModelInterface?
 
@@ -70,7 +70,7 @@ actor CoreMLUpscaler {
                 // クロージャはローカルな processor が同期実行するため循環参照にならない。
                 // actor に隔離された self を維持して、各タイルも同じ実行領域で推論する。
                 renderer: { tileImage in
-                    return try self.runPrediction(
+                    try self.runPrediction(
                         tileImage,
                         model: model,
                         interface: interface
@@ -270,8 +270,8 @@ actor CoreMLUpscaler {
             count: layout.width * layout.height * 4
         )
 
-        for y in 0..<layout.height {
-            for x in 0..<layout.width {
+        for y in 0 ..< layout.height {
+            for x in 0 ..< layout.width {
                 let red = clampedColorComponent(
                     value: scalarValue(
                         from: multiArray,
@@ -306,18 +306,19 @@ actor CoreMLUpscaler {
         let data = Data(rgbaBytes)
         guard let provider = CGDataProvider(data: data as CFData),
               let cgImage = CGImage(
-                width: layout.width,
-                height: layout.height,
-                bitsPerComponent: 8,
-                bitsPerPixel: 32,
-                bytesPerRow: bytesPerRow,
-                space: CGColorSpaceCreateDeviceRGB(),
-                bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
-                provider: provider,
-                decode: nil,
-                shouldInterpolate: true,
-                intent: .defaultIntent
-              ) else {
+                  width: layout.width,
+                  height: layout.height,
+                  bitsPerComponent: 8,
+                  bitsPerPixel: 32,
+                  bytesPerRow: bytesPerRow,
+                  space: CGColorSpaceCreateDeviceRGB(),
+                  bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                  provider: provider,
+                  decode: nil,
+                  shouldInterpolate: true,
+                  intent: .defaultIntent
+              )
+        else {
             throw ImageUpscaleError.invalidModelInterface
         }
         return cgImage
@@ -540,9 +541,9 @@ actor CoreMLUpscaler {
         let sampleHeight = min(layout.height, 8)
         var maxValue: Float = 0
 
-        for y in 0..<sampleHeight {
-            for x in 0..<sampleWidth {
-                for channel in 0..<3 {
+        for y in 0 ..< sampleHeight {
+            for x in 0 ..< sampleWidth {
+                for channel in 0 ..< 3 {
                     let value = scalarValue(
                         from: multiArray,
                         at: layout.index(channel: channel, x: x, y: y)
@@ -640,11 +641,7 @@ private struct CoreMLImageModelInterface {
     init?(model: MLModel) {
         guard let input = model.modelDescription.inputDescriptionsByName.first(where: {
             $0.value.type == .image
-        }) else {
-            return nil
-        }
-
-        guard let output = model.modelDescription.outputDescriptionsByName.first(where: {
+        }), let output = model.modelDescription.outputDescriptionsByName.first(where: {
             $0.value.type == .image || $0.value.type == .multiArray
         }) else {
             return nil
@@ -657,7 +654,8 @@ private struct CoreMLImageModelInterface {
 
         if let inputConstraint = input.value.imageConstraint,
            inputConstraint.pixelsWide > 0,
-           inputConstraint.pixelsHigh > 0 {
+           inputConstraint.pixelsHigh > 0
+        {
             inputSize = CGSize(
                 width: inputConstraint.pixelsWide,
                 height: inputConstraint.pixelsHigh
@@ -676,7 +674,8 @@ private struct CoreMLImageModelInterface {
         guard let inputSize,
               let outputSize,
               inputSize.width > 0,
-              inputSize.height > 0 else {
+              inputSize.height > 0
+        else {
             return nil
         }
 
@@ -709,7 +708,8 @@ private struct CoreMLImageModelInterface {
     private static func resolveOutputSize(for outputDescription: MLFeatureDescription) -> CGSize? {
         if let outputConstraint = outputDescription.imageConstraint,
            outputConstraint.pixelsWide > 0,
-           outputConstraint.pixelsHigh > 0 {
+           outputConstraint.pixelsHigh > 0
+        {
             return CGSize(
                 width: outputConstraint.pixelsWide,
                 height: outputConstraint.pixelsHigh

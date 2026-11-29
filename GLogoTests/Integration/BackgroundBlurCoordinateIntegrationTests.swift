@@ -1,8 +1,9 @@
+import ImageIO
+import UIKit
+import UniformTypeIdentifiers
+
 // 背景ぼかしの表示座標を、合成・確定・再読込・再編集まで検証する。
 import XCTest
-import UIKit
-import ImageIO
-import UniformTypeIdentifiers
 @testable import GLogo
 
 final class BackgroundBlurCoordinateIntegrationTests: XCTestCase {
@@ -10,7 +11,7 @@ final class BackgroundBlurCoordinateIntegrationTests: XCTestCase {
         let orientations: [UIImage.Orientation] = [.up, .down, .left, .right, .upMirrored, .downMirrored, .leftMirrored, .rightMirrored]
         for orientation in orientations {
             for scale: CGFloat in [1, 2] {
-                let image = UIImage(cgImage: try XCTUnwrap(stripes().cgImage), scale: scale, orientation: orientation)
+                let image = try UIImage(cgImage: XCTUnwrap(stripes().cgImage), scale: scale, orientation: orientation)
                 let brush = ManualBackgroundRemovalUseCase()
                 let point = CGPoint(x: image.size.width * 0.7, y: image.size.height * 0.25)
                 let mask = brush.drawBrush(on: brush.createInitialMask(for: image), at: point, size: 30, mode: .erase)
@@ -34,7 +35,7 @@ final class BackgroundBlurCoordinateIntegrationTests: XCTestCase {
     func test_manualBlur_completionReloadAndReopen() throws {
         let encoded = NSMutableData()
         let destination = try XCTUnwrap(CGImageDestinationCreateWithData(encoded, UTType.jpeg.identifier as CFString, 1, nil))
-        CGImageDestinationAddImage(destination, try XCTUnwrap(stripes().cgImage), [kCGImagePropertyOrientation: 6] as CFDictionary)
+        try CGImageDestinationAddImage(destination, XCTUnwrap(stripes().cgImage), [kCGImagePropertyOrientation: 6] as CFDictionary)
         XCTAssertTrue(CGImageDestinationFinalize(destination))
         for proxy in [false, true] {
             // 編集画面へ渡す管理役と、画像の観察に使う管理役は、同じインスタンスにする。
@@ -44,10 +45,10 @@ final class BackgroundBlurCoordinateIntegrationTests: XCTestCase {
             let resolver = BlurEditingResolver(proxy: proxy)
             var outputMask: Data?
             let viewModel = BackgroundBlurMaskEditViewModel(imageElement: element,
-                renderSessions: store, initialMaskData: nil,
-                blurRadius: 6, completion: { outputMask = $0 },
-                manualBackgroundBlurUseCase: AppComposition.makeManualBackgroundBlurUseCase(),
-                backgroundRemovalUseCase: AppComposition.makeBackgroundRemover(), imageSourceResolver: resolver)
+                                                            renderSessions: store, initialMaskData: nil,
+                                                            blurRadius: 6, completion: { outputMask = $0 },
+                                                            manualBackgroundBlurUseCase: AppComposition.makeManualBackgroundBlurUseCase(),
+                                                            backgroundRemovalUseCase: AppComposition.makeBackgroundRemover(), imageSourceResolver: resolver)
             let size = viewModel.originalImage.size
             let point = CGPoint(x: size.width * 0.7, y: size.height * 0.25)
             viewModel.setBrushSize(30)
@@ -70,11 +71,11 @@ final class BackgroundBlurCoordinateIntegrationTests: XCTestCase {
             let composite = try XCTUnwrap(ImageProcessingService().makeCompositeImage(baseElement: reloaded, project: project))
             try assertBlurLocation(composite, original: original)
             let reopened = BackgroundBlurMaskEditViewModel(imageElement: reloaded,
-                renderSessions: store,
-                initialMaskData: reloaded.backgroundBlurMaskData, blurRadius: 6,
-                completion: { _ in },
-                manualBackgroundBlurUseCase: AppComposition.makeManualBackgroundBlurUseCase(),
-                backgroundRemovalUseCase: AppComposition.makeBackgroundRemover(), imageSourceResolver: resolver)
+                                                           renderSessions: store,
+                                                           initialMaskData: reloaded.backgroundBlurMaskData, blurRadius: 6,
+                                                           completion: { _ in },
+                                                           manualBackgroundBlurUseCase: AppComposition.makeManualBackgroundBlurUseCase(),
+                                                           backgroundRemovalUseCase: AppComposition.makeBackgroundRemover(), imageSourceResolver: resolver)
             XCTAssertEqual(try XCTUnwrap(reopened.state.maskImage).size, reopened.originalImage.size)
             reopened.setBrushSize(30)
             reopened.toggleMode()
@@ -117,7 +118,7 @@ final class BackgroundBlurCoordinateIntegrationTests: XCTestCase {
         }
         var bytes = [UInt8](repeating: 0, count: 4)
         let ctx = try XCTUnwrap(CGContext(data: &bytes, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
-        ctx.draw(try XCTUnwrap(pixel.cgImage), in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        try ctx.draw(XCTUnwrap(pixel.cgImage), in: CGRect(x: 0, y: 0, width: 1, height: 1))
         return Int(bytes[0])
     }
 }
@@ -127,7 +128,8 @@ private struct BlurEditingResolver: ImageSourceResolving {
     func resolveOriginalImage(imageData: Data?, fileName: String?, url: URL?, path: String?) -> UIImage? {
         ImageSourceResolver().resolveOriginalImage(imageData: imageData, fileName: fileName, url: url, path: path)
     }
-    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?, originalImageProvider: () -> UIImage?, proxyTargetLongSide: CGFloat, highResThresholdMP: CGFloat) -> UIImage? {
+
+    func resolveEditingImage(identifier: String?, fileName: String?, originalPath: String?, originalImageProvider: () -> UIImage?, proxyTargetLongSide _: CGFloat, highResThresholdMP _: CGFloat) -> UIImage? {
         guard proxy else { return originalImageProvider() }
         return ImageSourceResolver().resolveEditingImage(identifier: identifier, fileName: fileName, originalPath: originalPath, originalImageProvider: originalImageProvider, proxyTargetLongSide: 80, highResThresholdMP: 0)
     }

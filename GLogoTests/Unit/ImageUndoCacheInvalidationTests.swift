@@ -7,9 +7,9 @@
 //  第19回から、失効はイベントの中ではなく、イベントが示す範囲で履歴が管理役に求めるため、履歴を通して確かめる。
 //
 
-import XCTest
-import UIKit
 import Combine
+import UIKit
+import XCTest
 @testable import GLogo
 
 /// 画像調整イベントのキャッシュ無効化を検証するテスト

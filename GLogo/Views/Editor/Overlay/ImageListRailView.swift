@@ -180,7 +180,7 @@ private struct ImageRailThumbnailDropDelegate: DropDelegate {
     /// - Parameters:
     ///   - info: ドロップ情報
     /// - Returns: move 操作提案
-    func dropUpdated(info: DropInfo) -> DropProposal? {
+    func dropUpdated(info _: DropInfo) -> DropProposal? {
         DropProposal(operation: .move)
     }
 
@@ -188,7 +188,7 @@ private struct ImageRailThumbnailDropDelegate: DropDelegate {
     /// - Parameters:
     ///   - info: ドロップ情報
     /// - Returns: なし
-    func dropEntered(info: DropInfo) {
+    func dropEntered(info _: DropInfo) {
         guard draggedImageID != targetImageID else { return }
         dropTargetImageID = targetImageID
     }
@@ -197,7 +197,7 @@ private struct ImageRailThumbnailDropDelegate: DropDelegate {
     /// - Parameters:
     ///   - info: ドロップ情報
     /// - Returns: なし
-    func dropExited(info: DropInfo) {
+    func dropExited(info _: DropInfo) {
         guard dropTargetImageID == targetImageID else { return }
         dropTargetImageID = nil
     }
@@ -206,7 +206,7 @@ private struct ImageRailThumbnailDropDelegate: DropDelegate {
     /// - Parameters:
     ///   - info: ドロップ情報
     /// - Returns: ドロップを処理したかどうか
-    func performDrop(info: DropInfo) -> Bool {
+    func performDrop(info _: DropInfo) -> Bool {
         defer {
             draggedImageID = nil
             dropTargetImageID = nil
@@ -221,7 +221,7 @@ private struct ImageRailThumbnailDropDelegate: DropDelegate {
     /// - Parameters:
     ///   - info: ドロップ情報
     /// - Returns: 同一要素以外なら true
-    func validateDrop(info: DropInfo) -> Bool {
+    func validateDrop(info _: DropInfo) -> Bool {
         guard let draggedImageID else { return false }
         return draggedImageID != targetImageID
     }

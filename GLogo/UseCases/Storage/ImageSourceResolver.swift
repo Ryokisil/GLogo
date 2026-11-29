@@ -25,20 +25,20 @@ final class ImageSourceResolver: ImageSourceResolving {
         url: URL?,
         path: String?
     ) -> UIImage? {
-        if let path = path {
+        if let path {
             return UIImage(contentsOfFile: path)
         }
-        if let url = url {
+        if let url {
             if url.isFileURL {
                 return UIImage(contentsOfFile: url.path)
             }
             // 非ファイルURLは対象外（将来の拡張時に検討）
             return nil
         }
-        if let fileName = fileName {
+        if let fileName {
             return UIImage(named: fileName)
         }
-        if let imageData = imageData {
+        if let imageData {
             return UIImage(data: imageData)
         }
         return nil

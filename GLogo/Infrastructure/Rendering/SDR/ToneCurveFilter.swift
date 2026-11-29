@@ -8,10 +8,10 @@
 //  MonotonicCubicInterpolatorで補間したカーブをLUT化して適用する。
 //
 
-import Foundation
-import UIKit
 import CoreImage
+import Foundation
 import OSLog
+import UIKit
 
 /// トーンカーブフィルター適用ユーティリティ
 class ToneCurveFilter {
@@ -69,7 +69,7 @@ class ToneCurveFilter {
         let options: [CIContextOption: Any] = [
             .workingColorSpace: ImageFilterUtility.workingColorSpace, // sRGBで統一
             .outputColorSpace: ImageFilterUtility.workingColorSpace,
-            .useSoftwareRenderer: false     // GPU使用
+            .useSoftwareRenderer: false // GPU使用
         ]
         return CIContext(options: options)
     }()
@@ -118,7 +118,7 @@ class ToneCurveFilter {
     ///   - curveData: トーンカーブデータ
     /// - Returns: フィルター適用済みCIImage（失敗時はnil）
     static func applyCurve(to ciImage: CIImage, curveData: ToneCurveData, quality: Quality = .full) -> CIImage? {
-        return applyCubeFilter(to: ciImage, curveData: curveData, quality: quality)
+        applyCubeFilter(to: ciImage, curveData: curveData, quality: quality)
     }
 
     // MARK: - プライベートメソッド
@@ -133,10 +133,11 @@ class ToneCurveFilter {
         let inputImage = ciImage
 
         // すべてのカーブがデフォルト状態かチェック
-        if isDefaultCurve(curveData.rgbPoints) &&
-           isDefaultCurve(curveData.redPoints) &&
-           isDefaultCurve(curveData.greenPoints) &&
-           isDefaultCurve(curveData.bluePoints) {
+        if isDefaultCurve(curveData.rgbPoints),
+           isDefaultCurve(curveData.redPoints),
+           isDefaultCurve(curveData.greenPoints),
+           isDefaultCurve(curveData.bluePoints)
+        {
             return ciImage
         }
 
@@ -196,9 +197,9 @@ class ToneCurveFilter {
         let blueIsDefault = isDefaultCurve(curveData.bluePoints)
 
         // 3D LUTを構築（Blue → Green → Red の順）
-        for blueIndex in 0..<dimension {
-            for greenIndex in 0..<dimension {
-                for redIndex in 0..<dimension {
+        for blueIndex in 0 ..< dimension {
+            for greenIndex in 0 ..< dimension {
+                for redIndex in 0 ..< dimension {
                     // 0.0〜1.0の範囲に正規化
                     let r = Float(redIndex) / Float(dimension - 1)
                     let g = Float(greenIndex) / Float(dimension - 1)
@@ -262,10 +263,11 @@ class ToneCurveFilter {
     private static func generateCacheKey(from curveData: ToneCurveData, quality: Quality) -> String {
         // JSONエンコードでハッシュ化
         let encoder = JSONEncoder()
-        encoder.outputFormatting = .sortedKeys  // 一貫性のため
+        encoder.outputFormatting = .sortedKeys // 一貫性のため
 
         if let jsonData = try? encoder.encode(curveData),
-           let jsonString = String(data: jsonData, encoding: .utf8) {
+           let jsonString = String(data: jsonData, encoding: .utf8)
+        {
             return "\(jsonString.hashValue)_\(cubeDimension(for: quality))"
         }
 
@@ -297,9 +299,9 @@ class ToneCurveFilter {
     private static func cubeDimension(for quality: Quality) -> Int {
         switch quality {
         case .preview:
-            return previewCubeDimension
+            previewCubeDimension
         case .full:
-            return fullCubeDimension
+            fullCubeDimension
         }
     }
 }

@@ -6,6 +6,7 @@
 import UIKit
 
 // MARK: - Image Import Context
+
 struct ImageImportContext {
     let existingImageCount: Int
     let viewportSize: CGSize

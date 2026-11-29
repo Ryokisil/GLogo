@@ -95,7 +95,7 @@ final class EditorDependenciesTests: XCTestCase {
         let recorder = DependencyRecorder()
         let editor = EditorViewModel(dependencies: recorder.makeDependencies())
 
-        editor.addImageElement(imageData: try XCTUnwrap(snapshotImage(.red).pngData()), position: .zero)
+        try editor.addImageElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()), position: .zero)
 
         XCTAssertEqual(recorder.importer.callCount, 1)
     }
@@ -120,7 +120,7 @@ final class EditorDependenciesTests: XCTestCase {
     func test_upscale_reusesEditorExecutor() async throws {
         let recorder = DependencyRecorder()
         let (editor, first) = try makeEditor(recorder: recorder)
-        let second = ImageElementFactory().makeElement(imageData: try XCTUnwrap(snapshotImage(.green).pngData()))
+        let second = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.green).pngData()))
         editor.addElement(second)
 
         // 同じエディタの2回の高画質化が、注入した1つの実行器へ届く（要求ごとに作り直さない）。
@@ -144,7 +144,7 @@ final class EditorDependenciesTests: XCTestCase {
 
     @MainActor
     private func makeEditor(recorder: DependencyRecorder) throws -> (EditorViewModel, ImageElement) {
-        let image = ImageElementFactory().makeElement(imageData: try XCTUnwrap(snapshotImage(.red).pngData()))
+        let image = try ImageElementFactory().makeElement(imageData: XCTUnwrap(snapshotImage(.red).pngData()))
         let project = LogoProject()
         project.addElement(image)
         let editor = EditorViewModel(project: project, dependencies: recorder.makeDependencies())
@@ -212,27 +212,27 @@ private final class RecordingMetadataStore: ImageMetadataStoring {
     private(set) var calls: [String] = []
     private(set) var recordedFields: [String] = []
 
-    func getMetadata(for identifier: String) -> ImageMetadata? {
+    func getMetadata(for _: String) -> ImageMetadata? {
         calls.append("getMetadata")
         return nil
     }
 
-    func saveMetadata(_ metadata: ImageMetadata, for identifier: String) -> Bool {
+    func saveMetadata(_: ImageMetadata, for _: String) -> Bool {
         calls.append("saveMetadata")
         return true
     }
 
-    func hasEditHistory(for identifier: String) -> Bool {
+    func hasEditHistory(for _: String) -> Bool {
         calls.append("hasEditHistory")
         return false
     }
 
-    func addToEditHistory(identifier: String, operation: MetadataEditOperation) {
+    func addToEditHistory(identifier _: String, operation: MetadataEditOperation) {
         calls.append("addToEditHistory")
         recordedFields.append(operation.fieldKey)
     }
 
-    func revertMetadata(for identifier: String, to operationId: UUID?) -> MetadataOperationResult {
+    func revertMetadata(for _: String, to _: UUID?) -> MetadataOperationResult {
         calls.append("revertMetadata")
         return .noChanges
     }
@@ -243,8 +243,8 @@ private final class SaverSpy: PhotoLibrarySaving {
     private(set) var requests: [String] = []
 
     func save(
-        project: LogoProject,
-        renderSessions: any ImageRenderSessionReading,
+        project _: LogoProject,
+        renderSessions _: any ImageRenderSessionReading,
         completion: @escaping @MainActor @Sendable (PhotoLibrarySaveResult) -> Void
     ) {
         requests.append("save")
@@ -252,8 +252,8 @@ private final class SaverSpy: PhotoLibrarySaving {
     }
 
     func saveComposite(
-        project: LogoProject,
-        renderSessions: any ImageRenderSessionReading,
+        project _: LogoProject,
+        renderSessions _: any ImageRenderSessionReading,
         completion: @escaping @MainActor @Sendable (PhotoLibrarySaveResult) -> Void
     ) {
         requests.append("saveComposite")
@@ -264,8 +264,9 @@ private final class SaverSpy: PhotoLibrarySaving {
 private final class ImporterSpy: ImageImporting {
     private(set) var callCount = 0
 
-    func importImage(source: ImageImportSource, project: LogoProject, viewportSize: CGSize,
-                     assetIdentifier: String?, canvasSize: CGSize?) -> ImageImportResult? {
+    func importImage(source _: ImageImportSource, project _: LogoProject, viewportSize _: CGSize,
+                     assetIdentifier _: String?, canvasSize _: CGSize?) -> ImageImportResult?
+    {
         callCount += 1
         return nil
     }

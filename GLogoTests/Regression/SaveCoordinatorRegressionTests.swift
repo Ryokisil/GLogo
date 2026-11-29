@@ -8,9 +8,9 @@
 //  `compositeGenerationFailed` で失敗することを検証し、以前の `?? baseImage` フォールバック復活を防止する。
 //
 
-import XCTest
 import Photos
 import UIKit
+import XCTest
 @testable import GLogo
 
 // MARK: - モック実装
@@ -18,12 +18,12 @@ import UIKit
 /// 合成結果を nil で返すモック（異常系再現用）
 private struct StubImageProcessing_CompositeNil: ImageProcessing {
     /// applyFilters は有効な画像を返す（合成前段階を通過させるため）
-    func applyFilters(to imageElement: ImageElement, images: any SaveImageReading) -> UIImage? {
+    func applyFilters(to _: ImageElement, images _: any SaveImageReading) -> UIImage? {
         makeSolidImage(color: .white)
     }
 
     /// 合成処理が失敗するケースを再現
-    func makeCompositeImage(baseElement: ImageElement, project: LogoProject, images: any SaveImageReading) -> UIImage? {
+    func makeCompositeImage(baseElement: ImageElement, project: LogoProject, images _: any SaveImageReading) -> UIImage? {
         _ = baseElement; _ = project
         return nil
     }
@@ -31,26 +31,26 @@ private struct StubImageProcessing_CompositeNil: ImageProcessing {
 
 /// 常に最初の要素をベースとして返すモック
 private struct StubImageSelecting: ImageSelecting {
-    func selectBaseImageElement(from elements: [ImageElement], images: any SaveImageReading) -> ImageElement? {
+    func selectBaseImageElement(from elements: [ImageElement], images _: any SaveImageReading) -> ImageElement? {
         elements.first
     }
 
-    func selectHighestResolutionImageElement(from elements: [ImageElement], images: any SaveImageReading) -> ImageElement? {
+    func selectHighestResolutionImageElement(from elements: [ImageElement], images _: any SaveImageReading) -> ImageElement? {
         elements.first
     }
 }
 
 /// 権限を常に authorized として返し、保存は常に成功するモック
 private struct StubPhotoLibraryWriter: PhotoLibraryWriting {
-    func authorizationStatus(for accessLevel: PHAccessLevel) -> PHAuthorizationStatus {
+    func authorizationStatus(for _: PHAccessLevel) -> PHAuthorizationStatus {
         .authorized
     }
 
-    func requestAuthorization(for accessLevel: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
+    func requestAuthorization(for _: PHAccessLevel, handler: @escaping @Sendable (PHAuthorizationStatus) -> Void) {
         handler(.authorized)
     }
 
-    func performSave(of image: UIImage, format: SaveImageFormat) async throws {
+    func performSave(of _: UIImage, format _: SaveImageFormat) async throws {
         // 何もしない（テスト用）
     }
 }
@@ -91,11 +91,10 @@ private final class CapturingPhotoLibraryWriter: @unchecked Sendable, PhotoLibra
 
 /// 合成保存異常系の回帰テスト
 final class SaveCoordinatorRegressionTests: XCTestCase {
-
     /// 単画像かつ見た目追加なしなら通常保存が選ばれること
-    func testResolveMode_SinglePlainImage_ReturnsIndividual() {
+    func testResolveMode_SinglePlainImage_ReturnsIndividual() throws {
         let policy = SaveImagePolicy()
-        let imageElement = ImageElementFactory().makeElement(imageData: makeSolidImage(color: .white).pngData()!, importOrder: 0)
+        let imageElement = try ImageElementFactory().makeElement(imageData: XCTUnwrap(makeSolidImage(color: .white).pngData()), importOrder: 0)
 
         let mode = policy.resolveMode(elements: [imageElement])
 
@@ -105,9 +104,9 @@ final class SaveCoordinatorRegressionTests: XCTestCase {
     }
 
     /// 単画像でもフレーム付きなら合成保存が選ばれること
-    func testResolveMode_SingleFramedImage_ReturnsComposite() {
+    func testResolveMode_SingleFramedImage_ReturnsComposite() throws {
         let policy = SaveImagePolicy()
-        let imageElement = ImageElementFactory().makeElement(imageData: makeSolidImage(color: .white).pngData()!, importOrder: 0)
+        let imageElement = try ImageElementFactory().makeElement(imageData: XCTUnwrap(makeSolidImage(color: .white).pngData()), importOrder: 0)
         imageElement.showFrame = true
         imageElement.frameWidth = 8
         imageElement.frameStyle = .simple
@@ -121,9 +120,9 @@ final class SaveCoordinatorRegressionTests: XCTestCase {
     }
 
     /// 画像1枚でもテキストを追加すると composite 保存へ切り替わること
-    func testResolveMode_SingleImageWithText_ReturnsComposite() {
+    func testResolveMode_SingleImageWithText_ReturnsComposite() throws {
         let policy = SaveImagePolicy()
-        let imageElement = ImageElementFactory().makeElement(imageData: makeSolidImage(color: .white).pngData()!, importOrder: 0)
+        let imageElement = try ImageElementFactory().makeElement(imageData: XCTUnwrap(makeSolidImage(color: .white).pngData()), importOrder: 0)
         let textElement = TextElement(text: "T", fontName: "HelveticaNeue", fontSize: 20, textColor: .black)
         textElement.position = CGPoint(x: 10, y: 10)
         textElement.size = CGSize(width: 40, height: 20)
@@ -155,7 +154,7 @@ final class SaveCoordinatorRegressionTests: XCTestCase {
         }
 
         waitForExpectations(timeout: 5)
-        guard case .failure(let failure)? = result else {
+        guard case let .failure(failure)? = result else {
             return XCTFail("合成失敗時は failure であるべき")
         }
         XCTAssertEqual(failure, .compositeGenerationFailed, "合成失敗時は compositeGenerationFailed であるべき")

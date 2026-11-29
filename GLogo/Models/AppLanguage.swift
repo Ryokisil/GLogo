@@ -25,14 +25,14 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
 
     /// 表示用の言語名
-    
+
     /// `.system` はローカライズキーを解決し、
     /// 個別言語は常にその言語の自称表記で返します。
     var displayName: String {
         switch self {
-        case .system:  return String(localized: "settings.language.system")
-        case .english: return "English"
-        case .japanese: return "日本語"
+        case .system: String(localized: "settings.language.system")
+        case .english: "English"
+        case .japanese: "日本語"
         }
     }
 
@@ -40,7 +40,7 @@ enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     static let storageKey = "appLanguage"
 
     /// 選択に応じた `Locale` を返す
-    
+
     /// - `.system`: iOS がアプリに適用した言語を使用
     /// - `.english` / `.japanese`: 指定言語の Locale を直接返す
     var resolvedLocale: Locale {

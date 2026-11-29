@@ -57,9 +57,9 @@ extension ImageProcessingService {
     }
 }
 
+@MainActor
 extension SaveProjectSnapshot {
     /// 第26回で足した背景画像の取得先に、アプリと同じ実装を補う（受付での取得の回数と時点は変えない）。
-    @MainActor
     convenience init(project: LogoProject, renderSessions: any ImageRenderSessionReading) {
         self.init(
             project: project, renderSessions: renderSessions,

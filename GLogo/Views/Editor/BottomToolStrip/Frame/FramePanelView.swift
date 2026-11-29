@@ -20,22 +20,22 @@ private enum FrameStyleCategory: String, CaseIterable, Identifiable {
     var title: LocalizedStringKey {
         switch self {
         case .classic:
-            return "frame.category.classic"
+            "frame.category.classic"
         case .print:
-            return "frame.category.print"
+            "frame.category.print"
         case .expressive:
-            return "frame.category.expressive"
+            "frame.category.expressive"
         }
     }
 
     var styles: [ImageFrameStyle] {
         switch self {
         case .classic:
-            return [.simple, .double, .cornerAccent]
+            [.simple, .double, .cornerAccent]
         case .print:
-            return [.polaroid, .film, .stamp]
+            [.polaroid, .film, .stamp]
         case .expressive:
-            return [.neon, .badge]
+            [.neon, .badge]
         }
     }
 }
@@ -44,23 +44,23 @@ private extension ImageFrameStyle {
     var titleKey: LocalizedStringKey {
         switch self {
         case .simple:
-            return "frame.style.simple"
+            "frame.style.simple"
         case .double:
-            return "frame.style.double"
+            "frame.style.double"
         case .cornerAccent:
-            return "frame.style.cornerAccent"
+            "frame.style.cornerAccent"
         case .polaroid:
-            return "frame.style.polaroid"
+            "frame.style.polaroid"
         case .film:
-            return "frame.style.film"
+            "frame.style.film"
         case .neon:
-            return "frame.style.neon"
+            "frame.style.neon"
         case .badge:
-            return "frame.style.badge"
+            "frame.style.badge"
         case .stamp:
-            return "frame.style.stamp"
+            "frame.style.stamp"
         case .softWhite, .glassWhite, .editorialWhite:
-            return "frame.style.softOverlay"
+            "frame.style.softOverlay"
         }
     }
 }
@@ -222,7 +222,7 @@ struct FramePanelView: View {
                     get: { imageElement.frameWidth },
                     set: { viewModel.updateAdjustment(.frameWidth, value: $0) }
                 ),
-                in: 2...28,
+                in: 2 ... 28,
                 step: 0.5,
                 onEditingChanged: { isEditing in
                     if isEditing {
@@ -270,7 +270,7 @@ struct FramePanelView: View {
                         get: { imageElement.frameColor.cgColor.alpha },
                         set: { viewModel.previewFrameColor(imageElement.frameColor.withAlphaComponent($0)) }
                     ),
-                    in: 0.08...1.0,
+                    in: 0.08 ... 1.0,
                     step: 0.01,
                     onEditingChanged: { isEditing in
                         if isEditing {
@@ -347,7 +347,7 @@ struct FramePanelView: View {
                         get: { imageElement.cornerRadius },
                         set: { viewModel.updateAdjustment(.cornerRadius, value: $0) }
                     ),
-                    in: 4...80,
+                    in: 4 ... 80,
                     step: 1,
                     onEditingChanged: { isEditing in
                         if isEditing {
@@ -441,7 +441,7 @@ private struct FrameStylePreview: View {
                     .fill(Color.white.opacity(0.16))
                     .frame(width: 40, height: 24)
                 HStack(spacing: 4) {
-                    ForEach(0..<4, id: \.self) { _ in
+                    ForEach(0 ..< 4, id: \.self) { _ in
                         RoundedRectangle(cornerRadius: 2)
                             .fill(Color.white.opacity(0.78))
                             .frame(width: 5, height: 3)
@@ -449,7 +449,7 @@ private struct FrameStylePreview: View {
                 }
                 .offset(y: -15)
                 HStack(spacing: 4) {
-                    ForEach(0..<4, id: \.self) { _ in
+                    ForEach(0 ..< 4, id: \.self) { _ in
                         RoundedRectangle(cornerRadius: 2)
                             .fill(Color.white.opacity(0.78))
                             .frame(width: 5, height: 3)
@@ -514,7 +514,6 @@ private struct FrameStylePreview: View {
                     .stroke(Color.white.opacity(0.35), lineWidth: 1.2)
                     .padding(14)
             }
-
         }
     }
 }
@@ -556,35 +555,35 @@ private struct RoughFrameShape: Shape {
         func offset(_ progress: CGFloat, seed: CGFloat) -> CGFloat {
             1.6 * (
                 sin(progress * 7.2 + seed) * 0.58 +
-                sin(progress * 13.1 + seed * 1.7) * 0.42
+                    sin(progress * 13.1 + seed * 1.7) * 0.42
             )
         }
 
         var path = Path()
         path.move(to: CGPoint(x: rect.minX, y: rect.minY + offset(0, seed: 0.4)))
 
-        for index in 1...horizontalSteps {
+        for index in 1 ... horizontalSteps {
             let progress = CGFloat(index) / CGFloat(horizontalSteps)
             path.addLine(to: CGPoint(
                 x: rect.minX + rect.width * progress,
                 y: rect.minY + offset(progress, seed: 0.4)
             ))
         }
-        for index in 1...verticalSteps {
+        for index in 1 ... verticalSteps {
             let progress = CGFloat(index) / CGFloat(verticalSteps)
             path.addLine(to: CGPoint(
                 x: rect.maxX + offset(progress, seed: 1.3),
                 y: rect.minY + rect.height * progress
             ))
         }
-        for index in 1...horizontalSteps {
+        for index in 1 ... horizontalSteps {
             let progress = CGFloat(index) / CGFloat(horizontalSteps)
             path.addLine(to: CGPoint(
                 x: rect.maxX - rect.width * progress,
                 y: rect.maxY + offset(progress, seed: 2.1)
             ))
         }
-        for index in 1...verticalSteps {
+        for index in 1 ... verticalSteps {
             let progress = CGFloat(index) / CGFloat(verticalSteps)
             path.addLine(to: CGPoint(
                 x: rect.minX + offset(progress, seed: 2.9),

@@ -6,13 +6,12 @@
 //  画像の高画質化を1回だけに制限する仕様が、履歴操作とガード条件で崩れないことを検証する結合テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 /// 高画質化の再実行制限を検証する結合テスト
 final class ImageUpscaleRestrictionIntegrationTests: XCTestCase {
-
     /// 高画質化適用後にUndo/Redoで適用済み状態が復元されることを検証
     @MainActor
     func testApplyUpscaledImageResult_UndoRedo_RestoresUpscaleRestriction() throws {

@@ -43,7 +43,7 @@ struct ImageShowFrameChangedEvent: ImageAppearanceEvent {
     let newValue: Bool
 
     var description: String {
-        return "画像のフレーム表示を\(newValue ? "有効" : "無効")にしました"
+        "画像のフレーム表示を\(newValue ? "有効" : "無効")にしました"
     }
 
     func apply(to project: LogoProject) {
@@ -66,7 +66,7 @@ struct ImageFrameColorChangedEvent: ImageAppearanceEvent {
     let newColor: UIColor
 
     var description: String {
-        return "画像のフレーム色を変更しました"
+        "画像のフレーム色を変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -89,7 +89,7 @@ struct ImageFrameWidthChangedEvent: ImageAppearanceEvent {
     let newWidth: CGFloat
 
     var description: String {
-        return "画像のフレーム太さを変更しました"
+        "画像のフレーム太さを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -112,7 +112,7 @@ struct ImageFrameStyleChangedEvent: ImageAppearanceEvent {
     let newStyle: ImageFrameStyle
 
     var description: String {
-        return "画像のフレームスタイルを変更しました"
+        "画像のフレームスタイルを変更しました"
     }
 
     func apply(to project: LogoProject) {
@@ -139,7 +139,7 @@ struct ImageFrameAppearanceChangedEvent: ImageAppearanceEvent {
     let newFrameColor: RGBAColorSnapshot
 
     var description: String {
-        return "画像のフレーム見た目を変更しました"
+        "画像のフレーム見た目を変更しました"
     }
 
     init(
@@ -187,9 +187,9 @@ struct ImageRoundedCornersChangedEvent: ImageAppearanceEvent {
 
     var description: String {
         if wasRounded != isRounded {
-            return "画像の角丸を\(isRounded ? "有効" : "無効")にしました"
+            "画像の角丸を\(isRounded ? "有効" : "無効")にしました"
         } else {
-            return "画像の角丸半径を変更しました"
+            "画像の角丸半径を変更しました"
         }
     }
 

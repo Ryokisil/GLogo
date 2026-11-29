@@ -6,12 +6,11 @@
 //  写真保存用の画像選択ロジック（最高解像度選択）の単体テスト。
 //
 
-import XCTest
 import UIKit
+import XCTest
 @testable import GLogo
 
 final class PhotoLibrarySelectionTests: XCTestCase {
-
     func testSelectHighestResolutionImageElement_prefersLargestPixelCount() {
         // 低・中・高解像度の画像データを用意
         let lowResElement = ImageElementFactory().makeElement(imageData: makeImage(size: CGSize(width: 200, height: 200)))

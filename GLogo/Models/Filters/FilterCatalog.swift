@@ -12,7 +12,6 @@ import UIKit
 
 /// フィルターカタログ
 enum FilterCatalog {
-
     // MARK: - カテゴリ一覧
 
     /// 利用可能なカテゴリ一覧
