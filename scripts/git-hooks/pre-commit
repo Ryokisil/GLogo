@@ -1,29 +1,46 @@
-#!/bin/sh
+#!/bin/bash
 # コミットの前に、ステージした Swift ファイルが SwiftFormat の規則（.swiftformat）に合っているかを確かめる。
 # 作業ツリーではなく、コミットに入る内容（インデックス）を確かめる（一時インデックスや read-tree でのコミットにも対応する）。
 #
 # 有効にする:   git config core.hooksPath scripts/git-hooks
 # 一度だけ飛ばす: git commit --no-verify
+#
+# macOS 標準の bash 3.2 で動くように書く（連想配列・mapfile は使わない）。
 
 if ! command -v swiftformat >/dev/null 2>&1; then
     echo "pre-commit: swiftformat が見つかりません（brew install swiftformat）。確かめられないため、コミットを止めます。" >&2
     exit 1
 fi
 
-# 対象は lint のコマンドと同じ3つのフォルダ。git の pathspec の * は / もまたぐため、下の階層も含む。
-failed=$(
-    git diff --cached --name-only --diff-filter=ACMR -- 'GLogo/*.swift' 'GLogoTests/*.swift' 'GLogoUITests/*.swift' |
-        while IFS= read -r file; do
-            # --stdin-path を渡すと、そのパスから .swiftformat を探す
-            if ! git show ":$file" | swiftformat stdin --lint --stdin-path "$file" --quiet >/dev/null 2>&1; then
-                echo "$file"
-            fi
-        done
-)
+list=$(mktemp "${TMPDIR:-/tmp}/glogo-pre-commit-list.XXXXXX") || exit 1
+blob=$(mktemp "${TMPDIR:-/tmp}/glogo-pre-commit-blob.XXXXXX") || exit 1
+trap 'rm -f "$list" "$blob"' EXIT
 
-if [ -n "$failed" ]; then
-    echo "pre-commit: SwiftFormat の規則に合わないファイルがあります。" >&2
-    echo "$failed" | sed 's/^/  /' >&2
+# 対象は lint のコマンドと同じ3つのフォルダ。git の pathspec の * は / もまたぐため、下の階層も含む。
+# 日本語などのファイル名は、-z なしだと引用・エスケープされて出るため、NUL 区切りで受け取る。
+if ! git diff --cached --name-only -z --diff-filter=ACMR -- 'GLogo/*.swift' 'GLogoTests/*.swift' 'GLogoUITests/*.swift' > "$list"; then
+    echo "pre-commit: ステージしたファイルの一覧を取れません。コミットを止めます。" >&2
+    exit 1
+fi
+
+failed=0
+while IFS= read -r -d '' file; do
+    # インデックスから取り出せなければ、確かめられないので止める（空の入力を SwiftFormat は合格とするため）
+    if ! git cat-file blob ":$file" > "$blob" 2>/dev/null; then
+        # ${file} と書く（bash 3.2 は、直後の全角の括弧のバイトを変数名の続きとして読むことがある）
+        echo "  ${file}（インデックスから取り出せない）" >&2
+        failed=1
+        continue
+    fi
+    # --stdin-path を渡すと、そのパスから .swiftformat を探す
+    if ! swiftformat stdin --lint --stdin-path "$file" --quiet < "$blob" >/dev/null 2>&1; then
+        echo "  ${file}" >&2
+        failed=1
+    fi
+done < "$list"
+
+if [ "$failed" -ne 0 ]; then
+    echo "pre-commit: 上のファイルが SwiftFormat の規則に合わないか、確かめられません。" >&2
     echo "直すには、swiftformat GLogo/ GLogoTests/ GLogoUITests/ を実行してから、もう一度 git add してください。" >&2
     exit 1
 fi
