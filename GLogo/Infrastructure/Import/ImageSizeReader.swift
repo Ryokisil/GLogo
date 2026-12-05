@@ -3,7 +3,7 @@
 import UIKit
 
 /// `UIImage` のデコードで寸法を読み取る。デコードした画像は保持しない。
-struct ImageInitializationLoader: ImageInitializationLoading {
+struct ImageSizeReader: ImageSizeReading {
     func imageSize(imageData: Data) -> CGSize? {
         UIImage(data: imageData)?.size
     }

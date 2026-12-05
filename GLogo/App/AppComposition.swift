@@ -89,7 +89,7 @@ enum AppComposition {
     /// 画像要素の生成。描画サービスは要素間でキャッシュを共有するため、共有インスタンスを渡す。
     static func makeElementFactory() -> ImageElementFactory {
         ImageElementFactory(
-            loader: ImageInitializationLoader(),
+            sizeReader: ImageSizeReader(),
             sourceResolver: makeImageSourceResolver(),
             previewService: previewService
         )

@@ -80,8 +80,8 @@ extension ImageElementFactory {
         self = Self.live()
     }
 
-    init(loader: any ImageInitializationLoading) {
-        self = Self.live(loader: loader)
+    init(sizeReader: any ImageSizeReading) {
+        self = Self.live(sizeReader: sizeReader)
     }
 
     init(sourceResolver: any ImageSourceResolving) {
@@ -98,12 +98,12 @@ extension ImageElementFactory {
 
     /// 指定しなかった依存は、Composition Root と同じ実装にする。
     private static func live(
-        loader: (any ImageInitializationLoading)? = nil,
+        sizeReader: (any ImageSizeReading)? = nil,
         sourceResolver: (any ImageSourceResolving)? = nil,
         previewService: (any ImagePreviewing)? = nil
     ) -> ImageElementFactory {
         ImageElementFactory(
-            loader: loader ?? ImageInitializationLoader(),
+            sizeReader: sizeReader ?? ImageSizeReader(),
             sourceResolver: sourceResolver ?? AppComposition.makeImageSourceResolver(),
             previewService: previewService ?? ImagePreviewService.shared
         )
