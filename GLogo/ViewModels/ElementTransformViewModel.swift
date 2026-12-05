@@ -18,6 +18,9 @@ final class ElementTransformViewModel: ObservableObject {
     private var moveSegmentStart: CGPoint?
     private var gestureBaseSize: CGSize?
     private var gestureBaseRotation: CGFloat?
+    /// ピンチ・回転の認識器が、この操作で最初に届けた値（起点）。要素には、ここからの比・差だけを反映する。
+    private var gestureStartScale: CGFloat?
+    private var gestureStartRotation: CGFloat?
     /// しきい値を超える変化が届き、まだ終了していない種類。画像の操作中描画の切り替えに使う。
     private var activeGestureKinds = Set<ElementGestureTransformKind>()
     /// 変化の通知が届き（しきい値未満を含む）、まだ終了していない種類。すべて終わった時点で履歴を確定する。
@@ -94,7 +97,10 @@ final class ElementTransformViewModel: ObservableObject {
     /// 最初にしきい値を超える変化が届いた時点から、通知が届いた種類がすべて終了するまでを1回の操作とし、履歴1件にまとめる。
     /// 指の本数は見ていない。SwiftUI のピンチ・回転は最後の指を離すまで続き、1本目のドラッグ中に2本目の指を置くと、
     /// ドラッグは終了通知なしで2本目の指を追い直す（どちらも1回の操作に含まれる）。
+    /// ピンチ・回転は、その操作で最初に届いた値を起点にし、起点からの比・差だけを反映する（最初の値では要素を動かさない）。
     /// - Parameters:
+    ///   - scale: 指を置いた時点からの倍率（認識器の値そのもの）
+    ///   - rotation: 指を置いた時点からの角度（ラジアン。認識器の値そのもの）
     ///   - moveStart: 移動の区間の始点。変わったらやり直しとみなし、現在の位置から続ける。省略時はやり直しを検出しない
     func applyGestureTransform(
         kind: ElementGestureTransformKind,
@@ -126,6 +132,12 @@ final class ElementTransformViewModel: ObservableObject {
         if kind == .move, let moveStart {
             restartMoveIfNeeded(from: moveStart, element: element)
         }
+        // ピンチ・回転の認識器は、指が少し動いてから最初の値を出し、その値にはそれまでの変化がまとめて入っている
+        // （シミュレーターでピンチ 1.5% 前後・回転 1 度前後）。そのまま反映すると始めに1回で飛ぶため、最初の値を起点にする。
+        if kind == .magnify, gestureStartScale == nil, let scale, scale > 0 { gestureStartScale = scale }
+        if kind == .rotate, gestureStartRotation == nil, let rotation { gestureStartRotation = rotation }
+        let relativeScale = scale.flatMap { value in gestureStartScale.map { value / $0 } }
+        let relativeRotation = rotation.flatMap { value in gestureStartRotation.map { value - $0 } }
 
         let hasMeaningfulInput: Bool = {
             switch kind {
@@ -133,16 +145,17 @@ final class ElementTransformViewModel: ObservableObject {
                 guard let translation else { return false }
                 return abs(translation.width) > 0.5 || abs(translation.height) > 0.5
             case .magnify:
-                guard let scale else { return false }
-                return abs(scale - 1.0) > 0.001
+                guard let relativeScale else { return false }
+                return abs(relativeScale - 1.0) > 0.001
             case .rotate:
-                guard let rotation else { return false }
-                return abs(rotation) > 0.001
+                guard let relativeRotation else { return false }
+                return abs(relativeRotation) > 0.001
             }
         }()
 
-        // ジェスチャー中で入力が実質ゼロなら無視（選択タップ時の副作用を抑制）
-        guard hasMeaningfulInput else { return }
+        // しきい値は、その種類の変形を始めるときだけ使う（選択のタップや、ピンチ・回転の最初の値で変形を始めない）。
+        // 始めたあとは、起点に戻した入力（倍率1・角度差0・移動量0）も反映し、戻した位置で止められるようにする。
+        guard hasMeaningfulInput || activeGestureKinds.contains(kind) else { return }
 
         if gestureSession == nil {
             gestureSession = GestureTransformSession(elementId: element.id, start: ElementTransformState(element))
@@ -163,14 +176,14 @@ final class ElementTransformViewModel: ObservableObject {
 
         case .magnify:
             if gestureBaseSize == nil { gestureBaseSize = element.size }
-            guard let baseSize = gestureBaseSize, let scale else { return }
-            let clampedScale = max(scale, 0.01) // 極端な縮小を防止
+            guard let baseSize = gestureBaseSize, let relativeScale else { return }
+            let clampedScale = max(relativeScale, 0.01) // 極端な縮小を防止
             element.size = CGSize(width: baseSize.width * clampedScale, height: baseSize.height * clampedScale)
 
         case .rotate:
             if gestureBaseRotation == nil { gestureBaseRotation = element.rotation }
-            guard let baseRot = gestureBaseRotation, let deltaRot = rotation else { return }
-            element.rotation = baseRot + deltaRot
+            guard let baseRot = gestureBaseRotation, let relativeRotation else { return }
+            element.rotation = baseRot + relativeRotation
         }
 
         publishPreview(element)
@@ -223,6 +236,8 @@ final class ElementTransformViewModel: ObservableObject {
         moveSegmentStart = nil
         gestureBaseSize = nil
         gestureBaseRotation = nil
+        gestureStartScale = nil
+        gestureStartRotation = nil
         activeGestureKinds.removeAll()
         ongoingGestureKinds.removeAll()
     }
@@ -235,8 +250,10 @@ final class ElementTransformViewModel: ObservableObject {
             moveSegmentStart = nil
         case .magnify:
             gestureBaseSize = nil
+            gestureStartScale = nil
         case .rotate:
             gestureBaseRotation = nil
+            gestureStartRotation = nil
         }
     }
 }

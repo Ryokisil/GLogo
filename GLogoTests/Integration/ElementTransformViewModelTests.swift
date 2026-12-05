@@ -14,7 +14,9 @@ final class ElementTransformViewModelTests: XCTestCase {
         let editor = EditorViewModel(project: project)
         editor.selectElement(image)
         let transform = editor.transform
+        startRotate(transform)
         transform.applyGestureTransform(kind: .rotate, translation: nil, scale: nil, rotation: 0.3, ended: false)
+        startMagnify(transform)
         transform.applyGestureTransform(kind: .magnify, translation: nil, scale: 1.5, rotation: nil, ended: false)
         transform.applyGestureTransform(kind: .magnify, translation: nil, scale: nil, rotation: nil, ended: true)
         let fullQualityMarker = makeImage()
@@ -40,6 +42,7 @@ final class ElementTransformViewModelTests: XCTestCase {
         let transform = editor.transform
         var historyCountAtSave: Int?
         saver.onSave = { [weak editor] in historyCountAtSave = editor?.getHistoryDescriptions().count }
+        startRotate(transform)
         transform.applyGestureTransform(kind: .rotate, translation: nil, scale: nil, rotation: 0.3, ended: false)
         editor.saveToPhotoLibrary { _ in }
         // 保存入力を受け取る前に、未確定の回転を1件にする。
@@ -67,6 +70,7 @@ final class ElementTransformViewModelTests: XCTestCase {
         XCTAssertEqual(image.position, .zero, "保存中に始まった操作も、終わるまで適用しない")
         transform.applyGestureTransform(kind: .move, translation: nil, scale: nil, rotation: nil, ended: true)
         // 古い操作がすべて終わった後の新しい操作は受け付ける。
+        startRotate(transform)
         transform.applyGestureTransform(kind: .rotate, translation: nil, scale: nil, rotation: 0.2, ended: false)
         XCTAssertEqual(image.rotation, 0.5, accuracy: 0.0001, "保存前の累積基準を再利用しない")
         transform.applyGestureTransform(kind: .rotate, translation: nil, scale: nil, rotation: nil, ended: true)
@@ -86,6 +90,7 @@ final class ElementTransformViewModelTests: XCTestCase {
         let editor = EditorViewModel(project: project)
         editor.selectElement(first)
         // 選択中の画像は、ジェスチャーのあいだ操作中の描画になる。
+        startRotate(editor.transform)
         editor.transform.applyGestureTransform(kind: .rotate, translation: nil, scale: nil, rotation: 0.3, ended: false)
         let marker = makeImage()
         editor.sessionStore.storeRenderedImage(marker, of: first)
@@ -108,6 +113,7 @@ final class ElementTransformViewModelTests: XCTestCase {
         RunLoop.main.run(until: Date().addingTimeInterval(0.01))
         editor.selectElement(second)
         editor.selectElement(first)
+        startRotate(panel.transform)
         panel.transform.applyGestureTransform(kind: .rotate, translation: nil, scale: nil, rotation: 0.3, ended: false)
         // 親の非同期選択購読が、子の同期選択・操作開始より後に届く順序を再現する。
         RunLoop.main.run(until: Date().addingTimeInterval(0.01))
@@ -145,6 +151,142 @@ final class ElementTransformViewModelTests: XCTestCase {
         withExtendedLifetime(observation) {}
     }
 
+    // MARK: - ジェスチャーの始まり
+
+    // ピンチ・回転の認識器は、指が少し動いてから最初の値を出し、その値にはそれまでの変化がまとめて入っている
+    // （シミュレーターでピンチ 1.5% 前後・回転 1 度前後を観測）。最初の値では要素を動かさず、そこからの変化だけを反映する。
+
+    /// ピンチの最初の値では大きさを変えず、そこからの比だけを反映する（始めに1回で飛ばない）
+    @MainActor
+    func test_magnifyStart_doesNotJump() {
+        let (editor, shape) = makeEditorWithSelectedShape()
+        let transform = editor.transform
+        magnify(transform, 1.015)
+        XCTAssertEqual(shape.size, CGSize(width: 100, height: 80), "最初の値では大きさを変えない")
+        magnify(transform, 1.015 * 1.2)
+        XCTAssertEqual(shape.size.width, 120, accuracy: 0.0001, "最初の値からの比（1.2倍）だけを反映する")
+        XCTAssertEqual(shape.size.height, 96, accuracy: 0.0001)
+        end(transform, .magnify)
+        XCTAssertEqual(editor.getHistoryDescriptions().count, 1)
+        editor.undo()
+        XCTAssertEqual(shape.size, CGSize(width: 100, height: 80), "Undo で操作前の大きさに戻る")
+    }
+
+    /// 回転の最初の値では角度を変えず、そこからの差だけを反映する
+    @MainActor
+    func test_rotateStart_doesNotJump() {
+        let (editor, shape) = makeEditorWithSelectedShape()
+        let transform = editor.transform
+        rotate(transform, 0.02)
+        XCTAssertEqual(shape.rotation, 0.2, accuracy: 0.0001, "最初の値では角度を変えない")
+        rotate(transform, 0.32)
+        XCTAssertEqual(shape.rotation, 0.5, accuracy: 0.0001, "最初の値からの差（0.3）だけを反映する")
+        end(transform, .rotate)
+        editor.undo()
+        XCTAssertEqual(shape.rotation, 0.2, accuracy: 0.0001)
+    }
+
+    /// 指を離してやり直した次の操作も、前の操作の起点を持ち越さず、自分の最初の値を起点にする
+    @MainActor
+    func test_nextGesture_startsFromOwnFirstValue() {
+        let (editor, shape) = makeEditorWithSelectedShape()
+        let transform = editor.transform
+        magnify(transform, 1.015)
+        magnify(transform, 1.015 * 1.2)
+        end(transform, .magnify)
+        rotate(transform, 0.02)
+        rotate(transform, 0.32)
+        end(transform, .rotate)
+
+        // 値を大きく変えて、前の起点（1.015・0.02）が残っていれば、最初の値で動いてしまうようにする
+        magnify(transform, 1.3)
+        XCTAssertEqual(shape.size.width, 120, accuracy: 0.0001, "次の操作の最初の値でも大きさを変えない")
+        magnify(transform, 1.3 * 1.5)
+        XCTAssertEqual(shape.size.width, 180, accuracy: 0.0001)
+        XCTAssertEqual(shape.size.height, 144, accuracy: 0.0001)
+        end(transform, .magnify)
+        rotate(transform, 0.4)
+        XCTAssertEqual(shape.rotation, 0.5, accuracy: 0.0001, "次の操作の最初の値でも角度を変えない")
+        rotate(transform, 0.6)
+        XCTAssertEqual(shape.rotation, 0.7, accuracy: 0.0001)
+        end(transform, .rotate)
+        XCTAssertEqual(editor.getHistoryDescriptions().count, 4, "操作ごとに1件")
+    }
+
+    /// 選択の切り替えで古い操作を無視したあと、新しい操作は自分の最初の値を起点にする
+    @MainActor
+    func test_gestureAfterInterruption_startsFromOwnFirstValue() {
+        let (editor, first, second) = makeEditorWithTwoShapes()
+        let transform = editor.transform
+        magnify(transform, 1.015)
+        magnify(transform, 1.015 * 1.2)
+        rotate(transform, 0.02)
+        rotate(transform, 0.32)
+        editor.selectElement(second)
+        magnify(transform, 1.4)
+        rotate(transform, 0.5)
+        end(transform, .magnify)
+        end(transform, .rotate)
+        XCTAssertEqual(first.size.width, 120, accuracy: 0.0001, "切り替えの時点の値で確定する")
+        XCTAssertEqual(second.size, CGSize(width: 60, height: 60), "古い操作の続きは適用しない")
+
+        magnify(transform, 1.1)
+        XCTAssertEqual(second.size, CGSize(width: 60, height: 60), "新しい操作の最初の値では大きさを変えない")
+        magnify(transform, 1.1 * 1.5)
+        XCTAssertEqual(second.size.width, 90, accuracy: 0.0001)
+        rotate(transform, 0.05)
+        XCTAssertEqual(second.rotation, 0, accuracy: 0.0001, "新しい操作の最初の値では角度を変えない")
+        rotate(transform, 0.35)
+        XCTAssertEqual(second.rotation, 0.3, accuracy: 0.0001)
+    }
+
+    // しきい値は、その種類の変形を始めるときだけ使う。始めたあとは、起点に戻した入力（倍率1・角度差0・移動量0）も反映する。
+
+    /// ピンチで広げてから起点に戻して離すと、元の大きさに戻り、履歴は増えない
+    @MainActor
+    func test_magnify_returnToStart_restoresSize() {
+        let (editor, shape) = makeEditorWithSelectedShape()
+        let transform = editor.transform
+        magnify(transform, 1.015)
+        magnify(transform, 1.015 * 1.2)
+        XCTAssertEqual(shape.size.width, 120, accuracy: 0.0001)
+        magnify(transform, 1.015)
+        XCTAssertEqual(shape.size, CGSize(width: 100, height: 80), "起点に戻した入力も反映する")
+        end(transform, .magnify)
+        XCTAssertTrue(editor.getHistoryDescriptions().isEmpty, "元に戻った操作は履歴に積まない")
+        XCTAssertFalse(editor.canUndo)
+    }
+
+    /// 回転してから起点に戻して離すと、元の角度に戻り、履歴は増えない
+    @MainActor
+    func test_rotate_returnToStart_restoresRotation() {
+        let (editor, shape) = makeEditorWithSelectedShape()
+        let transform = editor.transform
+        rotate(transform, 0.02)
+        rotate(transform, 0.32)
+        XCTAssertEqual(shape.rotation, 0.5, accuracy: 0.0001)
+        rotate(transform, 0.02)
+        XCTAssertEqual(shape.rotation, 0.2, accuracy: 0.0001, "起点に戻した入力も反映する")
+        end(transform, .rotate)
+        XCTAssertTrue(editor.getHistoryDescriptions().isEmpty, "元に戻った操作は履歴に積まない")
+        XCTAssertFalse(editor.canUndo)
+    }
+
+    /// ドラッグで動かしてから指を最初の位置に戻して離すと、元の位置に戻り、履歴は増えない
+    @MainActor
+    func test_move_returnToStart_restoresPosition() {
+        let (editor, shape) = makeEditorWithSelectedShape()
+        let transform = editor.transform
+        move(transform, 0, 0)
+        move(transform, 30, 40)
+        XCTAssertEqual(shape.position, CGPoint(x: 40, y: 60))
+        move(transform, 0, 0)
+        XCTAssertEqual(shape.position, CGPoint(x: 10, y: 20), "最初の位置に戻した入力も反映する")
+        end(transform, .move)
+        XCTAssertTrue(editor.getHistoryDescriptions().isEmpty, "元に戻った操作は履歴に積まない")
+        XCTAssertFalse(editor.canUndo)
+    }
+
     // MARK: - ジェスチャーの履歴
 
     @MainActor
@@ -171,7 +313,9 @@ final class ElementTransformViewModelTests: XCTestCase {
         let (editor, shape) = makeEditorWithSelectedShape()
         let transform = editor.transform
         // 2本指のピンチと回転は交互に届き、最後の指を離すまで続く。
+        startMagnify(transform)
         magnify(transform, 1.5)
+        startRotate(transform)
         rotate(transform, 0.3)
         magnify(transform, 1.6)
         end(transform, .rotate)
@@ -319,6 +463,7 @@ final class ElementTransformViewModelTests: XCTestCase {
     func test_resetRotation_blockedWhilePending() {
         let (editor, shape) = makeEditorWithSelectedShape()
         let transform = editor.transform
+        startRotate(transform)
         rotate(transform, 0.3)
         // 操作中に2本目の指のタップでダブルタップが発火しても、操作中の要素は変えない。
         transform.resetRotation()
@@ -515,6 +660,7 @@ final class ElementTransformViewModelTests: XCTestCase {
         project.addElement(image)
         let editor = EditorViewModel(project: project)
         editor.selectElement(image)
+        startRotate(editor.transform)
         editor.transform.applyGestureTransform(kind: .rotate, translation: nil, scale: nil, rotation: 0.3, ended: false)
         let marker = makeImage()
         editor.sessionStore.storeRenderedImage(marker, of: image)
@@ -634,6 +780,19 @@ final class ElementTransformViewModelTests: XCTestCase {
     @MainActor
     private func rotate(_ transform: ElementTransformViewModel, _ rotation: CGFloat) {
         transform.applyGestureTransform(kind: .rotate, translation: nil, scale: nil, rotation: rotation, ended: false)
+    }
+
+    /// 認識器が操作の最初に届ける値（起点）。続く値は、ここからの比として反映される。
+    /// 倍率 1 を起点にすると、続く値がそのまま「操作前からの倍率」になる。
+    @MainActor
+    private func startMagnify(_ transform: ElementTransformViewModel) {
+        magnify(transform, 1)
+    }
+
+    /// 回転の起点。角度 0 を起点にすると、続く値がそのまま「操作前からの角度」になる。
+    @MainActor
+    private func startRotate(_ transform: ElementTransformViewModel) {
+        rotate(transform, 0)
     }
 
     @MainActor
