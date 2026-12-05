@@ -8,6 +8,8 @@ import Foundation
 /// 失効は同じ同期の呼び出しの中で行い、タスクなどへ遅らせない（次の描画より前に古い表示画像を消すため）。
 /// 操作の最後には、解放された要素のセッションを管理役に回収させる。上限の切り捨てや Redo の履歴の破棄で要素が解放されたとき、
 /// 描画を待たずに、その操作の中でキャッシュの画像まで解放するため（切り捨て・破棄より前に回収すると、まだ解放されていない）。
+/// 適用・巻き戻しでプロジェクトから外れた画像要素（削除・追加の Undo・削除の Redo）は、履歴が持ち続けるあいだも、作り直せるキャッシュを
+/// その操作の中で手放す（2026-12-05）。外れたかは ID ではなくインスタンスで見分ける（追加・削除のイベントは同じ ID の要素をすべて外すため）。
 @MainActor
 class EditorHistory {
     /// 履歴の移動をまたぐ非同期要求を失効させる。Undo／Redo しても巻き戻さない。
@@ -46,8 +48,10 @@ class EditorHistory {
         guard let project else { return }
 
         // イベントをプロジェクトに適用
+        let imagesBefore = imageElements(in: project)
         event.apply(to: project)
         invalidateRenderCaches(event.renderInvalidationsAfterApply, in: project)
+        releaseCachesOfDetached(imagesBefore, in: project)
 
         // イベントスタックに追加
         eventStack.append(event)
@@ -72,8 +76,10 @@ class EditorHistory {
         restorationRevision &+= 1
 
         // イベントの効果を元に戻す
+        let imagesBefore = imageElements(in: project)
         lastEvent.revert(from: project)
         invalidateRenderCaches(lastEvent.renderInvalidationsAfterRevert, in: project)
+        releaseCachesOfDetached(imagesBefore, in: project)
 
         // 取り消し履歴に追加
         undoneEventStack.append(lastEvent)
@@ -91,8 +97,10 @@ class EditorHistory {
         restorationRevision &+= 1
 
         // 取り消したイベントを再適用
+        let imagesBefore = imageElements(in: project)
         lastUndoneEvent.apply(to: project)
         invalidateRenderCaches(lastUndoneEvent.renderInvalidationsAfterApply, in: project)
+        releaseCachesOfDetached(imagesBefore, in: project)
 
         // イベント履歴に追加
         eventStack.append(lastUndoneEvent)
@@ -132,6 +140,17 @@ class EditorHistory {
     /// 履歴の説明を取得（UIに表示可能）
     func getHistoryDescriptions() -> [String] {
         eventStack.map(\.description)
+    }
+
+    private func imageElements(in project: LogoProject) -> [ImageElement] {
+        project.elements.compactMap { $0 as? ImageElement }
+    }
+
+    /// 操作の前にあり、操作のあとにプロジェクトにない画像要素（インスタンスで比べる）の、作り直せるキャッシュを手放す。
+    private func releaseCachesOfDetached(_ imagesBefore: [ImageElement], in project: LogoProject) {
+        let remaining = Set(project.elements.map { ObjectIdentifier($0) })
+        let detached = imagesBefore.filter { !remaining.contains(ObjectIdentifier($0)) }
+        ImageCacheReleaseUseCase.releaseDetachedCaches(of: detached, renderSessions: renderSessions)
     }
 
     /// イベントが示す失効を、適用したプロジェクトで要素のインスタンスへ解決して、管理役に求める。

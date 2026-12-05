@@ -206,6 +206,8 @@ final class ImageRenderSessionControlRouteTests: XCTestCase {
         warm(deleted, context.spy.forwarding)
         context.editor.selectElement(deleted)
         context.editor.deleteSelectedElement()
+        // 削除で外れた要素のキャッシュは手放す（2026-12-05）。警告で元画像を確かめて範囲を決めることを見分けられるよう、載せ直す。
+        warm(deleted, context.spy.forwarding)
         context.spy.removeAllRequests()
         let reclaimsBefore = context.spy.reclaimCount
 

@@ -23,6 +23,8 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             watched = try warm(image, source: source, preview: preview, store: store)
             editor.selectElement(image)
             editor.deleteSelectedElement()
+            // 削除で外れた要素の作り直せるキャッシュは手放す（2026-12-05）。押し出しでの解放を見分けられるよう、削除のあとに載せ直す。
+            watched = try warm(image, source: source, preview: preview, store: store)
         }
 
         for index in 0 ..< 99 {
@@ -45,9 +47,11 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             let (image, source, preview) = makeImage()
             editor.addElement(image)
             watched = try warm(image, source: source, preview: preview, store: store)
+            editor.undo()
+            // 追加の Undo で外れた要素のキャッシュも手放す（2026-12-05）。Redo の履歴の破棄での解放を見分けられるよう、載せ直す。
+            watched = try warm(image, source: source, preview: preview, store: store)
         }
 
-        editor.undo()
         watched.assertAlive("Redo できる間")
         XCTAssertEqual(store.registeredSessionCount, 1, "Redo できる間")
 
@@ -67,6 +71,8 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             history.recordAndApply(ElementAddedEvent(element: image))
             watched = try warm(image, source: source, preview: preview, store: store)
             history.recordAndApply(ElementRemovedEvent(element: image, index: 0))
+            // 削除で外れた要素のキャッシュは手放す（2026-12-05）。全消去での解放を見分けられるよう、削除のあとに載せ直す。
+            watched = try warm(image, source: source, preview: preview, store: store)
         }
         watched.assertAlive("全消去の前")
         XCTAssertEqual(store.registeredSessionCount, 1)
@@ -119,8 +125,10 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
                     selection: editor.$selectedElement.eraseToAnyPublisher()
                 )
                 var watched = Watched()
+                var warmer: (FreshSource, FreshPreview)?
                 do {
                     let (image, source, preview) = makeImage()
+                    warmer = (source, preview)
                     editor.addElement(image)
                     editor.selectElement(image)
                     watched = try warm(image, source: source, preview: preview, store: editor.sessionStore)
@@ -134,6 +142,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
 
                 deleteAndOverflow(editor)
                 prepare(trigger, editor: editor)
+                try rewarm(&watched, warmer, store: editor.sessionStore)
                 watched.assertAlive("\(label)：処理中")
 
                 let finished = expectation(description: "完了: \(label)")
@@ -163,8 +172,10 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             let started = expectation(description: "描画開始: \(trigger)")
             renderer.onStart = { started.fulfill() }
             var watched = Watched()
+            var warmer: (FreshSource, FreshPreview)?
             do {
                 let (image, source, preview) = makeImage()
+                warmer = (source, preview)
                 editor.addElement(image)
                 editor.selectElement(image)
                 panels.filters.applyFilterPreset(FilterCatalog.vintageWarm)
@@ -177,6 +188,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
 
             deleteAndOverflow(editor)
             prepare(trigger, editor: editor)
+            try rewarm(&watched, warmer, store: editor.sessionStore)
             watched.assertAlive("描画中・\(trigger)")
 
             let returned = expectation(description: "描画の戻り: \(trigger)")
@@ -204,8 +216,10 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             var startedCount = 0
             renderer.onStart = { startedCount += 1 }
             var watched = Watched()
+            var warmer: (FreshSource, FreshPreview)?
             do {
                 let (image, source, preview) = makeImage()
+                warmer = (source, preview)
                 editor.addElement(image)
                 editor.selectElement(image)
                 panels.filters.applyFilterPreset(FilterCatalog.vintageWarm)
@@ -216,6 +230,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
 
             deleteAndOverflow(editor)
             prepare(trigger, editor: editor)
+            try rewarm(&watched, warmer, store: editor.sessionStore)
             watched.assertAlive("予約の期限の前・\(trigger)")
 
             // 期限は実時間で来るため、要素が解放されるまで待つ（取り消した予約は描画を始めない）。
@@ -241,10 +256,12 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             )
             let started = expectation(description: "生成開始: \(trigger)")
             var watched = Watched()
+            var warmer: (FreshSource, FreshPreview)?
             var thumbnail: Task<Void, Never>?
             var suspendedPreview: FreshPreview?
             do {
                 let (image, source, preview) = makeImage()
+                warmer = (source, preview)
                 editor.addElement(image)
                 editor.selectElement(image)
                 watched = try warm(image, source: source, preview: preview, store: editor.sessionStore)
@@ -260,6 +277,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
 
             deleteAndOverflow(editor)
             prepare(trigger, editor: editor)
+            try rewarm(&watched, warmer, store: editor.sessionStore)
             watched.assertAlive("生成中・\(trigger)")
 
             suspendedPreview?.resumeAsync()
@@ -296,8 +314,10 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
                 selection: editor.$selectedElement.eraseToAnyPublisher()
             )
             var watched = Watched()
+            var warmer: (FreshSource, FreshPreview)?
             do {
                 let (image, source, preview) = makeImage()
+                warmer = (source, preview)
                 editor.addElement(image)
                 editor.selectElement(image)
                 watched = try warm(image, source: source, preview: preview, store: editor.sessionStore)
@@ -309,6 +329,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             }
             await fulfillment(of: [started], timeout: 2)
             deleteAndOverflow(editor)
+            try rewarm(&watched, warmer, store: editor.sessionStore)
             watched.assertAlive("\(label)：処理中")
 
             await signal.postWarningAndWait(in: self)
@@ -338,8 +359,10 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
         let started = expectation(description: "描画開始")
         renderer.onStart = { started.fulfill() }
         var watched = Watched()
+        var warmer: (FreshSource, FreshPreview)?
         do {
             let (image, source, preview) = makeImage()
+            warmer = (source, preview)
             editor.addElement(image)
             editor.selectElement(image)
             panels.filters.applyFilterPreset(FilterCatalog.vintageWarm)
@@ -350,6 +373,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             watched = try warm(image, source: source, preview: preview, store: editor.sessionStore)
         }
         deleteAndOverflow(editor)
+        try rewarm(&watched, warmer, store: editor.sessionStore)
         watched.assertAlive("描画中")
 
         await signal.postWarningAndWait(in: self)
@@ -376,8 +400,10 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
         var startedCount = 0
         renderer.onStart = { startedCount += 1 }
         var watched = Watched()
+        var warmer: (FreshSource, FreshPreview)?
         do {
             let (image, source, preview) = makeImage()
+            warmer = (source, preview)
             editor.addElement(image)
             editor.selectElement(image)
             panels.filters.applyFilterPreset(FilterCatalog.vintageWarm)
@@ -385,6 +411,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
             watched = try warm(image, source: source, preview: preview, store: editor.sessionStore)
         }
         deleteAndOverflow(editor)
+        try rewarm(&watched, warmer, store: editor.sessionStore)
         watched.assertAlive("予約の期限の前")
 
         await signal.postWarningAndWait(in: self)
@@ -409,10 +436,12 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
         )
         let started = expectation(description: "生成開始")
         var watched = Watched()
+        var warmer: (FreshSource, FreshPreview)?
         var thumbnail: Task<Void, Never>?
         var suspendedPreview: FreshPreview?
         do {
             let (image, source, preview) = makeImage()
+            warmer = (source, preview)
             editor.addElement(image)
             editor.selectElement(image)
             watched = try warm(image, source: source, preview: preview, store: editor.sessionStore)
@@ -426,6 +455,7 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
         }
         await fulfillment(of: [started], timeout: 2)
         deleteAndOverflow(editor)
+        try rewarm(&watched, warmer, store: editor.sessionStore)
         watched.assertAlive("生成中")
 
         await signal.postWarningAndWait(in: self)
@@ -443,6 +473,14 @@ final class ImageRenderSessionReclamationTests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    /// 削除で外れた要素の作り直せるキャッシュは手放す（2026-12-05）。後段の回収・警告での解放を見分けられるよう、処理が持つ要素に
+    /// 4種類を載せ直す。要素はテストが強く持たない（載せ直したあとも、処理だけが持つ）。
+    private func rewarm(_ watched: inout Watched, _ warmer: (FreshSource, FreshPreview)?, store: ImageRenderSessionStore) throws {
+        let (source, preview) = try XCTUnwrap(warmer, "載せ直す取得先と描画サービス")
+        let element = try XCTUnwrap(watched.element, "載せ直す要素（処理が持つ）")
+        watched = try warm(element, source: source, preview: preview, store: store)
+    }
 
     private enum AIOperation: CaseIterable {
         case removal, blur, upscale

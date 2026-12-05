@@ -1,4 +1,4 @@
-// メモリ警告時に、要素別キャッシュと使用中の描画サービスのキャッシュを解放する。
+// メモリ警告時と、履歴の操作で要素がプロジェクトから外れたときに、作り直せる描画キャッシュを解放する。
 
 import Foundation
 
@@ -46,6 +46,22 @@ enum ImageCacheReleaseUseCase {
         // 描画サービスは、要素のキャッシュをすべて消したあとで解放する。
         for service in services {
             service.releaseMemory()
+        }
+    }
+
+    /// 履歴の操作（削除・追加の Undo・削除の Redo）でプロジェクトから外れた要素の、作り直せるキャッシュを手放す（2026-12-05）。
+    /// 範囲はメモリ警告のときのプロジェクトにない要素と同じ（`detachedScope(of:renderSessions:)`）。共有の描画サービスは解放しない
+    /// （プロジェクトにある要素も使っているため）。セッションのない要素（一度も描画していない要素）には何もしない
+    /// （手放すためにセッションを作らない）。
+    /// - Parameters:
+    ///   - elements: その操作で外れた要素。呼び出し側がインスタンスで見分ける
+    ///   - renderSessions: エディタの管理役
+    @MainActor
+    static func releaseDetachedCaches(of elements: [ImageElement], renderSessions: any ImageRenderSessionControlling) {
+        guard !elements.isEmpty else { return }
+        let registered = Set(renderSessions.registeredElements.map(ObjectIdentifier.init))
+        for image in elements where registered.contains(ObjectIdentifier(image)) {
+            renderSessions.invalidate(detachedScope(of: image, renderSessions: renderSessions), of: image)
         }
     }
 
