@@ -85,6 +85,14 @@ final class NoOpGestureIntegrationTests: XCTestCase {
         editorViewModel.selectElement(imageElement)
         waitForSelectionPropagation()
 
+        // 認識器が操作の最初に届ける値（起点）。続く値は、ここからの差として反映される
+        elementViewModel.transform.applyGestureTransform(
+            kind: .rotate,
+            translation: nil,
+            scale: nil,
+            rotation: 0,
+            ended: false
+        )
         elementViewModel.transform.applyGestureTransform(
             kind: .rotate,
             translation: nil,
@@ -93,7 +101,7 @@ final class NoOpGestureIntegrationTests: XCTestCase {
             ended: false
         )
 
-        XCTAssertEqual(imageElement.rotation, 0.25, accuracy: 0.0001, "最初の回転差分はそのまま反映されるべき")
+        XCTAssertEqual(imageElement.rotation, 0.25, accuracy: 0.0001, "起点（角度 0）からの回転差分が反映されるべき")
 
         elementViewModel.transform.applyGestureTransform(
             kind: .magnify,
@@ -150,6 +158,14 @@ final class NoOpGestureIntegrationTests: XCTestCase {
         editorViewModel.selectElement(firstElement)
         waitForSelectionPropagation()
 
+        // 認識器が操作の最初に届ける値（起点）。続く値は、ここからの差として反映される
+        elementViewModel.transform.applyGestureTransform(
+            kind: .rotate,
+            translation: nil,
+            scale: nil,
+            rotation: 0,
+            ended: false
+        )
         elementViewModel.transform.applyGestureTransform(
             kind: .rotate,
             translation: nil,
@@ -165,14 +181,17 @@ final class NoOpGestureIntegrationTests: XCTestCase {
 
         XCTAssertEqual(editorViewModel.getHistoryDescriptions().count, 1, "切り替え前の回転は前要素の履歴1件になるべき")
 
-        // 切り替え前から続く回転の通知（終了通知の前）は、次要素へ適用しない
-        elementViewModel.transform.applyGestureTransform(
-            kind: .rotate,
-            translation: nil,
-            scale: nil,
-            rotation: 0.2,
-            ended: false
-        )
+        // 切り替え前から続く回転の通知（終了通知の前）は、次要素へ適用しない。
+        // 最初の値は起点として扱われ要素を動かさないため、無視の仕組みを確かめるには2回送る
+        for rotation in [0.2, 0.4] as [CGFloat] {
+            elementViewModel.transform.applyGestureTransform(
+                kind: .rotate,
+                translation: nil,
+                scale: nil,
+                rotation: rotation,
+                ended: false
+            )
+        }
         XCTAssertEqual(secondElement.rotation, 1.0, accuracy: 0.0001, "古い操作の続きは次要素へ適用されるべきではない")
 
         elementViewModel.transform.applyGestureTransform(
@@ -181,6 +200,14 @@ final class NoOpGestureIntegrationTests: XCTestCase {
             scale: nil,
             rotation: nil,
             ended: true
+        )
+        // 認識器が操作の最初に届ける値（起点）。続く値は、ここからの差として反映される
+        elementViewModel.transform.applyGestureTransform(
+            kind: .rotate,
+            translation: nil,
+            scale: nil,
+            rotation: 0,
+            ended: false
         )
         elementViewModel.transform.applyGestureTransform(
             kind: .rotate,
