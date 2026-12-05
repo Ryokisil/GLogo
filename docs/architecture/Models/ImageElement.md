@@ -46,7 +46,7 @@ ResolverとRendererへの抽出はすでに進んでいます。さらに分離�
 | 責務 | 方針 |
 | --- | --- |
 | 画像ソースの識別、編集値、初期状態 | Modelに保持。値のスナップショット化を検討 |
-| 初期化時の読み込み・配置サイズの決定 | [ImageElementFactory](../../../GLogo/UseCases/Import/ImageElementFactory.swift)が境界 `ImageInitializationLoading` 経由で担当。`copy()` のURL読み直しは、Modelから [ImageInitializationLoader](../../../GLogo/Infrastructure/Import/ImageInitializationLoader.swift) を直接呼ぶ。差し替え・復元は配置サイズを変えない（第23回で寸法の取得を外した） |
+| 初期化時の読み込み・配置サイズの決定 | [ImageElementFactory](../../../GLogo/UseCases/Import/ImageElementFactory.swift)が境界 [ImageSizeReading](../../../GLogo/UseCases/Import/ImageSizeReading.swift) で寸法を読み取って担当（実装は [ImageSizeReader](../../../GLogo/Infrastructure/Import/ImageSizeReader.swift)）。`copy()` はURLを読み直さない（第25回）。差し替え・復元は配置サイズを変えない（第23回で寸法の取得を外した） |
 | 配置サイズの計算 | [ImageSizeCalculator](../../../GLogo/Models/ImageSizeCalculator.swift)で純粋な計算として共有 |
 | 画像ソースの優先順位と取得 | [ImageSourceResolver](../../../GLogo/UseCases/Storage/ImageSourceResolver.swift)とRepositoryを利用 |
 | フィルター、SDR／HDR経路、プレビュー | [ImagePreviewService](../../../GLogo/Infrastructure/Rendering/ImagePreviewService.swift)等を利用 |
@@ -133,7 +133,7 @@ CodegraphでModelとインポートBuilderの入口を確認し、ソースで�
 
 ### 変更した境界
 
-- UseCaseの [ImageInitializationLoader](../../../GLogo/Infrastructure/Import/ImageInitializationLoader.swift) に、初期化用の画像読み込みとメタデータ抽出条件を集約しました。返すのは寸法・入力Data・メタデータで、デコードしたUIImageは保持しません。
+- UseCaseの [ImageInitializationLoader](../../../GLogo/Infrastructure/Import/ImageSizeReader.swift)（2026-12-05 に `ImageSizeReader` へ改名）に、初期化用の画像読み込みとメタデータ抽出条件を集約しました。返すのは寸法・入力Data・メタデータで、デコードしたUIImageは保持しません。
 - Modelの [ImageSizeCalculator](../../../GLogo/Models/ImageSizeCalculator.swift) に、I/Oに依存しないサイズ計算を移しました。初期化・差し替え・復元で同じ計算を使用します。
 - `ImageElement` はソース・サイズ・メタデータの代入を担当します。直接の `UIImage(data:)`、`UIImage(named:)`、`UIImage(contentsOfFile:)`、`Data(contentsOf:)` を除去しました。
 - 呼び出しがなくなった `ImageElement.extractMetadataFromImageData` の橋渡しを削除しました。メタデータ編集と履歴記録の拡張は維持しています。
@@ -344,8 +344,8 @@ Serenaの参照検索とソースで、7つの初期化入口の呼び出し元�
 ### 変更した境界
 
 - `ImageElement`：7つのconvenience initと共通initを、読み込み済みの値（ソース・配置サイズ・キャンバス・インポート順・依存）を受け取るinit 1つに置き換えました。I/Oを行わず、依存の既定値も持ちません。`ImageSource` を内部公開し、既定キャンバス `defaultCanvasSize` を追加しました。
-- [ImageElementFactory](../../../GLogo/UseCases/Import/ImageElementFactory.swift)：画像データの寸法を境界 [ImageInitializationLoading](../../../GLogo/UseCases/Import/ImageInitializationLoading.swift) で読み取り、`ImageSizeCalculator` で配置サイズを決めてModelを作ります。メタデータは抽出しません。
-- [ImageInitializationLoader](../../../GLogo/Infrastructure/Import/ImageInitializationLoader.swift)：境界に準拠。使われなくなったアセット名・パスの寸法取得と、メタデータ指定付きの読み込みを削除し、URL読み込みの戻り値から寸法を外しました。
+- [ImageElementFactory](../../../GLogo/UseCases/Import/ImageElementFactory.swift)：画像データの寸法を境界 [ImageInitializationLoading](../../../GLogo/UseCases/Import/ImageSizeReading.swift)（2026-12-05 に `ImageSizeReading` へ改名）で読み取り、`ImageSizeCalculator` で配置サイズを決めてModelを作ります。メタデータは抽出しません。
+- [ImageInitializationLoader](../../../GLogo/Infrastructure/Import/ImageSizeReader.swift)（2026-12-05 に `ImageSizeReader` へ改名）：境界に準拠。使われなくなったアセット名・パスの寸法取得と、メタデータ指定付きの読み込みを削除し、URL読み込みの戻り値から寸法を外しました。
 - `ImageImportElementBuilder`・DEBUG用fixture・PreviewはFactoryを使います。Builderのinit引数は変えていません。
 - `copy()`：結果を変えずに新しいinitを使う形にしました。URLソースのときだけ、従来どおりファイルを読み直してDataとメタデータを持たせます。生成時に計算して直後に上書きしていた配置サイズの計算（画像のデコード）はなくなりました。
 - テストからのみ使われていたメタデータ指定の入口と `isDynamicSizing: false` の入口は、ユーザー確認のうえ削除しました。
@@ -1291,7 +1291,7 @@ P5 は、1回目にテストの実行環境が失敗した（テストランナ�
   - [ImageSourceResolverTests](../../../GLogoTests/Unit/ImageSourceResolverTests.swift)：2件。ファイル URL は Data より優先される（`urlWins`）。ファイルがない・デコードできないときも Data へ戻らない（`unreadableFileURLReturnsNil`）。
   - [SaveProjectSnapshotTests](../../../GLogoTests/Unit/SaveProjectSnapshotTests.swift)：`test_snapshot_preservesImageAppearance` で複製元にメタデータを持たせ、保存用の複製が持ち越さないことも確かめる。
 - 読み直しをやめる：[ImageElement](../../../GLogo/Models/ImageElement.swift) の `copy()` から読み直しを外した（Model から `ImageInitializationLoader` への参照がなくなった）。説明に、ソースは参照だけを写してファイルを読まないこと、メタデータを写さないこと、以前の挙動を書いた。[ImageElementCopyTests](../../../GLogoTests/Unit/ImageElementCopyTests.swift) の URL の3件（読み直し・読めない・デコードできない）を、参照だけを写す1件（3つの場合）と、書き出し・復元の1件にまとめ直し、ファイルの冒頭の説明を直した。[AppComposition](../../../GLogo/App/AppComposition.swift) の説明の「Model からの直接の参照」を背景画像だけにした（第23回・第24回で外した寸法の取得と描画も、書いたままだった）。
-- 削除（別のコミット）：[ImageInitializationLoader](../../../GLogo/Infrastructure/Import/ImageInitializationLoader.swift) の、使われなくなった `load(url:)` と `Content` を消し、説明を寸法の読み取りだけにした（参照は `rg`・Serena とも0件）。
+- 削除（別のコミット）：[ImageInitializationLoader](../../../GLogo/Infrastructure/Import/ImageSizeReader.swift)（2026-12-05 に `ImageSizeReader` へ改名）の、使われなくなった `load(url:)` と `Content` を消し、説明を寸法の読み取りだけにした（参照は `rg`・Serena とも0件）。
 - 文書：この節と README。第24回の「残り」に Codex の Info を記録した。AGENTS.md の「移行中の例外」も更新した（無視ファイルのため手元だけ）。
 
 ### 検証と変更後レビュー
@@ -1336,7 +1336,7 @@ P5 は、1回目にテストの実行環境が失敗した（テストランナ�
 ### 残り
 
 - Model に残る具体型の参照は1つ（背景画像：`BackgroundSettings` → `AssetManager`）。扱うかどうかと配置・仕様は、次の計画で判断する。要素が持つ依存の型（UseCases の Protocol）も残る。→ 背景画像の取得は第26回で外した（下の節）。
-- `ImageMetadataManager.extractMetadata` の使い道（README の残件。記録のみ）と、`ImageInitializationLoader` の型名（記録のみ）。
+- `ImageMetadataManager.extractMetadata` の使い道（README の残件。記録のみ）と、`ImageInitializationLoader` の型名（記録のみ）。→ 型名は 2026-12-05 に `ImageSizeReader` へ変えた（下の節）。
 - 保留（Codex 合意）：第17回の「残り」のとおり（`editRevision` による自動失効、表示の非同期化など）。
 
 ## 段階3・第26回：背景画像の取得の Model からの移動（2026-11-23）
@@ -1457,7 +1457,7 @@ Model に残る具体型の参照（README の残件①）の最後の1つ、背
 ### 残り
 
 - Model から Infrastructure の具体型への参照はなくなった。要素が持つ依存の型（UseCases の Protocol）は残る。
-- 記録のみ（README の残件）：背景画像の上下の反転、重複したフォールバック、個別保存・権限の拒否での取得、`.image` の背景を作る経路がないこと（案 C）。
+- 記録のみ（README の残件）：背景画像の上下の反転、重複したフォールバック、個別保存・権限の拒否での取得、`.image` の背景を作る経路がないこと（案 C）。→ 重複したフォールバックは 2026-12-05 に消した（下の節）。
 - 保留（Codex 合意）：第17回の「残り」のとおり（`editRevision` による自動失効、表示の非同期化など）。
 
 ## 段階3の完了（2026-11-25）
@@ -1465,3 +1465,45 @@ Model に残る具体型の参照（README の残件①）の最後の1つ、背
 第26回のあと、段階3を「合意した構造整理の対象範囲を完了」としました（ユーザー・Codex 合意）。完了条件5つの判断と根拠、Model に残すもの（要素の値・受け取った画像による描画・UseCases の型への参照）、完了に含めないもの、検証で残っていることは、[README](../README.md) の「段階3の完了条件」にまとめました。各回の「残り」と README の残件は、同じ README の「段階3のあとの残件」で、不具合・性能・仕様判断・追加の構造改善に分けました。
 
 Model から UseCases への参照は、要素が持つ依存の Protocol 2つだけではありません。復元の依存の鍵と欠けたときのエラー、描画のパラメータの型（`ImageRenderMode`・`ImageFilterParams`）と合成の規則（`ImageFilterParamsComposer`）も参照しています（2026-11-25 に `rg` で確認）。第21回から第26回の「残り」は、このうち依存の Protocol だけを書いていました。
+
+## 寸法の読み取りの型名と、背景画像の重複したフォールバック（2026-12-05）
+
+段階3のあとの残件（README の「追加の構造改善」）のうち、挙動を変えない2件を扱いました（2026-12-05 ユーザー・Codex 合意）。使われていない処理（`LogoProject.duplicate`・`ImageMetadataManager.extractMetadata`）は、ユーザーの判断でまだ消しません。背景画像が見つからないときの警告ログ（第26回の変異 N13）も、ログだけのテストは足さないという合意のとおり、対象に含めません。
+
+### 変更した範囲
+
+- 重複したフォールバック：[BackgroundImageLoader](../../../GLogo/Infrastructure/Storage/BackgroundImageLoader.swift) の `?? UIImage(named: name)` を消した。`AssetManager.loadImage` は最後に同じ名前の `UIImage(named:)` を呼び、見つかればその場で返す。nil が返るのはその検索でも見つからなかったときなので、外側で同じ検索を繰り返しても結果は変わらない（第26回の変異 N14 が生き残った理由）。バンドルに画像を足しても、この判断は変わらない。なお、今のアプリのバンドルには、名前で引ける画像はない（`Assets.xcassets` に imageset がない）。
+- 型名：寸法の読み取りだけになった実装と境界の名前を、役割に合わせた。メソッド `imageSize(imageData:)` は変えていない。
+
+  | 変更前 | 変更後 |
+  | --- | --- |
+  | 実装 `ImageInitializationLoader`（Infrastructure/Import） | [ImageSizeReader](../../../GLogo/Infrastructure/Import/ImageSizeReader.swift) |
+  | 境界 `ImageInitializationLoading`（UseCases/Import） | [ImageSizeReading](../../../GLogo/UseCases/Import/ImageSizeReading.swift) |
+  | [ImageElementFactory](../../../GLogo/UseCases/Import/ImageElementFactory.swift) の引数・プロパティ `loader` | `sizeReader` |
+  | テストの補助 `SizeLoaderStub`、[LiveDependencyDefaults](../../../GLogoTests/Unit/LiveDependencyDefaults.swift) の初期化引数 `loader` | `SizeReaderStub`、`sizeReader`（アプリとテストで同じ呼び方にした） |
+
+  実装を作るのは [AppComposition](../../../GLogo/App/AppComposition.swift) とテストの補助だけ。テスト名は `test_makeElement_usesInjectedLoader` を `test_makeElement_usesInjectedSizeReader` にした。
+- 文書：この節と、上の「責務の配置案」の表。表には、第25回で外した `copy()` の URL の読み直しが残っていたため、今の形に直した。過去の回の記録は、型名を当時のまま残し、リンク先だけを新しいファイルにした。README は、残件の2行を外し、計画外の行を対応済みにし、「検証で残っていること」の件数を更新した。
+
+### 検証と変更後レビュー
+
+- **Critical / Warning**：なし。
+- **Info**：
+  - `ImageSizeReader`（入力データから画像の寸法を読む。Infrastructure）と `ImageSizeCalculator`（寸法とキャンバスから配置サイズを決める。Models）は名前が近いが、役割は別。
+  - フォールバックを消しても、AssetManager のキャッシュの扱いは変わらない。外側の検索が動くのは AssetManager が nil を返したときだけで、そのときは何もキャッシュしていない。
+- **Test Coverage**：テストは足していない。名前の変更はコンパイラが確かめ、フォールバックの削除は結果の変わらない変更のため。
+  - 変異確認（自分で実行。Factory に、名前の変更の前と後で同じ変異を入れた）：
+
+    | 変異 | 種類 | 変更前 | 変更後 |
+    | --- | --- | --- | --- |
+    | F1 読み取りを呼ばない | 抜け | 検出 | 検出 |
+    | F2 読み取った寸法の幅と高さを取り違える | 取り違え | 検出 | 検出 |
+    | F3 読み取りに別の Data を渡す | 取り違え | 検出 | 検出 |
+
+    どれも、前後とも同じ3件（`test_canvasSize_drivesInitialSize`・`test_makeElement_preservesAspectAndMinimum`・注入した読み取りを確かめるテスト）が、値の違いで失敗した（コンパイルエラーではない）。
+  - フォールバックの削除を検出できるテストはない（N14 と同じ）。背景画像の取得の2件（背景のディレクトリから読む・なければ nil）は、変更の前も後も成功した。
+- **Verification**：GLogoTests は全体の実行で564件中561件成功（失敗1件は既知の性能テスト `testPreviewLatencySDR_4K_P95`、スキップ2件は実機専用。テストは足していないため、件数は変わらない）。UI テストは GLogoUITests 全体の30件が成功しました（実行は33回）。アプリのビルドは成功し、警告は以前からある `ProjectStorage.swift:92` だけ。`swiftformat GLogo/ GLogoTests/ GLogoUITests/ --lint` は323ファイルで通った。Xcode 27.1、iPhone 17 Pro／iOS 26.1 Simulator、`-parallel-testing-enabled NO`。実機は未実施です。Codex も差分を確認し、修正を求める指摘はなかった（`git diff HEAD --check` も通過）。
+
+### 残り
+
+- 使われていない処理（`LogoProject.duplicate`・`ImageMetadataManager.extractMetadata`）は、ユーザーの判断でまだ消さない（README の残件）。

@@ -9,16 +9,16 @@ struct ImageElementFactory {
     /// キャンバスの指定がない生成で、最初の配置サイズの基準にするキャンバスサイズ（第23回で ImageElement から移した）。
     static let defaultCanvasSize = CGSize(width: 3840, height: 2160)
 
-    private let loader: any ImageInitializationLoading
+    private let sizeReader: any ImageSizeReading
     private let sourceResolver: any ImageSourceResolving
     private let previewService: any ImagePreviewing
 
     init(
-        loader: any ImageInitializationLoading,
+        sizeReader: any ImageSizeReading,
         sourceResolver: any ImageSourceResolving,
         previewService: any ImagePreviewing
     ) {
-        self.loader = loader
+        self.sizeReader = sizeReader
         self.sourceResolver = sourceResolver
         self.previewService = previewService
     }
@@ -33,7 +33,7 @@ struct ImageElementFactory {
         canvasSize: CGSize = ImageElementFactory.defaultCanvasSize,
         importOrder: Int = 0
     ) -> ImageElement {
-        let size = loader.imageSize(imageData: imageData).map {
+        let size = sizeReader.imageSize(imageData: imageData).map {
             ImageSizeCalculator.fittedSize(imageSize: $0, canvasSize: canvasSize)
         }
         return ImageElement(

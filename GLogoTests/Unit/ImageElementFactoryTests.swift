@@ -69,12 +69,12 @@ final class ImageElementFactoryTests: XCTestCase {
         XCTAssertNotEqual(first.originalImageIdentifier, second.originalImageIdentifier)
     }
 
-    func test_makeElement_usesInjectedLoader() {
-        let loader = SizeLoaderStub(size: CGSize(width: 40, height: 20))
-        let element = ImageElementFactory(loader: loader).makeElement(imageData: Data([1]))
+    func test_makeElement_usesInjectedSizeReader() {
+        let sizeReader = SizeReaderStub(size: CGSize(width: 40, height: 20))
+        let element = ImageElementFactory(sizeReader: sizeReader).makeElement(imageData: Data([1]))
         // デコードできない Data でも、境界から得た寸法で配置サイズを決める。
         XCTAssertEqual(element.size, CGSize(width: 324, height: 162))
-        XCTAssertEqual(loader.receivedData, [Data([1])])
+        XCTAssertEqual(sizeReader.receivedData, [Data([1])])
     }
 
     private func imageData(size: CGSize) throws -> Data {
@@ -88,8 +88,8 @@ final class ImageElementFactoryTests: XCTestCase {
     }
 }
 
-/// 読み取った Data を記録し、固定の寸法を返す読み込みスタブ。
-private final class SizeLoaderStub: ImageInitializationLoading {
+/// 読み取った Data を記録し、固定の寸法を返す読み取りスタブ。
+private final class SizeReaderStub: ImageSizeReading {
     let size: CGSize
     private(set) var receivedData: [Data] = []
 
